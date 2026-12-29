@@ -58,10 +58,10 @@ main{padding-block:18px}
 h2{font-size:26px;margin-bottom:8px}h3{font-size:20px;margin:22px 0 2px}
 p{margin:0 0 10px}.muted{color:var(--soft)}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:2}
-nav .w{display:grid;grid-template-columns:repeat(4,1fr);padding-block:6px}
+nav .w{display:grid;grid-template-columns:repeat(var(--reiter,4),1fr);padding-block:6px}
 nav button{display:grid;justify-items:center;gap:2px;font-size:14px;font-weight:600;color:var(--soft);padding:6px 1px;white-space:nowrap}
 nav button[aria-current=page]{color:var(--link)}nav .w{position:relative}nav button{position:relative;transition:color .25s}
-#pille{position:absolute;left:16px;top:6px;bottom:6px;width:calc((100% - 32px)/4);background:var(--tint);border-radius:10px;transition:transform .32s cubic-bezier(.3,.1,.2,1)}
+#pille{position:absolute;left:16px;top:6px;bottom:6px;width:calc((100% - 32px)/var(--reiter,4));background:var(--tint);border-radius:10px;transition:transform .32s cubic-bezier(.3,.1,.2,1)}
 main{position:relative}main>section.geht{position:absolute;inset-inline:16px;pointer-events:none}
 /* Auswahlfeld im Stil der App, klappt an Ort und Stelle auf */
 .wahl{border:1px solid var(--soft);border-radius:10px;background:var(--bg);font-weight:400;margin-top:6px;overflow:hidden;transition:border-color .2s}.wahl.auf{border-color:var(--nr)}
@@ -98,8 +98,9 @@ dialog::backdrop{background:#0d0926a6}
 dialog.tippt{height:94dvh}
 nav button i{position:absolute;top:2px;left:calc(50% + 6px);min-width:20px;height:20px;padding-inline:5px;border-radius:10px;background:var(--nr);color:#fff;font:700 13px/20px Barlow,sans-serif}
 #fbf{scroll-margin-top:12px}#fbf .f{margin-bottom:12px}#fbf .act{width:100%;min-height:50px;margin-bottom:12px}.fb{padding:12px 0;border-bottom:1px solid var(--line)}.fb p{margin:2px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.fb.weg p{color:var(--soft)}.fb .weg1{color:light-dark(#b3182c,#ff9aa5)}
+.fb button{-webkit-tap-highlight-color:transparent}.fb ul{margin:2px 0 10px;padding-left:20px}.fb li{overflow-wrap:anywhere}.act.weg2{background:#c01f38;color:#fff}
 .mzeile{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.mzeile .row{border:0;flex:1}.mweg{flex:none;width:44px;background:var(--tint);display:grid;place-items:center}
-.teil{display:flex;gap:12px;padding:14px 16px;margin-bottom:18px;border-radius:12px;border:2px solid var(--line)}.teil>svg{flex:none;color:var(--link)}.teil>div{flex:1}.teil h2{font-size:22px;margin:1px 0 6px}.teil p{margin:0}.teil .btns{margin-block:12px 0}.teil .btns+p{margin-top:10px}.teil .sec,.teil .doch{background:var(--bg)}.teil.lokal,.teil.neu1{background:var(--tint);border-color:var(--nr)}.row .marke{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:3px 9px 3px 6px;border-radius:7px;background:var(--nr);color:#fff;font-size:14px;font-weight:600}.marke svg{width:17px;height:17px}
+.teil{display:flex;gap:12px;padding:14px 16px;margin-bottom:18px;border-radius:12px;border:2px solid var(--line)}.teil>svg{flex:none;color:var(--link)}.teil>div{flex:1}.teil h2{font-size:22px;margin:1px 0 6px}.teil p{margin:0}.teil .btns{margin-block:12px 0}.teil .btns+p{margin-top:10px}.teil .sec,.teil .doch{background:var(--bg)}.teil.fort{background:var(--tint)}.teil.lokal,.teil.neu1{background:var(--tint);border-color:var(--nr)}.row .marke{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:3px 9px 3px 6px;border-radius:7px;background:var(--nr);color:#fff;font-size:14px;font-weight:600}.marke svg{width:17px;height:17px}
 .mq{width:100%;height:50px;margin:12px 0 4px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);padding-inline:14px;font-size:17px}.nah{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-block:8px 6px}.nah:disabled{opacity:.6}.zwei{display:grid;grid-template-columns:112px 1fr;gap:12px}#plzinfo:empty{display:none}
 /* Die Route ist eine eigene Seite, kein Fenster von unten */
 dialog.route::backdrop{background:none}dialog.route{box-shadow:0 0 24px #0d092640;width:100%;height:100dvh;max-height:none;margin:0;border-radius:0}.route .in{max-width:680px;margin:auto;padding-top:0}.route .fix{margin-top:0;padding-top:calc(6px + env(safe-area-inset-top))}
@@ -130,13 +131,13 @@ body{padding-bottom:calc(88px + var(--u))}nav{padding-bottom:var(--u)}
 #sprich{margin:2px 0 10px}
 </style></head><body>
 <header><div class="w">
-<button id="shop"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1a6 6 0 0 0-6 6c0 4.500 6 12 6 12s6-7.500 6-12a6 6 0 0 0-6-6Z" fill="currentColor"/><circle cx="10" cy="7" r="2.300" fill="var(--haupt)"/></svg><span id="shopname">Edeka, Stift Quernheim</span><span aria-hidden="true">▾</span></button><div id="ecke"><button id="upd" hidden aria-label="Neue Version installieren"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Update</span></button><span id="version">0.16</span></div>
+<button id="shop"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1a6 6 0 0 0-6 6c0 4.500 6 12 6 12s6-7.500 6-12a6 6 0 0 0-6-6Z" fill="currentColor"/><circle cx="10" cy="7" r="2.300" fill="var(--haupt)"/></svg><span id="shopname">Edeka, Stift Quernheim</span><span aria-hidden="true">▾</span></button><div id="ecke"><button id="upd" hidden aria-label="Neue Version installieren"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Update</span></button><span id="version">0.17</span></div>
 <h1 id="title">Was suchst du?</h1>
 </div></header>
 <div class="note"><div class="w" id="state" role="status"></div></div>
 <main class="w"><section id="v-suche"><div id="suchband"><input id="q" type="search" placeholder="Zum Beispiel Milch" aria-label="Produkt suchen" autocomplete="off" enterkeyhint="search"></div><div id="treffer"></div></section><section id="v-liste" hidden>
 <form class="add" id="addf"><input id="newitem" placeholder="Zum Beispiel 5 Äpfel" aria-label="Artikel für die Einkaufsliste" autocomplete="off"><button class="act" id="dazu" aria-live="polite">Dazu</button></form><button class="sec neu" id="diktat" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Einkauf diktieren</button><div id="items"></div></section>
-<section id="v-markt" hidden></section><section id="v-feedback" hidden><form id="fbf"><label class="f">Was gefällt dir nicht oder fehlt dir?<textarea id="fbt" maxlength="1000" placeholder="Schreib es einfach so auf, wie es dir einfällt."></textarea></label><button class="act" id="fbs">Absenden</button><p class="muted">Dein Feedback geht direkt an den Entwickler der App, andere sehen es nicht. Mitgeschickt werden dein Name, die Version der App und eine zufällige Kennung.</p><p class="muted" id="fbn"></p></form><div id="fbl"></div></section></main>
+<section id="v-markt" hidden></section><section id="v-feedback" hidden><form id="fbf"><label class="f">Was gefällt dir nicht oder fehlt dir?<textarea id="fbt" maxlength="1000" placeholder="Schreib es einfach so auf, wie es dir einfällt."></textarea></label><button class="act" id="fbs">Absenden</button><p class="muted">Dein Feedback geht direkt an den Entwickler der App, andere sehen es nicht. Mitgeschickt werden dein Name, die Version der App und eine zufällige Kennung.</p><p class="muted" id="fbn"></p></form><div id="fbl"></div></section><section id="v-archiv" hidden></section></main>
 <nav aria-label="Bereiche"><div class="w"><i id="pille"></i><div id="tabs" style="display:contents"></div></div></nav>
 <dialog id="dlg" aria-labelledby="dt"><div class="in" id="body"></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
@@ -746,7 +747,7 @@ const STATUS={entwurf:'Nur auf deinem Handy',eingereicht:'Wartet auf Freigabe',f
 const eigKey=m=>JSON.stringify([m.name,m.ort,paket(m)]);
 const geaendert=m=>m.vid&&!m.fremd?m.vsend!==eigKey(m):m.gesendet!==JSON.stringify(paket(m))||!!m.dort&&(m.dort[0]!==m.name||m.dort[1]!==m.ort);
 /* Oben auf der Seite Eintragen, solange der gewählte Markt abgelehnt ist */
-function ablehnung(){const m=MK[akt];if(m?.fremd&&m.vs==='abgelehnt')return `<div class="rot kasten" id="abgelehnt"><h2>Deine Änderung wurde abgelehnt</h2><p>${m.vh?'<b>Grund:</b> '+esc(m.vh):'Es wurde kein Grund angegeben.'}</p><p>Ändere den Plan und schlag ihn neu vor, oder nimm ihn zurück.</p><div class="btns">${vNeu(m)?'<button class="act" id="vorschlagen">Neu vorschlagen</button>':''}<button class="${vNeu(m)?'sec':'act'}" id="planen">Plan ändern</button><button class="sec" id="verwerfen">${m.eigen?'Änderungen verwerfen':'Vorschlag zurückziehen'}</button></div></div>`;
+function ablehnung(){const m=MK[akt];if(m?.fort)return'';if(m?.fremd&&m.vs==='abgelehnt')return `<div class="rot kasten" id="abgelehnt"><h2>Deine Änderung wurde abgelehnt</h2><p>${m.vh?'<b>Grund:</b> '+esc(m.vh):'Es wurde kein Grund angegeben.'}</p><p>Ändere den Plan und schlag ihn neu vor, oder nimm ihn zurück.</p><div class="btns">${vNeu(m)?'<button class="act" id="vorschlagen">Neu vorschlagen</button>':''}<button class="${vNeu(m)?'sec':'act'}" id="planen">Plan ändern</button><button class="sec" id="verwerfen">${m.eigen?'Änderungen verwerfen':'Vorschlag zurückziehen'}</button></div></div>`;
   if(m?.vs==='abgelehnt')return `<div class="rot kasten" id="abgelehnt"><h2>Deine Änderung wurde abgelehnt</h2><p>${m.vh?'<b>Grund:</b> '+esc(m.vh):'Es wurde kein Grund angegeben.'}</p><p>Alle anderen sehen weiter den bisherigen Stand. Ändere, was nicht stimmt, und reich es neu ein, oder kehr zum bisherigen Stand zurück.</p><div class="btns">${geaendert(m)?'<button class="act" id="einreichen">Neu einreichen</button>':''}<button class="${geaendert(m)?'sec':'act'}" id="planen">Plan ändern</button><button class="sec" id="umbenennen">Namen ändern</button><button class="sec" id="zurueckalt">Bisherigen Stand laden</button></div></div>`;
   if(!m?.netz||m.fremd||m.status!=='abgelehnt')return'';
   return `<div class="rot kasten" id="abgelehnt"><h2>Dein Markt wurde abgelehnt</h2><p>${m.hinweis?'<b>Grund:</b> '+esc(m.hinweis):'Es wurde kein Grund angegeben.'}</p><p>${geaendert(m)?'Du hast etwas geändert. Passt jetzt alles, reich den Markt neu ein.':'Ändere, was nicht stimmt, und reich den Markt danach neu ein.'}</p><div class="btns">${geaendert(m)?'<button class="act" id="einreichen">Neu einreichen</button>':''}<button class="${geaendert(m)?'sec':'act'}" id="planen">Plan ändern</button><button class="sec" id="umbenennen">Namen ändern</button></div></div>`}
@@ -759,6 +760,7 @@ const teilIcon=n=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" s
 const teilKasten=(art,titel,text,knopf)=>`<div class="teil ${art}">${teilIcon({wartet:'uhr',neu1:'neu1'}[art]||'handy')}<div><h2>${titel}</h2><p>${text}</p>${knopf?'<div class="btns">'+knopf+'</div>':''}${art==='lokal'&&absender()&&!/planen/.test(knopf)?`<p class="muted">Dein Name dabei: ${esc(absender())} <button class="doch" id="absender">Ändern</button></p>`:''}</div></div>`;
 
 function teilen(kurz){if(mode!=='lokal')return'';const m=MK[akt]||{heim:1,fremd:1,eigen:0,orte:[]};
+  if(m.fort)return teilKasten('fort','Diesen Markt gibt es in der App nicht mehr','Er wurde für alle entfernt. Auf deinem Handy bleibt er, bis du ihn löschst.',`<button class="sec" id="marktweg">${m.fremd?'Aus meiner Auswahl entfernen':'Markt löschen'}</button>`);
   if(m.fremd){if(kurz||m.vs==='abgelehnt'||!offenM(m))return'';const n=ortNeu(m),neu=vNeu(m)&&(m.eigen||n),weg=m.eigen||m.vid?`<button class="sec" id="verwerfen">${m.eigen?'Änderungen am Plan verwerfen':'Vorschlag zurückziehen'}</button>`:'';
     return neu?teilKasten('lokal','Nur auf deinem Handy',[m.eigen?'Du hast den Plan geändert.':'',n?(n===1?'Ein Platz von dir ist':n+' Plätze von dir sind')+' für die anderen noch nicht zu sehen.':''].filter(Boolean).join(' ')+' Schlag es vor. Nach der Freigabe sehen es alle, deine Einkaufsliste nie.','<button class="act" id="vorschlagen">Für alle vorschlagen</button>'+weg)
       :teilKasten('wartet','Wartet auf Freigabe','Dein Vorschlag wird geprüft. Bis dahin sehen alle anderen den alten Stand.',weg)}
@@ -769,11 +771,11 @@ function teilen(kurz){if(mode!=='lokal')return'';const m=MK[akt]||{heim:1,fremd:
   if(m.vs==='eingereicht')return kurz?'':teilKasten('wartet','Wartet auf Freigabe','Deine Änderung wird geprüft. Bis dahin sehen alle anderen den bisherigen Stand.');
   return m.status==='eingereicht'&&!kurz?teilKasten('wartet','Wartet auf Freigabe','Du hast den Markt eingereicht. Sobald er freigegeben ist, finden ihn alle.'):''}
 const WEG='<button class="sec weg1" id="marktweg">Markt löschen</button>';
-function marktKnoepfe(){if(mode!=='lokal')return'';const m=MK[akt]||{heim:1,fremd:1,eigen:0,orte:[]};
+function marktKnoepfe(){if(mode!=='lokal')return'';const m=MK[akt]||{heim:1,fremd:1,eigen:0,orte:[]};if(m.fort)return'';
   if(m.fremd)return m.vs==='abgelehnt'?'':`<div class="btns"><button class="sec" id="planen">Plan ändern</button>${offenM(m)||m.heim?'':'<button class="sec" id="marktweg">Aus meiner Auswahl entfernen</button>'}</div>`
-    +(offenM(m)?'':'<p class="muted">Stimmt etwas nicht, kannst du den Plan ändern oder Plätze eintragen und das für alle vorschlagen.</p>');
+    +(offenM(m)?'':'<p class="muted">Stimmt etwas nicht, kannst du den Plan ändern oder Plätze eintragen und das für alle vorschlagen.</p>')+anfrageTeil(m);
   if(m.netz&&(m.status==='abgelehnt'||m.vs==='abgelehnt'))return'';
-  return '<div class="btns"><button class="sec" id="planen">Plan ändern</button>'+(m.netz?'':WEG)+'</div>'+(m.netz&&m.status==='freigegeben'&&!m.vid&&!geaendert(m)?'<p><span class="tag">Für alle sichtbar</span></p>':'')}
+  return '<div class="btns"><button class="sec" id="planen">Plan ändern</button>'+(m.netz?'':WEG)+'</div>'+(m.netz&&m.status==='freigegeben'&&!m.vid&&!geaendert(m)?'<p><span class="tag">Für alle sichtbar</span></p>':'')+anfrageTeil(m)}
 function drawMarket(){if(MK[akt]&&!F.length){$('v-markt').innerHTML=ablehnung()+'<h2>Dieser Markt hat noch keinen Plan</h2><p>Setz zuerst die Regale. Danach kannst du eintragen, was wo steht.</p><div class="btns"><button class="act" id="planen">Plan zeichnen</button>'+(MK[akt].netz||MK[akt].fremd?'':WEG)+'</div>';return}
   const G=groups(),real=G.filter(g=>D.orte.has(g.id));
   const m=new Map;real.sort((a,b)=>cmp(place(a),place(b))).forEach(g=>{const k=where(place(g));m.set(k,[...m.get(k)||[],g])});
@@ -791,15 +793,18 @@ function zuTab(t){const alt=S.tab,y=scrollY;if(alt===t){draw();return}gleiten.sp
   const weg=los(a,[{transform:'none',opacity:1},{transform:`translateX(${-r*60}%)`,opacity:0,offset:.7},{transform:`translateX(${-r*80}%)`,opacity:0}]);weg.onfinish=weg.oncancel=()=>{a.classList.remove('geht');a.style.top='';a.inert=false;a.hidden=S.tab!==alt};
   los(n,[{transform:`translateX(${r*100}%)`,opacity:.2},{transform:'none',opacity:1}]);
   los($('title'),[{opacity:0,transform:`translateX(${r*24}px)`},{opacity:1,transform:'none'}])}
-const REITER=['suche','liste','markt','feedback'];
-const ICON={feedback:'<path d="M4 4h16v12H11l-5 4v-4H4z"/>',suche:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',liste:'<path d="M4 6h2M4 12h2M4 18h2M10 6h11M10 12h11M10 18h11"/>',markt:'<path d="M4 3v18M20 3v18M4 8h16M4 14h16M4 20h16"/>'};
+const REITER=['suche','liste','markt','feedback','archiv'];
+/* Den Reiter Archiv gibt es nur für Admins. Die Daten dazu gibt die Datenbank auch niemand anderem: datenbank/012 */
+const istAdmin=()=>mode==='lokal'&&(NETZ.stand==='da'?NETZ.admin:NETZ.admin||!!konto?.admin);
+const ICON={archiv:'<path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/>',feedback:'<path d="M4 4h16v12H11l-5 4v-4H4z"/>',suche:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',liste:'<path d="M4 6h2M4 12h2M4 18h2M10 6h11M10 12h11M10 18h11"/>',markt:'<path d="M4 3v18M20 3v18M4 8h16M4 14h16M4 20h16"/>'};
+const zahlAn=k=>k==='feedback'?fbOffen():k==='archiv'?anfragen().length:0;
 function reiter(){
-  $('pille').style.transform=`translateX(${REITER.indexOf(S.tab)*100}%)`;$('tabs').innerHTML=[['suche','Suchen'],['liste','Liste'],['markt','Eintragen'],['feedback','Feedback']].map(([k,t])=>{const n=k==='liste'?[...D.liste.values()].filter(i=>!i.done).length:0;return `<button data-tab="${k}" ${S.tab===k?'aria-current="page"':''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true">${ICON[k]}</svg>${t}${n?' ('+n+')':''}${k==='feedback'&&fbOffen()?`<i aria-label="${fbOffen()} offen">${fbOffen()>99?'99+':fbOffen()}</i>`:''}</button>`}).join('');}
-function draw(){merk={p:new Map};
+  document.documentElement.style.setProperty('--reiter',istAdmin()?5:4);$('pille').style.transform=`translateX(${REITER.indexOf(S.tab)*100}%)`;$('tabs').innerHTML=[['suche','Suchen'],['liste','Liste'],['markt','Eintragen'],['feedback','Feedback'],...(istAdmin()?[['archiv','Archiv']]:[])].map(([k,t])=>{const n=k==='liste'?[...D.liste.values()].filter(i=>!i.done).length:0;return `<button data-tab="${k}" ${S.tab===k?'aria-current="page"':''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true">${ICON[k]}</svg>${t}${n?' ('+n+')':''}${zahlAn(k)?`<i aria-label="${zahlAn(k)} offen">${zahlAn(k)>99?'99+':zahlAn(k)}</i>`:''}</button>`}).join('');}
+function draw(){merk={p:new Map};if(S.tab==='archiv'&&!istAdmin())S.tab='suche';
   reiter();
   for(const k of REITER)$('v-'+k).hidden=S.tab!==k;
-  $('title').textContent={suche:'Was suchst du?',liste:'Einkaufsliste',markt:'Plätze eintragen',feedback:'Dein Feedback'}[S.tab];
-  ({suche:drawSearch,liste:drawList,markt:drawMarket,feedback:drawFeedback})[S.tab]();
+  $('title').textContent={suche:'Was suchst du?',liste:'Einkaufsliste',markt:'Plätze eintragen',feedback:'Dein Feedback',archiv:'Archiv'}[S.tab];
+  ({suche:drawSearch,liste:drawList,markt:drawMarket,feedback:drawFeedback,archiv:drawArchiv})[S.tab]();
   if(S.sheet?.v==='zeigen'||S.sheet?.v==='route')sheet()}
 
 /* Plan von oben. on: markierte Regale, pin: genaue Stelle, pick: große Ansicht zum Antippen */
@@ -966,10 +971,10 @@ function flip(root,id,change){
   /* Leere Station blendet aus */
   for(const [k,{r,e}] of old)if(k[0]==='s'&&!now.has(k)){const g=e.cloneNode(true);g.querySelectorAll('.item').forEach(i=>i.remove());g.querySelectorAll('[id]').forEach(i=>i.removeAttribute('id'));g.classList.add('geist');g.setAttribute('aria-hidden','true');g.style.cssText=`position:fixed;margin:0;background:none;color:inherit;pointer-events:none;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;root.append(g);const an=g.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});an.onfinish=an.oncancel=()=>g.remove()}}
 /* Dasselbe für andere Listen (Feedback, Marktauswahl): Verschobenes gleitet, Neues blendet ein, Entferntes gleitet nach links hinaus. */
-function sanft(root,change){const list=()=>new Map([...root?.querySelectorAll('.fb,.mzeile,.row,h2,h3,p')||[]].filter(e=>!e.closest('.geist')&&!e.parentElement.closest('.fb,.mzeile,.row')).map(e=>{const b=e.matches('.fb')?e.querySelector('[data-fb]'):e.matches('.mzeile')?e.querySelector('.row'):e;return[Object.entries(b.dataset).filter(([k])=>k!=='h').flat().join()||e.tagName+e.textContent.slice(0,24),e]}));
+function sanft(root,change){const list=()=>new Map([...root?.querySelectorAll('.fb,.mzeile,.row,h2,h3,p')||[]].filter(e=>!e.closest('.geist')&&!e.parentElement.closest('.fb,.mzeile,.row')).map(e=>{const b=e.matches('.fb')?e.querySelector('[data-fb]')||e:e.matches('.mzeile')?e.querySelector('.row'):e;return[Object.entries(b.dataset).filter(([k])=>k!=='h').flat().join()||e.tagName+e.textContent.slice(0,24),e]}));
   if(!root||ruhig.matches||!root.offsetParent)return change();const alt=new Map([...list()].map(([k,e])=>[k,{e,r:e.getBoundingClientRect()}])),t0=root.getBoundingClientRect().top;change();if(!alt.size)return;/* Rutscht die ganze Liste mit, zählt nur die Bewegung innerhalb der Liste */const ruck=root.getBoundingClientRect().top-t0,o={duration:450,easing:'cubic-bezier(.3,.1,.2,1)'},neu=list();
   for(const [k,e] of neu){const a=alt.get(k)?.r,b=e.getBoundingClientRect();if(!a){e.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],o);continue}
-    const y=a.top+ruck-b.top;if(Math.abs(y)<1)continue;const vor=e.matches('.fb')&&e.className!==alt.get(k).e.className;if(vor)e.style.cssText='position:relative;z-index:2;background:var(--tint);border-radius:8px;pointer-events:none';const an=e.animate([{transform:`translateY(${y}px)`},{transform:'none'}],o);if(vor)an.onfinish=an.oncancel=()=>e.style.cssText=''}
+    const y=a.top+ruck-b.top;if(Math.abs(y)<1)continue;const vor=e.matches('.fb')&&e.className!==alt.get(k).e.className;if(vor)e.style.cssText='position:relative;z-index:2;background:var(--bg);pointer-events:none';const an=e.animate([{transform:`translateY(${y}px)`},{transform:'none'}],o);if(vor)an.onfinish=an.oncancel=()=>e.style.cssText=''}
   for(const [k,{e,r}] of alt)if(!neu.has(k)&&r.height&&r.bottom>0&&r.top<innerHeight){const g=e.cloneNode(true);g.classList.add('geist');g.inert=true;g.setAttribute('aria-hidden','true');g.querySelectorAll('[id]').forEach(i=>i.removeAttribute('id'));g.style.cssText=`position:fixed;margin:0;z-index:1;pointer-events:none;left:${r.left}px;top:${r.top+ruck}px;width:${r.width}px;height:${r.height}px`;root.append(g);
     const an=g.animate([{opacity:1,transform:'none'},{opacity:0,transform:e.matches('.mzeile,.row,.fb')?'translateX(-70%)':'none'}],{duration:320,easing:'ease-in',fill:'forwards'});an.onfinish=an.oncancel=()=>g.remove()}}
 /* Kasten oben auf der Seite sichtbar austauschen, wenn sich der Stand ändert */
@@ -988,7 +993,9 @@ function sheet(){const s=S.sheet,d=$('dlg');
   const y=d.scrollTop;let h='';
   if(s.v==='maerkte')h=marktListe();
   else if(s.v==='pruefen'){const m=offeneP().find(x=>x.id===s.id);if(!m){S.sheet={v:'maerkte'};return sheet()}h=pruefSheet(m)}
-  else if(s.v==='absender')h=head('Wie heißt du?')+`<form id="absf"><label class="f">Dein Name<input id="absn" maxlength="40" placeholder="Zum Beispiel Anna Müller" value="${esc(s.name??absender())}" autocomplete="name" enterkeyhint="send"></label><p class="muted">Den Namen sieht nur, wer die App betreut. Andere Nutzer sehen ihn nicht. Dieses Handy merkt ihn sich.</p><div class="btns"><button class="act">${s.dann==='einreichen'?'Jetzt einreichen':s.dann==='feedback'?'Feedback absenden':s.dann?'Für alle vorschlagen':'Speichern'}</button></div></form>`;
+  else if(s.v==='frag')h=fragSheet(s);
+  else if(s.v==='anfrage')h=anfrageSheet(s);
+  else if(s.v==='absender')h=head('Wie heißt du?')+`<form id="absf"><label class="f">Dein Name<input id="absn" maxlength="40" placeholder="Zum Beispiel Anna Müller" value="${esc(s.name??absender())}" autocomplete="name" enterkeyhint="send"></label><p class="muted">Den Namen sieht nur, wer die App betreut. Andere Nutzer sehen ihn nicht. Dieses Handy merkt ihn sich.</p><div class="btns"><button class="act">${s.dann==='einreichen'?'Jetzt einreichen':s.dann==='feedback'?'Feedback absenden':s.dann==='anfrage'?'Anfrage senden':s.dann?'Für alle vorschlagen':'Speichern'}</button></div></form>`;
   else if(s.v==='neumarkt')h=head(s.id?'Markt umbenennen':'Markt hinzufügen')+`<form id="marktf"><label class="f">Name<input id="mname" maxlength="40" placeholder="Zum Beispiel Rewe" value="${esc(s.name||'')}" autocomplete="off" enterkeyhint="next"></label><label class="f">Straße und Hausnummer, wenn du sie weißt<input id="mstr" maxlength="40" placeholder="Zum Beispiel Hauptstraße 5" value="${esc(s.str||'')}" autocomplete="off" enterkeyhint="next"></label><div class="zwei"><label class="f">PLZ<input id="mplz" inputmode="numeric" maxlength="5" placeholder="32257" value="${esc(s.plz||'')}" autocomplete="off" enterkeyhint="next"></label><label class="f">Ort<input id="mort" maxlength="32" placeholder="Bünde" value="${esc(s.ort||'')}" autocomplete="off" enterkeyhint="done"></label></div><p class="muted" id="plzinfo" role="status"></p><div class="btns"><button class="act">${s.id?'Speichern':'Weiter zum Plan'}</button></div></form>`;
   else if(s.v==='bauen'){if(!MK[akt]){S.sheet=null;return sheet()}h=bauSheet()}
   else if(s.v==='route'){if(!S.route){S.sheet=null;return sheet()}h=routeSheet()}
@@ -1010,7 +1017,7 @@ function sheet(){const s=S.sheet,d=$('dlg');
   const g=GANZ(s),herein=g&&!(d.open&&d.classList.contains('ganz'));d.classList.toggle('ganz',g);d.classList.toggle('route',g);d.classList.toggle('tippt',/^(regal|maerkte)$/.test(s.v)&&!!s.tippt);if(!fill($('body'),h)&&d.open)return zoomAn();if(s.v==='maerkte')fill($('mres'),marktTreffer());zoomAn();if(!d.open){lock();d.showModal()}d.scrollTop=y;if(herein&&!ruhig.matches)d.animate([RECHTS,{transform:'none'}],GLEIT)}
 /* ---- Gemeinsame Datenbank (Supabase). Der Schlüssel ist öffentlich, die Regeln stehen in der Datenbank: datenbank/001_maerkte.sql.
    Jedes Handy meldet sich ohne Namen an. Freigeben kann nur, wer in der Datenbank als Admin eingetragen ist. ---- */
-const NETZ={v:[],f:[],n:new Map,url:'https://afnibxgwnbgvwycosred.supabase.co',key:'sb_publishable_u4mD1rkdHvBpcCEkD8AqGA_Swys6F_s',l:[],admin:false,stand:''};
+const NETZ={arch:[],la:[],roh:{l:[],arch:[],la:[]},v:[],f:[],n:new Map,url:'https://afnibxgwnbgvwycosred.supabase.co',key:'sb_publishable_u4mD1rkdHvBpcCEkD8AqGA_Swys6F_s',l:[],admin:false,stand:''};
 let konto=null,anmeldung=null;try{konto=JSON.parse(localStorage.getItem('navi-konto'))}catch{}
 async function ruf(pfad,o={}){const c=new AbortController,t=setTimeout(()=>c.abort(),15000);
   try{const a=await fetch(NETZ.url+pfad,{...o,signal:c.signal,headers:{apikey:NETZ.key,'Content-Type':'application/json',...o.headers}}),txt=await a.text();let d=null;try{d=txt?JSON.parse(txt):null}catch{}
@@ -1034,7 +1041,7 @@ function sauber(z){const p=vergroessert(z.plan||{}),W=wandOk(p.wand)?p.wand.map(
   return{name:T(z.name,40),ort:T(z.ort,80),ein:Number.isFinite(p.ein)?klemm(p.ein,140,1115):722,...(W?{wand:W}:{}),...(Number.isFinite(p.tor?.x)&&Number.isFinite(p.tor?.y)?{tor:{x:p.tor.x,y:p.tor.y}}:{}),rum:p.rum==='l'?'l':'r',lauf:L(p.lauf).filter(x=>da.has(x)),regale,
     orte:L(p.orte).slice(0,3000).filter(e=>Array.isArray(e)&&I(e[0])&&e[1]&&da.has(e[1].f)).map(([id,o])=>[id,{m:2,f:o.f,...(Number.isFinite(o.x)&&Number.isFinite(o.y)?{x:o.x,y:o.y}:{}),h:H.includes(o.h)?o.h:'',n:T(o.n,120),t:T(o.t,30)}]),
     produkte:L(p.produkte).slice(0,3000).filter(e=>Array.isArray(e)&&I(e[0])&&T(e[1],60).trim()).map(([id,n])=>[id,n.slice(0,60)])}}
-const zeigNetz=()=>{if(S.sheet?.v==='maerkte'||S.sheet?.v==='pruefen')sanft(S.sheet.v==='maerkte'?$('mres'):null,sheet);if(S.tab==='markt')drawMarket();if(S.tab==='feedback')sanft($('fbl'),drawFeedback);reiter()};
+const zeigNetz=()=>{if(S.sheet?.v==='maerkte'||S.sheet?.v==='pruefen')sanft(S.sheet.v==='maerkte'?$('mres'):null,sheet);if(S.tab==='markt')drawMarket();if(S.tab==='feedback')sanft($('fbl'),drawFeedback);if(S.tab==='archiv'){if(istAdmin())sanft($('v-archiv'),drawArchiv);else draw()}reiter()};
 
 const standVon=z=>{let h=5381;for(const c of JSON.stringify([z.name,z.ort,z.plan,...(z.plan?.gr?[1]:[])]))h=(h*33^c.codePointAt(0))>>>0;return h};
 const vomNetz=(x,dort)=>Object.fromEntries([...x.orte,...dort].map(([id,o])=>[id,ortKey(o)]));
@@ -1047,10 +1054,12 @@ function uebernimm(m,z,nurOrte){const x=sauber(z),ich=m===MK[akt],vor=planForm(m
   const p={ein:x.ein,wand:x.wand,tor:x.tor,rum:x.rum,lauf:x.lauf,regale:x.regale};if(nurOrte)m.vorher=JSON.stringify(p);else Object.assign(m,{name:x.name,ort:x.ort,...p});if(m.fremd)m.no=vomNetz(x,dort);
   if(m.heim){HEIM.orte=new Map(orte);m.orte=[]}else m.orte=orte;if(ich){setzMarkt(akt);if(planForm(m)!==vor)ohneRoute();draw()}localSave()}
 async function netzLaden(){if(mode!=='lokal')return;NETZ.stand='laedt';
-  try{const [l,a]=await Promise.all([daten('maerkte?select=id,besitzer,name,ort,plan,status,hinweis,eingereicht_am,einmal_frei&order=eingereicht_am'),daten('rpc/ist_admin',{method:'POST',body:'{}'})]);NETZ.v=await daten('vorschlaege?select=id,markt,besitzer,plan,name,ort,status,hinweis,eingereicht_am&order=eingereicht_am').catch(()=>null)||[];
-    NETZ.l=l;NETZ.admin=a===true;if(NETZ.admin)NETZ.n=new Map((await daten('absender?select=user_id,name').catch(()=>[])).map(x=>[x.user_id,String(x.name)]));if(NETZ.admin)NETZ.f=(await daten('feedback?select=id,besitzer,text,version,erledigt,gesendet_am&order=gesendet_am.desc&limit=300').catch(()=>null)||NETZ.f).filter(x=>!fbTot.has(x.id));else NETZ.f=[];NETZ.stand='da';konto.admin=NETZ.admin;localStorage.setItem('navi-konto',JSON.stringify(konto));
+  try{const [alle,a]=await Promise.all([daten('maerkte?select=id,besitzer,name,ort,plan,status,hinweis,eingereicht_am,entschieden_am,einmal_frei&order=eingereicht_am'),daten('rpc/ist_admin',{method:'POST',body:'{}'})]);NETZ.v=await daten('vorschlaege?select=id,markt,besitzer,plan,name,ort,status,hinweis,eingereicht_am&order=eingereicht_am').catch(()=>null)||[];
+    const l=alle.filter(z=>z.status!=='archiviert');NETZ.roh={l,arch:alle.filter(z=>z.status==='archiviert'),la:await daten('loeschanfragen?select=markt,besitzer,grund,status,gestellt_am&order=gestellt_am').catch(()=>null)||NETZ.roh.la};netzSicht();NETZ.admin=a===true;if(NETZ.admin)NETZ.n=new Map((await daten('absender?select=user_id,name').catch(()=>[])).map(x=>[x.user_id,String(x.name)]));if(NETZ.admin)NETZ.f=(await daten('feedback?select=id,besitzer,text,version,erledigt,gesendet_am&order=gesendet_am.desc&limit=300').catch(()=>null)||NETZ.f).filter(x=>!fbTot.has(x.id));else NETZ.f=[];NETZ.stand='da';konto.admin=NETZ.admin;localStorage.setItem('navi-konto',JSON.stringify(konto));
     const hz=l.find(z=>z.id===HEIMNETZ&&z.status==='freigegeben');if(hz&&!MK['']){const x=sauber(hz);if(x.orte.length||planForm(x)!==planForm(heimBau()))heimPlan()}
     for(const m of Object.values(MK)){if(!m.netz)continue;const z=l.find(x=>x.id===m.netz);
+      /* War schon für alle da und ist es nicht mehr: bleibt auf dem Handy, bis man ihn selbst entfernt. Kommt er zurück, geht es normal weiter. */
+      if(z)delete m.fort;else if(!m.heim&&(m.fremd||m.frei||m.status==='freigegeben')){m.fort=1;continue}
       if(!m.fremd){if(z){if(z.status==='abgelehnt'&&m.status!=='abgelehnt')m.neuAb=1;m.status=z.status;m.frei=z.einmal_frei?1:0;m.hinweis=z.hinweis;m.dort=[z.name,z.ort];
           const v=m.vid&&NETZ.v.find(x=>x.id===m.vid);if(v?.status==='freigegeben'){m.gesendet=JSON.stringify(JSON.parse(m.vsend)[2]);for(const k of['vid','vs','vh','vsend'])delete m[k];m.neuOk=1}else if(v){if(v.status==='abgelehnt'&&m.vs!=='abgelehnt')m.neuAb=1;m.vs=v.status;m.vh=v.hinweis}
           
@@ -1067,6 +1076,8 @@ async function nachsehen(){if(mode!=='lokal'||Date.now()-zuletzt<20000)return;zu
   const ok=Object.values(MK).find(m=>m.neuOk);if(ok){delete ok.neuOk;maerkteSave();if(!NETZ.admin)return toast('Deine Änderung an „'+ok.name+'“ ist jetzt für alle sichtbar.')}
   const neu=NETZ.admin?offeneP().filter(z=>!gemeldet.has(z.id+z.eingereicht_am)):[];neu.forEach(z=>gemeldet.add(z.id+z.eingereicht_am));
   if(neu.length)return toast(neu.length===1?(neu[0].vor?'Eine Änderung an „'+neu[0].name+'“':'Ein Markt')+' wartet auf deine Freigabe.':neu.length+' Märkte und Änderungen warten auf deine Freigabe.',()=>show({v:'maerkte'}),'Ansehen');
+  const la=anfragen().filter(x=>!gemeldet.has('la'+x.z.id+x.l.length));la.forEach(x=>gemeldet.add('la'+x.z.id+x.l.length));
+  if(la.length&&S.tab!=='archiv')return toast(la.length===1?'Für „'+la[0].z.name+'“ gibt es eine Löschanfrage.':'Für '+la.length+' Märkte gibt es Löschanfragen.',()=>{zuTab('archiv');ebenen()},'Ansehen');
   fbMelden()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){nachsehen();if(mode==='lokal')beliebtLaden()}});
 /* Gleiche Produkte zusammenlegen, unbekannte anlegen. Gibt die Plätze mit den Ids dieses Handys zurück. */
@@ -1122,6 +1133,45 @@ function verwerfen(){const id=akt,m=MK[id];if(!m||!m.eigen&&!m.vid)return;const 
 async function entscheiden(id,neu){const vs=NETZ.v.some(v=>v.id===id);const grund=(S.sheet.grund||'').trim();if(NETZ.schickt)return;if(neu==='abgelehnt'&&!grund){$('grund').focus();return toast('Schreib kurz dazu, was geändert werden muss.')}NETZ.schickt=1;
   try{await daten(vs?'rpc/vorschlag_entscheiden':'rpc/markt_entscheiden_stand',{method:'POST',body:JSON.stringify({[vs?'vorschlag':'markt']:id,neu,grund:neu==='abgelehnt'?grund:'',...(vs?{}:{stand:NETZ.l.find(z=>z.id===id)?.eingereicht_am})})});show({v:'maerkte'});toast(neu==='freigegeben'?vs?'Freigegeben. Alle sehen jetzt den neuen Stand.':'Freigegeben. Der Markt ist jetzt für alle sichtbar.':'Abgelehnt. Dein Grund steht jetzt rot beim Nutzer.');await netzLaden()}
   catch(e){if(!vs&&/veraltet/.test(e.message)){netzLaden();return toast('Der Markt wurde gerade noch geändert. Schau ihn dir bitte noch einmal an.')}toast(/veraltet/.test(e.message)?'Der Markt wurde inzwischen geändert, der Vorschlag passt nicht mehr dazu. Lehn ihn ab, dann kann er neu vorgeschlagen werden.':'Das hat nicht geklappt. Prüf die Verbindung und versuch es noch einmal.')}finally{NETZ.schickt=0}}
+/* ---- Löschanfragen und Archiv: datenbank/012. Nutzer fragen an, nur Admins entscheiden. Archivierte Märkte sieht außer ihnen niemand. ---- */
+/* Alles hier geht erst in die Datenbank, wenn Rückgängig nicht mehr angeboten wird, oder sofort beim Verlassen der App. sicht zeigt es schon vorher so an. */
+const SPAET=new Map;
+function netzSicht(){const s={l:[...NETZ.roh.l],arch:[...NETZ.roh.arch],la:[...NETZ.roh.la]};for(const x of SPAET.values())x.sicht(s);Object.assign(NETZ,s)}
+function spaetTun(id,text,sicht,tun){SPAET.get(id)?.los();const x={sicht},neu=()=>{netzSicht();zeigNetz()},t=setTimeout(()=>x.los(),6500);
+  x.los=()=>{if(x.an)return;x.an=1;clearTimeout(t);tun().then(()=>{sicht(NETZ.roh);if(SPAET.get(id)===x)SPAET.delete(id);return netzLaden()},()=>{if(SPAET.get(id)===x)SPAET.delete(id);neu();toast('Das hat nicht geklappt. Prüf die Verbindung und versuch es noch einmal.')})};
+  SPAET.set(id,x);neu();toast(text,()=>{if(x.an)return toast('Dafür war es schon zu spät.');clearTimeout(t);SPAET.delete(id);neu()})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const x of SPAET.values())x.los()});
+const rpc=(f,b)=>daten('rpc/'+f,{method:'POST',body:JSON.stringify(b),keepalive:true});
+const umzug=(s,id,von,nach)=>{const i=s[von].findIndex(z=>z.id===id);if(i>=0)s[nach].push({...s[von].splice(i,1)[0],entschieden_am:new Date().toISOString()})};
+const laStatus=(s,id,st)=>s.la=s.la.map(a=>a.markt===id&&a.status==='offen'?{...a,status:st}:a);
+const nameVon=id=>[...NETZ.l,...NETZ.arch].find(z=>z.id===id)?.name||'Markt';
+const insArchiv=id=>spaetTun(id,nameVon(id)+' ist im Archiv',s=>{umzug(s,id,'l','arch');laStatus(s,id,'bestaetigt')},()=>rpc('markt_archivieren',{markt:id}));
+const ausArchiv=id=>spaetTun(id,nameVon(id)+' ist wieder für alle sichtbar',s=>{umzug(s,id,'arch','l');s.la=s.la.filter(a=>a.markt!==id)},()=>rpc('markt_zurueckholen',{markt:id}));
+const anfrageAb=id=>spaetTun(id,'Abgelehnt, '+nameVon(id)+' bleibt',s=>laStatus(s,id,'abgelehnt'),()=>rpc('loeschung_ablehnen',{markt:id}));
+const endgueltig=id=>spaetTun(id,nameVon(id)+' endgültig gelöscht',s=>{s.arch=s.arch.filter(z=>z.id!==id);s.la=s.la.filter(a=>a.markt!==id)},()=>daten('maerkte?id=eq.'+id,{method:'DELETE',keepalive:true}));
+/* Offene Anfragen je Markt, die meisten zuerst */
+const anfragen=()=>istAdmin()?NETZ.l.filter(z=>z.status==='freigegeben').map(z=>({z,l:NETZ.la.filter(a=>a.markt===z.id&&a.status==='offen')})).filter(x=>x.l.length).sort((a,b)=>b.l.length-a.l.length):[];
+const meineAnfrage=id=>NETZ.la.find(a=>a.markt===id&&a.besitzer===konto?.id);
+function drawArchiv(){const wer=l=>`<ul>${l.map(a=>`<li>${esc(a.grund)} <small class="muted">${esc(vonWem(a)||'Ohne Namen')}, ${esc(day(a.gestellt_am))}</small></li>`).join('')}</ul>`,kopf=(z,t)=>`<b>${esc(z.name)}</b><br><small class="muted">${esc(z.ort)}</small><p style="margin-bottom:4px">${t}</p>`,an=anfragen();
+  const frage=({z,l})=>`<div class="fb" data-la="${esc(z.id)}">${kopf(z,`<b>${l.length===1?'Eine Person möchte':l.length+' Personen möchten'} diesen Markt löschen lassen</b>`)}${wer(l)}<button class="act" data-archiv="${esc(z.id)}">Ins Archiv</button> <button class="sec" data-laab="${esc(z.id)}">Ablehnen</button></div>`;
+  const ab=z=>{const l=NETZ.la.filter(a=>a.markt===z.id&&a.status==='bestaetigt');return `<div class="fb" data-ar="${esc(z.id)}">${kopf(z,'Im Archiv seit '+esc(day(z.entschieden_am))+(l.length?', '+(l.length===1?'eine Löschanfrage':l.length+' Löschanfragen'):''))}${l.length?wer(l):''}<button class="sec" data-zurueck="${esc(z.id)}">Zurückholen</button> <button class="sec weg1" data-endweg="${esc(z.id)}">Endgültig löschen</button></div>`};
+  $('v-archiv').innerHTML='<p class="muted">Diesen Reiter siehst nur du.</p><h2>Löschanfragen</h2>'+(NETZ.stand==='aus'?'<p>Das lässt sich gerade nicht laden. Prüf die Verbindung.</p>':an.length?an.map(frage).join(''):'<p>Gerade ist nichts offen.</p>')+'<h2 style="margin-top:26px">Im Archiv</h2>'+(NETZ.arch.length?[...NETZ.arch].sort((a,b)=>a.entschieden_am<b.entschieden_am?1:-1).map(ab).join(''):'<p>Das Archiv ist leer.</p>')}
+/* Unten auf der Seite Eintragen, bei Märkten, die schon alle sehen */
+function anfrageTeil(m){const z=m.netz&&!m.heim&&NETZ.l.find(z=>z.id===m.netz&&z.status==='freigegeben');if(!z)return'';if(istAdmin())return '<div class="btns"><button class="sec weg1" id="zumarchiv">Ins Archiv verschieben</button></div>';const a=meineAnfrage(z.id);
+  if(a?.status==='offen')return '<p class="muted">Du hast angefragt, diesen Markt zu löschen. Das wird geprüft.</p><div class="btns"><button class="sec" id="anfrageweg">Anfrage zurückziehen</button></div>';
+  return (a?.status==='abgelehnt'?'<p class="muted">Deine Löschanfrage wurde abgelehnt, der Markt bleibt.</p>':'')+'<div class="btns"><button class="sec weg1" id="anfragen">Löschen anfragen</button></div>'}
+const LGRUENDE=['Den Markt gibt es nicht mehr.','Der Markt ist doppelt.','Den Markt gab es dort nie.'];
+const anfrageSheet=s=>head('Löschen anfragen')+`<p>${esc(s.name)}, ${esc(s.ort)}</p><label class="f" style="margin-bottom:12px">Warum soll der Markt weg?<textarea id="grund" maxlength="300" placeholder="Zum Beispiel: Der Markt hat geschlossen">${esc(s.grund||'')}</textarea></label><div class="chips">${LGRUENDE.map(g=>`<button data-gr="${esc(g)}">${esc(g)}</button>`).join('')}</div><p class="muted">Deine Anfrage wird geprüft, bis dahin bleibt der Markt. Dein Name geht mit, andere Nutzer sehen ihn nicht.</p><div class="btns stick"><button class="act" id="anfragelos">Anfrage senden</button></div>`;
+async function anfrageSenden(){const s=S.sheet,g=(s.grund||'').trim();if(NETZ.schickt)return;if(g.length<3){$('grund').focus();return toast('Schreib kurz dazu, warum der Markt weg soll.')}if(!absender())return show({v:'absender',dann:'anfrage',merk:s});NETZ.schickt=1;
+  try{await absenderSenden();await rpc('loeschung_anfragen',{markt:s.id,grund:g});show(null);await netzLaden();toast('Anfrage gesendet. Sie wird jetzt geprüft.')}
+  catch(e){toast(/schon abgelehnt/.test(e.message)?'Deine Anfrage wurde vor Kurzem abgelehnt. Nach 30 Tagen kannst du neu anfragen.':/zu viele|Gesamtgrenze/.test(e.message)?'Heute sind es schon zu viele Anfragen. Versuch es morgen noch einmal.':/nicht freigegeben/.test(e.message)?'Diesen Markt gibt es in der App schon nicht mehr.':e.status?'Das hat nicht geklappt. Versuch es später noch einmal.':'Keine Verbindung. Versuch es später noch einmal.')}finally{NETZ.schickt=0}}
+async function anfrageWeg(){const id=MK[akt]?.netz;if(NETZ.schickt||!id)return;NETZ.schickt=1;try{await daten('loeschanfragen?markt=eq.'+id+'&besitzer=eq.'+konto.id,{method:'DELETE'});await netzLaden();toast('Anfrage zurückgezogen, der Markt bleibt.')}catch{toast('Das hat nicht geklappt. Prüf die Verbindung und versuch es noch einmal.')}finally{NETZ.schickt=0}}
+
+const fragSheet=s=>{const n=s.art==='handy'&&MK[s.id]?(s.id===akt?[...D.orte]:MK[s.id].orte).length:0;
+  const [t,x,k]={handy:['Markt löschen?',(MK[s.id]?.netz&&!MK[s.id].fort?'Der Markt verschwindet auch aus der Prüfung. ':'')+'Der Plan'+(n?' und '+(n===1?'ein eingetragener Platz':n+' eingetragene Plätze')+' werden':' wird')+' gelöscht. Deine Einkaufsliste bleibt.','Löschen'],archiv:['Ins Archiv verschieben?','Danach sieht ihn außer dir niemand mehr. Du kannst ihn jederzeit zurückholen.','Ins Archiv'],ende:['Endgültig löschen?','Der Markt, sein Plan und alle Plätze sind danach für immer weg.','Endgültig löschen']}[s.art];
+  return head(t)+`<p><b>${esc(s.name)}</b>, ${esc(s.ort)}</p><p>${x}</p><div class="btns"><button class="act weg2" id="fragja">${k}</button><button class="sec" id="close2">Abbrechen</button></div>`};
+const fragen=(art,id,z)=>show({v:'frag',art,id,name:z.name,ort:z.ort,von:/^(maerkte|bauen)$/.test(S.sheet?.v)?S.sheet.v:''});
+function fragJa(){const {art,id,von}=S.sheet;if(art==='handy'){if(von==='maerkte')show({v:'maerkte'});return marktWeg(id)}show(null);art==='archiv'?insArchiv(id):endgueltig(id)}
 /* ---- Feedback: Jeder kann schreiben, lesen und abhaken können nur Admins: datenbank/007_feedback.sql ---- */
 const fbOffen=()=>NETZ.admin?NETZ.f.filter(x=>!x.erledigt).length:0;
 /* Bis 0.15 stand dort, dass kein Name mitgeht. Deshalb erscheint er erst bei Feedback ab 0.16. */
@@ -1173,7 +1223,7 @@ const mzeile=e=>{const r=`<button class="row ${e.an?'real':'ex'}${e.rot?' rot':'
 const VIELE=30;
 function marktTreffer(){const s=S.sheet,q=(s.q||'').trim(),h=MK[''],hier=new Set([HEIMNETZ,...Object.values(MK).map(m=>m.netz)]),offen=NETZ.admin?offeneP():[];
   const mein=[{a:'data-markt=""',m:{name:'Edeka',ort:'Stift Quernheim, 32278 Kirchlengern'},klein:h&&(h.eigen||h.vid)?VSTAND(h)+(h.vs==='abgelehnt'&&h.vh?': '+h.vh:''):'',rechts:akt?'Wählen':'Ausgewählt',an:!akt,rot:h?.vs==='abgelehnt'},
-    ...Object.entries(MK).filter(([id])=>id).map(([id,m])=>({a:`data-markt="${esc(id)}"`,m,weg:m.netz||m.fremd?'':id,marke:m.fremd||m.netz&&(m.status==='abgelehnt'||m.vs==='abgelehnt'||!geaendert(m))?'':m.netz?'Änderungen noch einreichen':'Nur auf deinem Handy',klein:!m.regale.length?'noch ohne Plan':m.fremd?(m.eigen||m.vid?VSTAND(m)+(m.vs==='abgelehnt'&&m.vh?': '+m.vh:''):''):!m.netz?'':m.vid?({eingereicht:'Deine Änderung wartet auf Freigabe',abgelehnt:'Deine Änderung wurde abgelehnt'}[m.vs]||STATUS[m.status])+(m.vs==='abgelehnt'&&m.vh?': '+m.vh:''):STATUS[m.status]+(m.netz&&m.status==='abgelehnt'&&m.hinweis?': '+m.hinweis:''),rechts:id===akt?'Ausgewählt':'Wählen',an:id===akt,rot:m.vs==='abgelehnt'||!m.fremd&&m.netz&&m.status==='abgelehnt'}))];
+    ...Object.entries(MK).filter(([id])=>id).map(([id,m])=>({a:`data-markt="${esc(id)}"`,m,weg:m.netz||m.fremd?'':id,marke:m.fort||m.fremd||m.netz&&(m.status==='abgelehnt'||m.vs==='abgelehnt'||!geaendert(m))?'':m.netz?'Änderungen noch einreichen':'Nur auf deinem Handy',klein:m.fort?'Gibt es in der App nicht mehr':!m.regale.length?'noch ohne Plan':m.fremd?(m.eigen||m.vid?VSTAND(m)+(m.vs==='abgelehnt'&&m.vh?': '+m.vh:''):''):!m.netz?'':m.vid?({eingereicht:'Deine Änderung wartet auf Freigabe',abgelehnt:'Deine Änderung wurde abgelehnt'}[m.vs]||STATUS[m.status])+(m.vs==='abgelehnt'&&m.vh?': '+m.vh:''):STATUS[m.status]+(m.netz&&m.status==='abgelehnt'&&m.hinweis?': '+m.hinweis:''),rechts:id===akt?'Ausgewählt':'Wählen',an:id===akt,rot:m.vs==='abgelehnt'||!m.fremd&&m.netz&&m.status==='abgelehnt'}))];
   const mehr=NETZ.l.filter(z=>z.status==='freigegeben'&&!hier.has(z.id)).map(z=>({a:`data-holen="${esc(z.id)}"`,m:z,klein:'',rechts:'Wählen'}));
   const liste=(l,t)=>l.length?(t?`<h3>${t}</h3>`:'')+l.slice(0,VIELE).map(mzeile).join('')+(l.length>VIELE?`<p class="muted" style="margin-top:10px">Noch ${l.length-VIELE} weitere. Gib oben deine PLZ, den Ort oder den Namen ein, dann findest du deinen schneller.</p>`:''):'';
   const netz=NETZ.stand==='laedt'&&!NETZ.l.length?'<p class="muted" style="margin-top:12px">Märkte von anderen laden noch.</p>':'',umkreis='<p style="margin-top:14px">Im Umkreis von 30 km gibt es noch keinen passenden Markt in der App.</p>';
@@ -1323,13 +1373,13 @@ const show=o=>{zoomLeer();S.sheet=o;$('dlg').scrollTop=0;sheet();ebenen()};
 /* Zurück-Taste vom Handy: Jede Ebene (Reiter, Fenster, Platz ändern) bekommt einen Eintrag im Verlauf. Zurück nimmt die oberste Ebene weg.
    Wer in der App selbst zurückgeht, räumt den Eintrag mit auf. Solange das läuft, wartet der Abgleich. */
 let tief=0,laeuft=0;
-const unter=s=>s?.v==='eintragen'&&(s.from==='route'||s.from==='zeigen')||s?.v==='neumarkt'||s?.v==='pruefen'||s?.v==='bauen'&&(s.lauf||s.grund),tiefe=()=>(S.tab!=='suche')+(S.sheet?1:0)+(unter(S.sheet)?1:0)+(S.sheet?.ab?1:0)+(klappe()?1:0);
+const unter=s=>s?.v==='eintragen'&&(s.from==='route'||s.from==='zeigen')||s?.v==='neumarkt'||s?.v==='pruefen'||s?.v==='frag'&&!!s.von||s?.v==='bauen'&&(s.lauf||s.grund),tiefe=()=>(S.tab!=='suche')+(S.sheet?1:0)+(unter(S.sheet)?1:0)+(S.sheet?.ab?1:0)+(klappe()?1:0);
 function ebenen(){if(laeuft)return;const soll=tiefe();
   try{while(tief<soll){history.pushState({nav:tief+1},'');tief++}
     if(tief>soll){const n=soll-tief;tief=soll;laeuft=setTimeout(()=>{laeuft=0;ebenen()},400);history.go(n)}}catch{}}
 addEventListener('popstate',e=>{const ziel=e.state?.nav||0;if(laeuft){clearTimeout(laeuft);laeuft=0;return ebenen()}
   if(ziel>tief){tief=ziel;return ebenen()}
-  tief=ziel;while(tiefe()>ziel){const s=S.sheet;if(klappe())zuKlapp();else if(unter(s)){S.sheet=s.v==='bauen'?{v:'bauen'}:s.v==='pruefen'?(s.ab?{v:'pruefen',id:s.id}:{v:'maerkte'}):s.v==='neumarkt'?{v:s.id?'bauen':'maerkte'}:s.from==='route'?{v:'route'}:{v:'zeigen',id:s.id};sheet()}else if(s){S.sheet=null;sheet()}else zuTab('suche')}});
+  tief=ziel;while(tiefe()>ziel){const s=S.sheet;if(klappe())zuKlapp();else if(unter(s)){S.sheet=s.v==='bauen'?{v:'bauen'}:s.v==='pruefen'?(s.ab?{v:'pruefen',id:s.id}:{v:'maerkte'}):s.v==='neumarkt'?{v:s.id?'bauen':'maerkte'}:s.v==='frag'?{v:s.von}:s.from==='route'?{v:'route'}:{v:'zeigen',id:s.id};sheet()}else if(s){S.sheet=null;sheet()}else zuTab('suche')}});
 try{history.scrollRestoration='manual';history.replaceState({nav:0},'')}catch{}
 function edit(id){if(MK[akt]&&!F.length&&!MK[akt].fremd){bauen();return toast('Setz zuerst die Regale, dann kannst du den Platz eintragen.')}
   const o=D.orte.has(id)?place(byId(id)):null;show({v:'eintragen',id,from:S.sheet?.v||(S.tab==='liste'?'liste':''),e:o?{f:o.f||'',x:o.x,y:o.y,h:o.h||'',n:o.n||''}:{f:last?.f||'',x:last?.x,y:last?.y,h:'',n:''}})}
@@ -1361,7 +1411,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
   if(b.className==='wknopf'){const w=b.parentElement;klappe()===w?(zuKlapp(),ebenen()):aufKlapp(w)}
   else if('nimm' in x){const d=WAHL[b.closest('.wahl').dataset.wahl],gl=x.nimm===d.w();b.parentElement.querySelectorAll('[aria-selected=true]').forEach(e=>e.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');zuKlapp(()=>{if(!gl)d.nimm(x.nimm);ebenen()})}
   else if(x.doch)doch(x.doch);
-  else if(x.tab){zuTab(x.tab);ebenen();if(x.tab==='markt'&&MK[akt]?.netz||x.tab==='feedback'&&NETZ.admin)netzLaden()}
+  else if(x.tab){zuTab(x.tab);ebenen();if(x.tab==='markt'&&MK[akt]?.netz||/^(feedback|archiv)$/.test(x.tab)&&istAdmin())netzLaden()}
   else if(x.fb)fbHaken(x.fb);
   else if(x.fbweg)fbLoeschen(x.fbweg);
   else if(x.open){if(S.tab==='suche'&&!s&&S.q.trim())gesucht(byId(x.open));show({v:'zeigen',id:x.open})}
@@ -1370,7 +1420,11 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
   else if(x.here)setHere(x.here,byId(x.here).name);
   else if('markt' in x){const n=x.markt!==akt;show(null);if(n){wechsel(x.markt);toast('Gewählt: '+$('shopname').textContent)}}
   else if(x.gr){s.grund=((s.grund||'').trim()+' '+x.gr).trim().slice(0,300);sheet()}
-  else if(x.mweg)marktWeg(x.mweg);
+  else if(x.mweg)fragen('handy',x.mweg,MK[x.mweg]);
+  else if(x.archiv)insArchiv(x.archiv);
+  else if(x.laab)anfrageAb(x.laab);
+  else if(x.zurueck)ausArchiv(x.zurueck);
+  else if(x.endweg)fragen('ende',x.endweg,NETZ.arch.find(z=>z.id===x.endweg));
   else if(x.holen)holen(x.holen);
   else if(x.pruef)show({v:'pruefen',id:x.pruef});
   else if(x.bau)dazu(x.bau);
@@ -1387,7 +1441,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
     case'einreichen':einreichen();break;
     case'zuablehnen':show({v:'pruefen',id:s.id,ab:1});break;
     case'freigeben':case'ablehnen':entscheiden(s.id,b.id==='freigeben'?'freigegeben':'abgelehnt');break;
-    case'close':if(s?.v==='bauen'&&(s.lauf||s.grund))bauen();else if(s?.v==='pruefen')show(s.ab?{v:'pruefen',id:s.id}:{v:'maerkte'});else if(s?.v==='neumarkt')show({v:s.id?'bauen':'maerkte'});else show(null);break;
+    case'close':case'close2':if(s?.v==='frag'&&s.von)show({v:s.von});else if(s?.v==='bauen'&&(s.lauf||s.grund))bauen();else if(s?.v==='pruefen')show(s.ab?{v:'pruefen',id:s.id}:{v:'maerkte'});else if(s?.v==='neumarkt')show({v:s.id?'bauen':'maerkte'});else show(null);break;
     case'marktneu':{const p=T5(s?.q||'');show({v:'neumarkt'});if(p){$('mplz').value=p;plzTippen(p)}break}
     case'vladen':case'upd':updaten();break;
     case'vspaeter':spaeter();break;
@@ -1405,7 +1459,12 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
     case'bauweiter':show({v:'bauen',lauf:1});break;
     case'laufweg':planNeu(m=>m.lauf=m.heim?EDEKA.filter(e=>!/^(pfand|kasse)/.test(e.id)).map(e=>e.id):[]);sheet();break;
     case'baufertig':show(null);zuTab('markt');ebenen();toast('Plan gespeichert. Tipp auf ein Regal und trag ein, was dort steht.');break;
-    case'marktweg':marktWeg(akt);break;
+    case'marktweg':{const m=MK[akt];if(m)m.fremd?marktWeg(akt):fragen('handy',akt,m);break}
+    case'fragja':fragJa();break;
+    case'zumarchiv':fragen('archiv',MK[akt].netz,MK[akt]);break;
+    case'anfragen':show({v:'anfrage',id:MK[akt].netz,name:MK[akt].name,ort:MK[akt].ort});break;
+    case'anfragelos':anfrageSenden();break;
+    case'anfrageweg':anfrageWeg();break;
     case'create':{const id='p-'+nid(),a=richtig({name:S.q.trim().slice(0,60)});if(put('produkte',id,a))edit(id);break}
     case'save':{const {f,x:px,y:py,h,n}=s.e,id=s.id,old=D.orte.get(id)||null,v={m:2,f,x:px,y:py,h:h||'',n:n.trim(),t:new Date().toISOString()};
       /* Aus der Liste heraus: zurück zur Liste, der Artikel gleitet zu seinem Regal */
@@ -1422,7 +1481,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
 document.addEventListener('click',ev=>{const w=ev.target.closest('.wide'),svg=w?.querySelector('svg');if(!svg||Date.now()-zoomZeit<250)return;const p=hitTest(svg,ev);if(!p)return toast('Tipp direkt auf ein Regal.');
   if(w.id==='mp')show({v:'regal',f:p.f});else{Object.assign(S.sheet.e,p);sheet()}});
 document.addEventListener('submit',ev=>{const s=S.sheet;if(ev.target.id==='fbf'){ev.preventDefault();return fbSenden()}if(ev.target.id==='absf'){ev.preventDefault();const n=$('absn').value.replace(/\s+/g,' ').trim();if(n.length<2){$('absn').focus();return toast('Trag bitte deinen Namen ein.')}
-    try{localStorage.setItem('navi-name',n)}catch{return toast('Dieses Handy speichert gerade nichts.')}show(null);draw();return s.dann==='einreichen'?einreichen():s.dann==='feedback'?fbSenden():s.dann?vorschlagen():toast('Name gespeichert: '+n)}
+    try{localStorage.setItem('navi-name',n)}catch{return toast('Dieses Handy speichert gerade nichts.')}show(null);draw();return s.dann==='einreichen'?einreichen():s.dann==='feedback'?fbSenden():s.dann==='anfrage'?(show(s.merk),anfrageSenden()):s.dann?vorschlagen():toast('Name gespeichert: '+n)}
   if(ev.target.id==='marktf'){ev.preventDefault();const name=$('mname').value.trim(),plz=$('mplz').value.trim(),stadt=$('mort').value.trim(),str=$('mstr').value.trim().replace(/,+$/,''),ort=((str?str+', ':'')+plz+' '+stadt).slice(0,80),gl=m=>norm(m.name)===norm(name)&&norm(m.ort)===norm(ort);
     if(!name){$('mname').focus();return toast('Wie heißt der Markt?')}
     if(!/^\d{5}$/.test(plz)){$('mplz').focus();return toast('Trag noch die PLZ ein, fünf Ziffern. Damit finden andere den Markt.')}
@@ -1551,7 +1610,7 @@ hot?.ready?hot.ready(start):start(hot?.data);
 </script><script>
 /* Nur Webseite: Installieren, Tastatur, Diktat, automatische Aktualisierung. Die Android-App enthält das nicht. */
 (()=>{
-const $=i=>document.getElementById(i),r=document.documentElement,STAND='8b4b3bd225c9',APK='Wo-stehts-0.16.apk';
+const $=i=>document.getElementById(i),r=document.documentElement,STAND='8b0fcbcaded2',APK='Wo-stehts-0.17.apk';
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,android=/Android/.test(navigator.userAgent);
 const alsApp=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 if(!window.CSS?.supports?.('color','light-dark(#fff,#000)')||!('showPopover' in HTMLElement.prototype)){

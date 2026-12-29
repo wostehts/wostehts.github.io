@@ -58,10 +58,10 @@ main{padding-block:18px}
 h2{font-size:26px;margin-bottom:8px}h3{font-size:20px;margin:22px 0 2px}
 p{margin:0 0 10px}.muted{color:var(--soft)}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:2}
-nav .w{display:grid;grid-template-columns:repeat(3,1fr);padding-block:6px}
-nav button{display:grid;justify-items:center;gap:2px;font-size:14px;font-weight:600;color:var(--soft);padding:6px}
+nav .w{display:grid;grid-template-columns:repeat(4,1fr);padding-block:6px}
+nav button{display:grid;justify-items:center;gap:2px;font-size:14px;font-weight:600;color:var(--soft);padding:6px 1px;white-space:nowrap}
 nav button[aria-current=page]{color:var(--link)}nav .w{position:relative}nav button{position:relative;transition:color .25s}
-#pille{position:absolute;left:16px;top:6px;bottom:6px;width:calc((100% - 32px)/3);background:var(--tint);border-radius:10px;transition:transform .32s cubic-bezier(.3,.1,.2,1)}
+#pille{position:absolute;left:16px;top:6px;bottom:6px;width:calc((100% - 32px)/4);background:var(--tint);border-radius:10px;transition:transform .32s cubic-bezier(.3,.1,.2,1)}
 main{position:relative}main>section.geht{position:absolute;inset-inline:16px;pointer-events:none}
 /* Auswahlfeld im Stil der App, klappt an Ort und Stelle auf */
 .wahl{border:1px solid var(--soft);border-radius:10px;background:var(--bg);font-weight:400;margin-top:6px;overflow:hidden;transition:border-color .2s}.wahl.auf{border-color:var(--nr)}
@@ -96,6 +96,9 @@ dialog::backdrop{background:#0d0926a6}
 .menge{flex-basis:100%;display:flex;align-items:center;gap:8px;padding:2px 0 12px}.menge button{flex:none;width:48px;background:var(--tint);font-size:24px;padding:0}.menge input{height:46px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);text-align:center}.item .menge input{width:64px}.menge .ok{width:auto;font-size:16px;padding-inline:14px;background:var(--haupt);color:var(--auf)}
 .stop{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.stop>div{flex:1}.stop h3{margin:3px 0 0}.no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--nr);color:#fff;font:700 19px/34px "Barlow Semi Condensed",sans-serif;text-align:center}
 dialog.tippt{height:94dvh}
+nav button i{position:absolute;top:2px;left:calc(50% + 6px);min-width:20px;height:20px;padding-inline:5px;border-radius:10px;background:var(--nr);color:#fff;font:700 13px/20px Barlow,sans-serif}
+#fbf{scroll-margin-top:12px}#fbf .f{margin-bottom:12px}#fbf .act{width:100%;min-height:50px;margin-bottom:12px}.fb{padding:12px 0;border-bottom:1px solid var(--line)}.fb p{margin:2px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.fb.weg p{color:var(--soft)}
+.mzeile{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.mzeile .row{border:0;flex:1}.mweg{flex:none;width:44px;background:var(--tint);display:grid;place-items:center}
 .teil{display:flex;gap:12px;padding:14px 16px;margin-bottom:18px;border-radius:12px;border:2px solid var(--line)}.teil>svg{flex:none;color:var(--link)}.teil>div{flex:1}.teil h2{font-size:22px;margin:1px 0 6px}.teil p{margin:0}.teil .btns{margin-block:12px 0}.teil .btns+p{margin-top:10px}.teil .sec,.teil .doch{background:var(--bg)}.teil.lokal,.teil.neu1{background:var(--tint);border-color:var(--nr)}.row .marke{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:3px 9px 3px 6px;border-radius:7px;background:var(--nr);color:#fff;font-size:14px;font-weight:600}.marke svg{width:17px;height:17px}
 .mq{width:100%;height:50px;margin:12px 0 4px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);padding-inline:14px;font-size:17px}.nah{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-block:8px 6px}.nah:disabled{opacity:.6}.zwei{display:grid;grid-template-columns:112px 1fr;gap:12px}#plzinfo:empty{display:none}
 /* Die Route ist eine eigene Seite, kein Fenster von unten */
@@ -107,7 +110,7 @@ dialog.route::backdrop{background:none}dialog.route{box-shadow:0 0 24px #0d09264
 .kasten{padding:14px 16px;margin-bottom:18px;border-left:6px solid #d3203a}.kasten h2{color:var(--r);font-size:24px}.kasten .btns{margin-block:12px 0}
 .f textarea{display:block;width:100%;min-height:110px;margin-top:6px;border:2px solid var(--nr);border-radius:10px;background:var(--bg);color:inherit;padding:10px 12px;font:inherit;font-weight:400}
 /* Baukasten: Der Plan bleibt oben stehen, ein Finger verschiebt Regale */
-.fix .bau svg{max-height:42dvh;touch-action:none}.bau svg *{pointer-events:none}/* Abstand zum Rand, dort liegt die Zurück-Geste vom Handy */.plan.bau{margin-inline:4px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.chips button{background:var(--tint);font-weight:600;padding:8px 14px}.chips button:disabled{opacity:.5}.chips .weg1{color:light-dark(#b3182c,#ff9aa5)}
+.fix .bau svg{max-height:42dvh;touch-action:none}.bau svg *{pointer-events:none}/* Abstand zum Rand, dort liegt die Zurück-Geste vom Handy */.plan.bau{margin-inline:4px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.chips button{background:var(--tint);font-weight:600;padding:8px 14px}.chips button:disabled{opacity:.5}.chips .weg1,.btns .weg1,.mweg{color:light-dark(#b3182c,#ff9aa5)}
 #toast{position:fixed;left:50%;bottom:92px;translate:-50% 0;margin:0;border:0;background:#1c1740;color:#fff;border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 32px)}
 #toast:not(:popover-open){display:none}body>#toast{top:auto}@media(prefers-color-scheme:dark){#toast{background:#3a3560}}dialog>#toast{top:8px;bottom:auto}#toast button{flex:none;color:var(--mark);font-weight:600;padding-inline:10px}
 </style><style>@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(barlow-latin-400-normal.woff2)}@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(barlow-latin-500-normal.woff2)}@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2)}@font-face{font-family:'Barlow Semi Condensed';font-weight:600;font-display:swap;src:url(barlow-semi-condensed-latin-600-normal.woff2)}@font-face{font-family:'Barlow Semi Condensed';font-weight:700;font-display:swap;src:url(barlow-semi-condensed-latin-700-normal.woff2)}/* Nur Webseite: Abstand zu Kamera und Home-Strich, Platz für die Bildschirmtastatur (--tast, gesetzt in zusatz.js) */
@@ -127,13 +130,13 @@ body{padding-bottom:calc(88px + var(--u))}nav{padding-bottom:var(--u)}
 #sprich{margin:2px 0 10px}
 </style></head><body>
 <header><div class="w">
-<button id="shop"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1a6 6 0 0 0-6 6c0 4.500 6 12 6 12s6-7.500 6-12a6 6 0 0 0-6-6Z" fill="currentColor"/><circle cx="10" cy="7" r="2.300" fill="var(--haupt)"/></svg><span id="shopname">Edeka, Stift Quernheim</span><span aria-hidden="true">▾</span></button><span id="version">0.14</span>
+<button id="shop"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1a6 6 0 0 0-6 6c0 4.500 6 12 6 12s6-7.500 6-12a6 6 0 0 0-6-6Z" fill="currentColor"/><circle cx="10" cy="7" r="2.300" fill="var(--haupt)"/></svg><span id="shopname">Edeka, Stift Quernheim</span><span aria-hidden="true">▾</span></button><span id="version">0.15</span>
 <h1 id="title">Was suchst du?</h1>
 </div></header>
 <div class="note"><div class="w" id="state" role="status"></div></div>
 <main class="w"><section id="v-suche"><div id="suchband"><input id="q" type="search" placeholder="Zum Beispiel Milch" aria-label="Produkt suchen" autocomplete="off" enterkeyhint="search"></div><div id="treffer"></div></section><section id="v-liste" hidden>
 <form class="add" id="addf"><input id="newitem" placeholder="Zum Beispiel 5 Äpfel" aria-label="Artikel für die Einkaufsliste" autocomplete="off"><button class="act" id="dazu" aria-live="polite">Dazu</button></form><button class="sec neu" id="diktat" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Einkauf diktieren</button><div id="items"></div></section>
-<section id="v-markt" hidden></section></main>
+<section id="v-markt" hidden></section><section id="v-feedback" hidden><form id="fbf"><label class="f">Was gefällt dir nicht oder fehlt dir?<textarea id="fbt" maxlength="1000" placeholder="Schreib es einfach so auf, wie es dir einfällt."></textarea></label><button class="act" id="fbs">Absenden</button><p class="muted">Dein Feedback geht direkt an den Entwickler der App, andere sehen es nicht. Mitgeschickt werden nur die Version der App und eine zufällige Kennung, kein Name.</p></form><div id="fbl"></div></section></main>
 <nav aria-label="Bereiche"><div class="w"><i id="pille"></i><div id="tabs" style="display:contents"></div></div></nav>
 <dialog id="dlg" aria-labelledby="dt"><div class="in" id="body"></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
@@ -750,12 +753,13 @@ function teilen(kurz){if(mode!=='lokal')return'';const m=MK[akt]||{heim:1,fremd:
   if(!m.netz)return teilKasten('lokal','Nur auf deinem Handy','Reich den Markt ein, damit ihn alle finden. Er wird kurz geprüft, deine Einkaufsliste bleibt bei dir.','<button class="act" id="einreichen">Jetzt einreichen</button>');
   if(geaendert(m))return teilKasten('lokal','Änderungen nur auf deinem Handy',m.status==='freigegeben'?'Reich sie ein, damit alle sie sehen. Bis zur Freigabe ist der Markt für andere ausgeblendet.':'Du hast seit dem Einreichen etwas geändert. Reich den Markt noch einmal ein.','<button class="act" id="einreichen">Änderungen einreichen</button>');
   return m.status==='eingereicht'&&!kurz?teilKasten('wartet','Wartet auf Freigabe','Du hast den Markt eingereicht. Sobald er freigegeben ist, finden ihn alle.'):''}
+const WEG='<button class="sec weg1" id="marktweg">Markt löschen</button>';
 function marktKnoepfe(){if(mode!=='lokal')return'';const m=MK[akt]||{heim:1,fremd:1,eigen:0,orte:[]};
   if(m.fremd)return m.vs==='abgelehnt'?'':`<div class="btns"><button class="sec" id="planen">Plan ändern</button>${offenM(m)||m.heim?'':'<button class="sec" id="marktweg">Aus meiner Auswahl entfernen</button>'}</div>`
     +(offenM(m)?'':'<p class="muted">Stimmt etwas nicht, kannst du den Plan ändern oder Plätze eintragen und das für alle vorschlagen.</p>');
   if(m.netz&&m.status==='abgelehnt')return'';
-  return '<div class="btns"><button class="sec" id="planen">Plan ändern</button></div>'+(m.netz&&m.status==='freigegeben'&&!geaendert(m)?'<p><span class="tag">Für alle sichtbar</span></p>':'')}
-function drawMarket(){if(MK[akt]&&!F.length){$('v-markt').innerHTML=ablehnung()+'<h2>Dieser Markt hat noch keinen Plan</h2><p>Setz zuerst die Regale. Danach kannst du eintragen, was wo steht.</p><div class="btns"><button class="act" id="planen">Plan zeichnen</button></div>';return}
+  return '<div class="btns"><button class="sec" id="planen">Plan ändern</button>'+(m.netz?'':WEG)+'</div>'+(m.netz&&m.status==='freigegeben'&&!geaendert(m)?'<p><span class="tag">Für alle sichtbar</span></p>':'')}
+function drawMarket(){if(MK[akt]&&!F.length){$('v-markt').innerHTML=ablehnung()+'<h2>Dieser Markt hat noch keinen Plan</h2><p>Setz zuerst die Regale. Danach kannst du eintragen, was wo steht.</p><div class="btns"><button class="act" id="planen">Plan zeichnen</button>'+(MK[akt].netz||MK[akt].fremd?'':WEG)+'</div>';return}
   const G=groups(),real=G.filter(g=>D.orte.has(g.id)),un=F.filter(f=>!fname(f.id)).length;
   const m=new Map;real.sort((a,b)=>cmp(place(a),place(b))).forEach(g=>{const k=where(place(g));m.set(k,[...m.get(k)||[],g])});
   $('v-markt').innerHTML=ablehnung()+teilen()+`<h2>Tipp auf das Regal, vor dem du stehst</h2><p class="muted">Dann kannst du es benennen und Produkte dazu eintragen. Mit zwei Fingern vergrößerst du den Plan. ${un?un+' Regale mit Fragezeichen haben noch keinen Namen.':'Alle Regale haben einen Namen.'}</p><div class="plan wide" id="mp">${plan({pick:1})}</div>
@@ -766,18 +770,21 @@ function drawMarket(){if(MK[akt]&&!F.length){$('v-markt').innerHTML=ablehnung()+
 /* Reiter wechseln: Der alte Bereich gleitet hinaus, der neue von der anderen Seite herein. Bei allen Reitern gleich. */
 let gleiten=[];
 function zuTab(t){const alt=S.tab,y=scrollY;if(alt===t){draw();return}gleiten.splice(0).forEach(a=>a.finish());
-  const T=['suche','liste','markt'],r=T.indexOf(t)>T.indexOf(alt)?1:-1;S.tab=t;S.anz=null;scrollTo(0,0);draw();
+  const T=REITER,r=T.indexOf(t)>T.indexOf(alt)?1:-1;S.tab=t;S.anz=null;scrollTo(0,0);draw();
   if(ruhig.matches||S.sheet)return;const a=$('v-'+alt),n=$('v-'+t),o={duration:320,easing:'cubic-bezier(.3,.1,.2,1)'},los=(e,k,x)=>{const an=e.animate(k,{...o,...x});gleiten.push(an);return an};
   a.hidden=false;a.classList.add('geht');a.style.top=18-y+'px';a.inert=true;
   const weg=los(a,[{transform:'none',opacity:1},{transform:`translateX(${-r*60}%)`,opacity:0,offset:.7},{transform:`translateX(${-r*80}%)`,opacity:0}]);weg.onfinish=weg.oncancel=()=>{a.classList.remove('geht');a.style.top='';a.inert=false;a.hidden=S.tab!==alt};
   los(n,[{transform:`translateX(${r*100}%)`,opacity:.2},{transform:'none',opacity:1}]);
   los($('title'),[{opacity:0,transform:`translateX(${r*24}px)`},{opacity:1,transform:'none'}])}
-const ICON={suche:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',liste:'<path d="M4 6h2M4 12h2M4 18h2M10 6h11M10 12h11M10 18h11"/>',markt:'<path d="M4 3v18M20 3v18M4 8h16M4 14h16M4 20h16"/>'};
+const REITER=['suche','liste','markt','feedback'];
+const ICON={feedback:'<path d="M4 4h16v12H11l-5 4v-4H4z"/>',suche:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',liste:'<path d="M4 6h2M4 12h2M4 18h2M10 6h11M10 12h11M10 18h11"/>',markt:'<path d="M4 3v18M20 3v18M4 8h16M4 14h16M4 20h16"/>'};
+function reiter(){
+  $('pille').style.transform=`translateX(${REITER.indexOf(S.tab)*100}%)`;$('tabs').innerHTML=[['suche','Suchen'],['liste','Liste'],['markt','Eintragen'],['feedback','Feedback']].map(([k,t])=>{const n=k==='liste'?[...D.liste.values()].filter(i=>!i.done).length:0;return `<button data-tab="${k}" ${S.tab===k?'aria-current="page"':''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true">${ICON[k]}</svg>${t}${n?' ('+n+')':''}${k==='feedback'&&fbOffen()?`<i aria-label="${fbOffen()} offen">${fbOffen()>99?'99+':fbOffen()}</i>`:''}</button>`}).join('');}
 function draw(){merk={p:new Map};
-  $('pille').style.transform=`translateX(${['suche','liste','markt'].indexOf(S.tab)*100}%)`;$('tabs').innerHTML=[['suche','Suchen'],['liste','Liste'],['markt','Eintragen']].map(([k,t])=>{const n=k==='liste'?[...D.liste.values()].filter(i=>!i.done).length:0;return `<button data-tab="${k}" ${S.tab===k?'aria-current="page"':''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true">${ICON[k]}</svg>${t}${n?' ('+n+')':''}</button>`}).join('');
-  for(const k of['suche','liste','markt'])$('v-'+k).hidden=S.tab!==k;
-  $('title').textContent={suche:'Was suchst du?',liste:'Einkaufsliste',markt:'Plätze eintragen'}[S.tab];
-  ({suche:drawSearch,liste:drawList,markt:drawMarket})[S.tab]();
+  reiter();
+  for(const k of REITER)$('v-'+k).hidden=S.tab!==k;
+  $('title').textContent={suche:'Was suchst du?',liste:'Einkaufsliste',markt:'Plätze eintragen',feedback:'Dein Feedback'}[S.tab];
+  ({suche:drawSearch,liste:drawList,markt:drawMarket,feedback:drawFeedback})[S.tab]();
   if(S.sheet?.v==='zeigen'||S.sheet?.v==='route')sheet()}
 
 /* Plan von oben. on: markierte Regale, pin: genaue Stelle, pick: große Ansicht zum Antippen */
@@ -958,7 +965,7 @@ function sheet(){const s=S.sheet,d=$('dlg');
   const g=GANZ(s),herein=g&&!(d.open&&d.classList.contains('ganz'));d.classList.toggle('ganz',g);d.classList.toggle('route',g);d.classList.toggle('tippt',/^(regal|maerkte)$/.test(s.v)&&!!s.tippt);if(!fill($('body'),h)&&d.open)return zoomAn();if(s.v==='maerkte')fill($('mres'),marktTreffer());zoomAn();if(!d.open){lock();d.showModal()}d.scrollTop=y;if(herein&&!ruhig.matches)d.animate([RECHTS,{transform:'none'}],GLEIT)}
 /* ---- Gemeinsame Datenbank (Supabase). Der Schlüssel ist öffentlich, die Regeln stehen in der Datenbank: datenbank/001_maerkte.sql.
    Jedes Handy meldet sich ohne Namen an. Freigeben kann nur, wer in der Datenbank als Admin eingetragen ist. ---- */
-const NETZ={v:[],n:new Map,url:'https://afnibxgwnbgvwycosred.supabase.co',key:'sb_publishable_u4mD1rkdHvBpcCEkD8AqGA_Swys6F_s',l:[],admin:false,stand:''};
+const NETZ={v:[],f:[],n:new Map,url:'https://afnibxgwnbgvwycosred.supabase.co',key:'sb_publishable_u4mD1rkdHvBpcCEkD8AqGA_Swys6F_s',l:[],admin:false,stand:''};
 let konto=null,anmeldung=null;try{konto=JSON.parse(localStorage.getItem('navi-konto'))}catch{}
 async function ruf(pfad,o={}){const c=new AbortController,t=setTimeout(()=>c.abort(),15000);
   try{const a=await fetch(NETZ.url+pfad,{...o,signal:c.signal,headers:{apikey:NETZ.key,'Content-Type':'application/json',...o.headers}}),txt=await a.text();let d=null;try{d=txt?JSON.parse(txt):null}catch{}
@@ -977,7 +984,7 @@ function sauber(z){const p=z.plan||{},T=(x,n)=>typeof x==='string'?x.slice(0,n):
   return{name:T(z.name,40),ort:T(z.ort,80),ein:Number.isFinite(p.ein)?klemm(p.ein,140,1115):722,...(wandOk(p.wand)?{wand:p.wand.map(q=>[Math.round(q[0]),Math.round(q[1])])}:{}),...(Number.isFinite(p.tor?.x)&&Number.isFinite(p.tor?.y)?{tor:{x:p.tor.x,y:p.tor.y}}:{}),rum:p.rum==='l'?'l':'r',lauf:L(p.lauf).filter(x=>da.has(x)),regale,
     orte:L(p.orte).slice(0,3000).filter(e=>Array.isArray(e)&&I(e[0])&&e[1]&&da.has(e[1].f)).map(([id,o])=>[id,{m:2,f:o.f,...(Number.isFinite(o.x)&&Number.isFinite(o.y)?{x:o.x,y:o.y}:{}),h:H.includes(o.h)?o.h:'',n:T(o.n,120),t:T(o.t,30)}]),
     produkte:L(p.produkte).slice(0,3000).filter(e=>Array.isArray(e)&&I(e[0])&&T(e[1],60).trim()).map(([id,n])=>[id,n.slice(0,60)])}}
-const zeigNetz=()=>{if(S.sheet?.v==='maerkte'||S.sheet?.v==='pruefen')sheet();if(S.tab==='markt')drawMarket()};
+const zeigNetz=()=>{if(S.sheet?.v==='maerkte'||S.sheet?.v==='pruefen')sheet();if(S.tab==='markt')drawMarket();if(S.tab==='feedback')drawFeedback();reiter()};
 
 const standVon=z=>{let h=5381;for(const c of JSON.stringify([z.name,z.ort,z.plan]))h=(h*33^c.codePointAt(0))>>>0;return h};
 const vomNetz=(x,dort)=>Object.fromEntries([...x.orte,...dort].map(([id,o])=>[id,ortKey(o)]));
@@ -990,11 +997,11 @@ function uebernimm(m,z,nurOrte){const x=sauber(z),ich=m===MK[akt],vor=planForm(m
   const p={ein:x.ein,wand:x.wand,tor:x.tor,rum:x.rum,lauf:x.lauf,regale:x.regale};if(nurOrte)m.vorher=JSON.stringify(p);else Object.assign(m,{name:x.name,ort:x.ort,...p});if(m.fremd)m.no=vomNetz(x,dort);
   if(m.heim){HEIM.orte=new Map(orte);m.orte=[]}else m.orte=orte;if(ich){setzMarkt(akt);if(planForm(m)!==vor)ohneRoute();draw()}localSave()}
 async function netzLaden(){if(mode!=='lokal')return;NETZ.stand='laedt';
-  try{const [l,a]=await Promise.all([daten('maerkte?select=id,besitzer,name,ort,plan,status,hinweis,eingereicht_am&order=eingereicht_am'),daten('rpc/ist_admin',{method:'POST',body:'{}'})]);NETZ.v=await daten('vorschlaege?select=id,markt,besitzer,plan,status,hinweis,eingereicht_am&order=eingereicht_am').catch(()=>null)||[];
-    NETZ.l=l;NETZ.admin=a===true;if(NETZ.admin)NETZ.n=new Map((await daten('absender?select=user_id,name').catch(()=>[])).map(x=>[x.user_id,String(x.name)]));NETZ.stand='da';konto.admin=NETZ.admin;localStorage.setItem('navi-konto',JSON.stringify(konto));
+  try{const [l,a]=await Promise.all([daten('maerkte?select=id,besitzer,name,ort,plan,status,hinweis,eingereicht_am,einmal_frei&order=eingereicht_am'),daten('rpc/ist_admin',{method:'POST',body:'{}'})]);NETZ.v=await daten('vorschlaege?select=id,markt,besitzer,plan,status,hinweis,eingereicht_am&order=eingereicht_am').catch(()=>null)||[];
+    NETZ.l=l;NETZ.admin=a===true;if(NETZ.admin)NETZ.n=new Map((await daten('absender?select=user_id,name').catch(()=>[])).map(x=>[x.user_id,String(x.name)]));if(NETZ.admin)NETZ.f=await daten('feedback?select=id,text,version,erledigt,gesendet_am&order=gesendet_am.desc&limit=300').catch(()=>null)||NETZ.f;else NETZ.f=[];NETZ.stand='da';konto.admin=NETZ.admin;localStorage.setItem('navi-konto',JSON.stringify(konto));
     const hz=l.find(z=>z.id===HEIMNETZ&&z.status==='freigegeben');if(hz&&!MK['']){const x=sauber(hz);if(x.orte.length||planForm(x)!==planForm(heimBau()))heimPlan()}
     for(const m of Object.values(MK)){if(!m.netz)continue;const z=l.find(x=>x.id===m.netz);
-      if(!m.fremd){if(z){if(z.status==='abgelehnt'&&m.status!=='abgelehnt')m.neuAb=1;m.status=z.status;m.hinweis=z.hinweis;m.dort=[z.name,z.ort];
+      if(!m.fremd){if(z){if(z.status==='abgelehnt'&&m.status!=='abgelehnt')m.neuAb=1;m.status=z.status;m.frei=z.einmal_frei?1:0;m.hinweis=z.hinweis;m.dort=[z.name,z.ort];
           
           if(m.stand&&m.stand!==standVon(z)&&z.status==='freigegeben'&&!geaendert(m)){uebernimm(m,z);m.gesendet=JSON.stringify(paket(m))}m.stand=standVon(z)}else{delete m.netz;delete m.gesendet;delete m.dort;m.status='entwurf'}}
       else{if(m.vid){const v=NETZ.v.find(x=>x.id===m.vid);if(v?.status==='freigegeben'){const ganz=!vNeu(m);for(const k of['vid','vs','vh','vsend'])delete m[k];if(ganz){delete m.eigen;delete m.vorher}m.stand=0;m.neuOk=1}else if(v){if(v.status==='abgelehnt'&&m.vs!=='abgelehnt')m.neuAb=1;m.vs=v.status;m.vh=v.hinweis}}
@@ -1008,7 +1015,8 @@ async function nachsehen(){if(mode!=='lokal'||Date.now()-zuletzt<20000)return;zu
   const ab=Object.entries(MK).find(([,m])=>m.neuAb);if(ab){const [id,m]=ab;delete m.neuAb;maerkteSave();if(m.status==='abgelehnt'||m.vs==='abgelehnt')return toast(m.fremd?'Deine Änderung an „'+m.name+'“ wurde abgelehnt.':'Dein Markt „'+m.name+'“ wurde abgelehnt.',()=>{if(!MK[id])return;if(akt!==id)wechsel(id);zuTab('markt');ebenen()},'Ansehen')}
   const ok=Object.values(MK).find(m=>m.neuOk);if(ok){delete ok.neuOk;maerkteSave();if(!NETZ.admin)return toast('Deine Änderung an „'+ok.name+'“ ist jetzt für alle sichtbar.')}
   const neu=NETZ.admin?offeneP().filter(z=>!gemeldet.has(z.id+z.eingereicht_am)):[];neu.forEach(z=>gemeldet.add(z.id+z.eingereicht_am));
-  if(neu.length)toast(neu.length===1?(neu[0].vor?'Eine Änderung an „'+neu[0].name+'“':'Ein Markt')+' wartet auf deine Freigabe.':neu.length+' Märkte und Änderungen warten auf deine Freigabe.',()=>show({v:'maerkte'}),'Ansehen')}
+  if(neu.length)return toast(neu.length===1?(neu[0].vor?'Eine Änderung an „'+neu[0].name+'“':'Ein Markt')+' wartet auf deine Freigabe.':neu.length+' Märkte und Änderungen warten auf deine Freigabe.',()=>show({v:'maerkte'}),'Ansehen');
+  fbMelden()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){nachsehen();if(mode==='lokal')beliebtLaden()}});
 /* Gleiche Produkte zusammenlegen, unbekannte anlegen. Gibt die Plätze mit den Ids dieses Handys zurück. */
 function mitProdukten(x){const um=new Map;for(const [id,n] of x.produkte){const g=genau(n);if(g)um.set(id,g.id);else{D.produkte.set(id,{name:n});um.set(id,id);merk={p:new Map}}}
@@ -1045,8 +1053,20 @@ function verwerfen(){const id=akt,m=MK[id];if(!m||!m.eigen&&!m.vid)return;const 
   setTimeout(()=>{if(weg===null)return;if(weg)daten('vorschlaege?id=eq.'+weg,{method:'DELETE'}).catch(()=>{});netzLaden()},7000);
   toast(plan?'Deine Änderungen am Plan sind verworfen.':'Der Vorschlag ist zurückgezogen. Deine Plätze bleiben auf diesem Handy.',()=>{weg=null;MK[id]=JSON.parse(vor);if(id)MK[id].orte=orte;else HEIM.orte=new Map(orte);if(akt===id)setzMarkt(id);localSave();draw()})}
 async function entscheiden(id,neu){const vs=NETZ.v.some(v=>v.id===id);const grund=(S.sheet.grund||'').trim();if(NETZ.schickt)return;if(neu==='abgelehnt'&&!grund){$('grund').focus();return toast('Schreib kurz dazu, was geändert werden muss.')}NETZ.schickt=1;
-  try{await daten(vs?'rpc/vorschlag_entscheiden':'rpc/markt_entscheiden',{method:'POST',body:JSON.stringify({[vs?'vorschlag':'markt']:id,neu,grund:neu==='abgelehnt'?grund:''})});show({v:'maerkte'});toast(neu==='freigegeben'?vs?'Freigegeben. Alle sehen jetzt den neuen Plan.':'Freigegeben. Der Markt ist jetzt für alle sichtbar.':'Abgelehnt. Dein Grund steht jetzt rot beim Nutzer.');await netzLaden()}
-  catch(e){toast(/veraltet/.test(e.message)?'Der Markt wurde inzwischen geändert, der Vorschlag passt nicht mehr dazu. Lehn ihn ab, dann kann er neu vorgeschlagen werden.':'Das hat nicht geklappt. Prüf die Verbindung und versuch es noch einmal.')}finally{NETZ.schickt=0}}
+  try{await daten(vs?'rpc/vorschlag_entscheiden':'rpc/markt_entscheiden_stand',{method:'POST',body:JSON.stringify({[vs?'vorschlag':'markt']:id,neu,grund:neu==='abgelehnt'?grund:'',...(vs?{}:{stand:NETZ.l.find(z=>z.id===id)?.eingereicht_am})})});show({v:'maerkte'});toast(neu==='freigegeben'?vs?'Freigegeben. Alle sehen jetzt den neuen Plan.':'Freigegeben. Der Markt ist jetzt für alle sichtbar.':'Abgelehnt. Dein Grund steht jetzt rot beim Nutzer.');await netzLaden()}
+  catch(e){if(!vs&&/veraltet/.test(e.message)){netzLaden();return toast('Der Markt wurde gerade noch geändert. Schau ihn dir bitte noch einmal an.')}toast(/veraltet/.test(e.message)?'Der Markt wurde inzwischen geändert, der Vorschlag passt nicht mehr dazu. Lehn ihn ab, dann kann er neu vorgeschlagen werden.':'Das hat nicht geklappt. Prüf die Verbindung und versuch es noch einmal.')}finally{NETZ.schickt=0}}
+/* ---- Feedback: Jeder kann schreiben, lesen und abhaken können nur Admins: datenbank/007_feedback.sql ---- */
+const fbOffen=()=>NETZ.admin?NETZ.f.filter(x=>!x.erledigt).length:0;
+function drawFeedback(){const z=x=>`<div class="fb${x.erledigt?' weg':''}"><small class="muted">${esc(day(x.gesendet_am))}${x.version?', Version '+esc(x.version):''}</small><p>${esc(x.text)}</p><button class="sec" data-fb="${esc(x.id)}">${x.erledigt?'Wieder öffnen':'Erledigt'}</button></div>`,o=NETZ.f.filter(x=>!x.erledigt),w=NETZ.f.filter(x=>x.erledigt);
+  $('fbl').innerHTML=!NETZ.admin?'':'<h2 style="margin-top:26px">Feedback der Nutzer</h2><p class="muted">Diesen Teil siehst nur du.</p>'+(o.length?o.map(z).join(''):'<p>Gerade ist nichts offen.</p>')+(w.length?'<h3>Erledigt</h3>'+w.map(z).join(''):'')}
+async function fbSenden(){const t=$('fbt').value.trim();if(NETZ.schickt)return;if(t.length<3){$('fbt').focus();return toast('Schreib kurz auf, was dir nicht gefällt.')}NETZ.schickt=1;$('fbs').disabled=true;$('fbs').textContent='Wird gesendet';
+  try{await daten('feedback',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({text:t,version:($('version').textContent+(window.Handy?' Android':' Webseite')).slice(0,30)})});$('fbt').value='';$('fbt').blur();toast('Danke! Dein Feedback ist angekommen.');if(NETZ.admin)netzLaden()}
+  catch(e){toast(/zu viel/.test(e.message)?'Du hast heute schon viel Feedback geschickt. Versuch es morgen noch einmal.':e.status?'Das hat nicht geklappt. Dein Text steht noch da, versuch es später noch einmal.':'Keine Verbindung. Dein Text steht noch da, schick ihn später ab.')}finally{NETZ.schickt=0;$('fbs').disabled=false;$('fbs').textContent='Absenden'}}
+async function fbHaken(id){const x=NETZ.f.find(x=>x.id===id);if(!x)return;const an=x.erledigt=!x.erledigt;zeigNetz();
+  try{await daten('feedback?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({erledigt:an})})}catch{x.erledigt=!an;zeigNetz();toast('Nicht gespeichert. Prüf die Verbindung und versuch es noch einmal.')}}
+/* Neues Feedback einmal melden, auch wenn es danach offen bleibt */
+function fbMelden(){if(!NETZ.admin||S.tab==='feedback')return;let bis='';try{bis=localStorage.getItem('navi-feedback')||''}catch{}const n=NETZ.f.filter(x=>!x.erledigt&&x.gesendet_am>bis);if(!n.length)return;try{localStorage.setItem('navi-feedback',n[0].gesendet_am)}catch{}
+  toast(n.length===1?'Du hast neues Feedback.':n.length+' neue Rückmeldungen.',()=>{zuTab('feedback');ebenen()},'Ansehen')}
 /* ---- Markt finden: PLZ, Ort, Name oder Standort. Die Liste der Postleitzahlen steckt in der App, nichts davon geht ins Netz. ---- */
 let PLZ=null;
 function plzDaten(){if(PLZ)return PLZ;const z=new Map,o=new Map,dazu=(n,p)=>{if(n){const l=o.get(n);l?l.push(p):o.set(n,[p])}};
@@ -1071,11 +1091,11 @@ function marktSuche(q,alle){const T=klar(q).split(' ').filter(Boolean),{z,o}=plz
     if(T.every(t=>/^\d+$/.test(t)?p.startsWith(t):W.some(w=>passtWort(t,w))))da.push({...e,d,direkt:1});
     else if(pts&&d<1e9&&rest.every(t=>N.some(w=>passtWort(t,w))))(d<=30?nah:fern).push({...e,d})}
   const f=(a,b)=>a.d-b.d||a.m.name.localeCompare(b.m.name,'de');return{da:da.sort(f),nah:nah.sort(f),fern:fern.sort(f),pts,wo,unbekannt}}
-const mzeile=e=>`<button class="row ${e.an?'real':'ex'}${e.rot?' rot':''}" ${e.a}><span><b>${esc(e.m.name)}</b><small>${esc([e.m.ort,e.klein].filter(Boolean).join(', '))}</small>${e.marke?`<span class="marke">${teilIcon('handy')}${e.marke}</span>`:''}</span><span class="at">${e.d<1e9?`<small style="display:block;font-weight:600">ca. ${Math.max(1,Math.round(e.d))} km</small>`:''}${e.rechts}</span></button>`;
+const mzeile=e=>{const r=`<button class="row ${e.an?'real':'ex'}${e.rot?' rot':''}" ${e.a}><span><b>${esc(e.m.name)}</b><small>${esc([e.m.ort,e.klein].filter(Boolean).join(', '))}</small>${e.marke?`<span class="marke">${teilIcon('handy')}${e.marke}</span>`:''}</span><span class="at">${e.d<1e9?`<small style="display:block;font-weight:600">ca. ${Math.max(1,Math.round(e.d))} km</small>`:''}${e.rechts}</span></button>`;return e.weg?`<div class="mzeile">${r}<button class="mweg" data-mweg="${esc(e.weg)}" aria-label="${esc(e.m.name)} löschen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></div>`:r};
 const VIELE=30;
 function marktTreffer(){const s=S.sheet,q=(s.q||'').trim(),h=MK[''],hier=new Set([HEIMNETZ,...Object.values(MK).map(m=>m.netz)]),offen=NETZ.admin?offeneP():[];
   const mein=[{a:'data-markt=""',m:{name:'Edeka',ort:'Stift Quernheim, 32278 Kirchlengern'},klein:h&&(h.eigen||h.vid)?VSTAND(h)+(h.vs==='abgelehnt'&&h.vh?': '+h.vh:''):'',rechts:akt?'Wählen':'Ausgewählt',an:!akt,rot:h?.vs==='abgelehnt'},
-    ...Object.entries(MK).filter(([id])=>id).map(([id,m])=>({a:`data-markt="${esc(id)}"`,m,marke:m.fremd||m.netz&&(m.status==='abgelehnt'||!geaendert(m))?'':m.netz?'Änderungen noch einreichen':'Nur auf deinem Handy',klein:!m.regale.length?'noch ohne Plan':m.fremd?(m.eigen||m.vid?VSTAND(m)+(m.vs==='abgelehnt'&&m.vh?': '+m.vh:''):''):!m.netz?'':STATUS[m.status]+(m.netz&&m.status==='abgelehnt'&&m.hinweis?': '+m.hinweis:''),rechts:id===akt?'Ausgewählt':'Wählen',an:id===akt,rot:m.fremd?m.vs==='abgelehnt':m.netz&&m.status==='abgelehnt'}))];
+    ...Object.entries(MK).filter(([id])=>id).map(([id,m])=>({a:`data-markt="${esc(id)}"`,m,weg:m.netz||m.fremd?'':id,marke:m.fremd||m.netz&&(m.status==='abgelehnt'||!geaendert(m))?'':m.netz?'Änderungen noch einreichen':'Nur auf deinem Handy',klein:!m.regale.length?'noch ohne Plan':m.fremd?(m.eigen||m.vid?VSTAND(m)+(m.vs==='abgelehnt'&&m.vh?': '+m.vh:''):''):!m.netz?'':STATUS[m.status]+(m.netz&&m.status==='abgelehnt'&&m.hinweis?': '+m.hinweis:''),rechts:id===akt?'Ausgewählt':'Wählen',an:id===akt,rot:m.fremd?m.vs==='abgelehnt':m.netz&&m.status==='abgelehnt'}))];
   const mehr=NETZ.l.filter(z=>z.status==='freigegeben'&&!hier.has(z.id)).map(z=>({a:`data-holen="${esc(z.id)}"`,m:z,klein:'',rechts:'Wählen'}));
   const liste=(l,t)=>l.length?(t?`<h3>${t}</h3>`:'')+l.slice(0,VIELE).map(mzeile).join('')+(l.length>VIELE?`<p class="muted" style="margin-top:10px">Noch ${l.length-VIELE} weitere. Gib oben deine PLZ, den Ort oder den Namen ein, dann findest du deinen schneller.</p>`:''):'';
   const netz=NETZ.stand==='laedt'&&!NETZ.l.length?'<p class="muted" style="margin-top:12px">Märkte von anderen laden noch.</p>':'',umkreis='<p style="margin-top:14px">Im Umkreis von 30 km gibt es noch keinen passenden Markt in der App.</p>';
@@ -1129,7 +1149,7 @@ function bauSheet(){const s=S.sheet,m=MK[akt],w=m.regale.find(r=>r.id===s.w);
   const neu=`<h3 style="margin-top:14px">${m.regale.length?'Noch etwas dazusetzen':'Was steht im Markt?'}</h3><p class="muted">${m.regale.length?'Zieh Regale mit dem Finger an ihren Platz. Tipp auf ein Regal, um es zu benennen. Den Eingang versetzt du unter „Grundriss ändern“.':'Tipp auf ein Teil, dann erscheint es im Plan. Den Eingang versetzt du unter „Grundriss ändern“.'}</p><div class="chips">${Object.entries(TYPEN).map(([k,t])=>`<button data-bau="${k}">+ ${t.t}</button>`).join('')}</div>`;
   if(w)return oben(w.name||'Regal ohne Namen',{pick:1,on:[w.id]})+`<label class="f" style="margin:14px 0">Was steht hier?<input id="bname" maxlength="40" placeholder="Zum Beispiel Nudeln, Reis" value="${esc(w.name)}" autocomplete="off" enterkeyhint="done"></label>${w.roh?`<p class="korr">Berichtigt${dochKnopf('b:'+w.id,w.roh)}</p>`:''}
     <div class="chips"><button data-form="b+">Breiter</button><button data-form="b-">Schmaler</button><button data-form="h+">Länger</button><button data-form="h-">Kürzer</button><button data-form="dreh">Drehen</button><button data-form="kopie">Noch eins davon</button><button class="weg1" data-form="weg">Löschen</button></div><div class="btns stick"><button class="act" id="bauok">Fertig mit diesem Regal</button></div>`;
-  return oben(m.name,{pick:1})+neu+`<div class="btns stick"><button class="act" id="bauweiter" ${m.regale.length?'':'disabled'}>Weiter zur Laufrichtung</button></div><div class="chips"><button id="grundriss">Grundriss ändern</button>${m.fremd?m.eigen?'<button class="weg1" id="verwerfen">Meine Änderungen verwerfen</button>':'':'<button id="umbenennen">Markt umbenennen</button><button class="weg1" id="marktweg">Markt löschen</button>'}</div>`}
+  return oben(m.name,{pick:1})+neu+`<div class="btns stick"><button class="act" id="bauweiter" ${m.regale.length?'':'disabled'}>Weiter zur Laufrichtung</button></div><div class="chips"><button id="grundriss">Grundriss ändern</button>${m.fremd?m.eigen?'<button class="weg1" id="verwerfen">Meine Änderungen verwerfen</button>':'':`<button id="umbenennen">Markt umbenennen</button>${m.netz&&(m.frei||m.status==='freigegeben')?'':'<button class="weg1" id="marktweg">Markt löschen</button>'}`}</div>`}
 const RAHMEN={x:50,y:30,r:1205,b:720},klemm=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rein=r=>{r.w=klemm(r.w,30,1155);r.h=klemm(r.h,30,690);r.x=klemm(Math.round(r.x/5)*5,RAHMEN.x,RAHMEN.r-r.w);r.y=klemm(Math.round(r.y/5)*5,RAHMEN.y,RAHMEN.b-r.h);return r};
 /* ---- Grundriss ---- */
@@ -1231,6 +1251,10 @@ function doch(x){const wo=x[0]==='r'&&x!=='rq'?'r':x,id=x.slice(2);
   setz(roh);sag(roh,()=>{weg();setz(alt,roh)})}
 /* Baukasten: Namen erst berichtigen, wenn das Feld verlassen wird */
 function regalBerichtigen(id){const r=MK[akt]?.regale.find(r=>r.id===id),b=r&&bericht(r.name);if(!b)return;planNeu(m=>Object.assign(m.regale.find(r=>r.id===id),b));if(S.sheet?.v==='bauen')sheet()}
+/* Markt aus der Auswahl nehmen, mit Rückgängig. Eigene eingereichte verschwinden auch aus der Datenbank, aber erst, wenn Rückgängig nicht mehr angeboten wird. Freigegebene kann dort nur ein Admin löschen. */
+function marktWeg(id){const m=MK[id],hier=id===akt,liste=S.sheet?.v==='maerkte';if(!id||!m)return;if(hier)m.orte=[...D.orte];delete MK[id];if(!liste)show(null);if(hier)wechsel('');else maerkteSave();if(liste)sheet();
+  let weg=!m.fremd&&m.netz;if(weg)setTimeout(()=>{if(weg)daten('maerkte?id=eq.'+weg,{method:'DELETE'}).catch(()=>{MK[id]=m;maerkteSave();draw();toast(m.name+' ist noch da, weil die Verbindung fehlt. Lösch den Markt später noch einmal.')})},7000);
+  const n=m.orte.length;toast(m.name+(m.fremd?' entfernt':' gelöscht'+(n?', mit '+(n===1?'einem Platz':n+' Plätzen'):'')),()=>{weg='';MK[id]=m;if(hier)wechsel(id);else maerkteSave();if(S.sheet?.v==='maerkte')sheet()})}
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const addItem=(name,pid,id=nid(),m={})=>put('liste',id,{name,pid:pid||'',done:false,t:new Date().toISOString(),...(m.zahl?{zahl:m.zahl}:{}),...(m.einheit?{einheit:m.einheit}:{}),...(m.roh?{roh:m.roh}:{})});
 
@@ -1242,13 +1266,15 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
   if(b.className==='wknopf'){const w=b.parentElement;klappe()===w?(zuKlapp(),ebenen()):aufKlapp(w)}
   else if('nimm' in x){const d=WAHL[b.closest('.wahl').dataset.wahl],gl=x.nimm===d.w();b.parentElement.querySelectorAll('[aria-selected=true]').forEach(e=>e.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');zuKlapp(()=>{if(!gl)d.nimm(x.nimm);ebenen()})}
   else if(x.doch)doch(x.doch);
-  else if(x.tab){zuTab(x.tab);ebenen();if(x.tab==='markt'&&MK[akt]?.netz)netzLaden()}
+  else if(x.tab){zuTab(x.tab);ebenen();if(x.tab==='markt'&&MK[akt]?.netz||x.tab==='feedback'&&NETZ.admin)netzLaden()}
+  else if(x.fb)fbHaken(x.fb);
   else if(x.open){if(S.tab==='suche'&&!s&&S.q.trim())gesucht(byId(x.open));show({v:'zeigen',id:x.open})}
   else if(x.edit)edit(x.edit);
   else if(x.make){const i=D.liste.get(x.make),id='p-'+nid();if(put('produkte',id,{name:i.name,...(i.roh?{roh:i.roh}:{})})){put('liste',x.make,{...i,pid:id});edit(id)}}
   else if(x.here)setHere(x.here,byId(x.here).name);
   else if('markt' in x){const n=x.markt!==akt;show(null);if(n){wechsel(x.markt);toast('Gewählt: '+$('shopname').textContent)}}
   else if(x.gr){s.grund=((s.grund||'').trim()+' '+x.gr).trim().slice(0,300);sheet()}
+  else if(x.mweg)marktWeg(x.mweg);
   else if(x.holen)holen(x.holen);
   else if(x.pruef)show({v:'pruefen',id:x.pruef});
   else if(x.bau)dazu(x.bau);
@@ -1282,10 +1308,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
     case'bauweiter':show({v:'bauen',lauf:1});break;
     case'laufweg':planNeu(m=>m.lauf=m.heim?EDEKA.filter(e=>!/^(pfand|kasse)/.test(e.id)).map(e=>e.id):[]);sheet();break;
     case'baufertig':show(null);zuTab('markt');ebenen();toast('Plan gespeichert. Tipp auf ein Regal und trag ein, was dort steht.');break;
-    case'marktweg':{const id=akt,m=MK[id];m.orte=[...D.orte];delete MK[id];show(null);wechsel('');
-      /* Eigene eingereichte Märkte verschwinden auch aus der Datenbank, aber erst, wenn Rückgängig nicht mehr angeboten wird */
-      let weg=!m.fremd&&m.netz;if(weg)setTimeout(()=>{if(weg)daten('maerkte?id=eq.'+weg,{method:'DELETE'}).catch(()=>{MK[id]=m;maerkteSave();draw();toast(m.name+' ist noch da, weil die Verbindung fehlt. Lösch den Markt später noch einmal.')})},7000);
-      toast(m.name+(m.fremd?' entfernt':' gelöscht'),()=>{weg='';MK[id]=m;wechsel(id)});break}
+    case'marktweg':marktWeg(akt);break;
     case'create':{const id='p-'+nid(),a=richtig({name:S.q.trim().slice(0,60)});if(put('produkte',id,a))edit(id);break}
     case'save':{const {f,x:px,y:py,h,n}=s.e,id=s.id,old=D.orte.get(id)||null,v={m:2,f,x:px,y:py,h:h||'',n:n.trim(),t:new Date().toISOString()};
       /* Aus der Liste heraus: zurück zur Liste, der Artikel gleitet zu seinem Regal */
@@ -1301,7 +1324,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
     case'undo':{const u=undo;$('toast').hidePopover();u?.();break}}});
 document.addEventListener('click',ev=>{const w=ev.target.closest('.wide'),svg=w?.querySelector('svg');if(!svg||Date.now()-zoomZeit<250)return;const p=hitTest(svg,ev);if(!p)return toast('Tipp direkt auf ein Regal.');
   if(w.id==='mp')show({v:'regal',f:p.f});else{Object.assign(S.sheet.e,p);sheet()}});
-document.addEventListener('submit',ev=>{const s=S.sheet;if(ev.target.id==='absf'){ev.preventDefault();const n=$('absn').value.replace(/\s+/g,' ').trim();if(n.length<2){$('absn').focus();return toast('Trag bitte deinen Namen ein.')}
+document.addEventListener('submit',ev=>{const s=S.sheet;if(ev.target.id==='fbf'){ev.preventDefault();return fbSenden()}if(ev.target.id==='absf'){ev.preventDefault();const n=$('absn').value.replace(/\s+/g,' ').trim();if(n.length<2){$('absn').focus();return toast('Trag bitte deinen Namen ein.')}
     try{localStorage.setItem('navi-name',n)}catch{return toast('Dieses Handy speichert gerade nichts.')}show(null);draw();return s.dann==='einreichen'?einreichen():s.dann?vorschlagen():toast('Name gespeichert: '+n)}
   if(ev.target.id==='marktf'){ev.preventDefault();const name=$('mname').value.trim(),plz=$('mplz').value.trim(),stadt=$('mort').value.trim(),str=$('mstr').value.trim().replace(/,+$/,''),ort=((str?str+', ':'')+plz+' '+stadt).slice(0,80),gl=m=>norm(m.name)===norm(name)&&norm(m.ort)===norm(ort);
     if(!name){$('mname').focus();return toast('Wie heißt der Markt?')}
@@ -1324,6 +1347,8 @@ document.addEventListener('input',ev=>{if(ev.target.id==='q'){S.q=ev.target.valu
   if(ev.target.id==='mq'){S.sheet.q=ev.target.value;delete S.sheet.wo;sheet()}
   if(ev.target.id==='bname'){const n=ev.target.value;planNeu(m=>{const r=m.regale.find(r=>r.id===S.sheet.w);if(r){r.name=n.trim();delete r.roh}});malBau();$('dt').textContent=n.trim()||'Regal ohne Namen'}
   if(ev.target.id==='rq'){S.sheet.q=ev.target.value;$('rres').innerHTML=shelfHits(S.sheet)}if(ev.target.id==='hint')S.sheet.e.n=ev.target.value;if(ev.target.id==='newitem')S.neu=ev.target.value});
+/* Mit offener Tastatur bleibt der Knopf sichtbar */
+$('fbt').addEventListener('focus',()=>setTimeout(()=>$('fbf').scrollIntoView({block:'start',behavior:ruhig.matches?'auto':'smooth'}),350));
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=find(suchwort(S.q).name)[0];if(r){$('q').blur();gesucht(r);show({v:'zeigen',id:r.id})}}});
 $('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('newitem').value.trim().slice(0,600);if(!v)return;
   const l=getippt(v);if(l.length!==1)return aufnehmen(l,v);
@@ -1429,7 +1454,7 @@ hot?.ready?hot.ready(start):start(hot?.data);
 </script><script>
 /* Nur Webseite: Installieren, Tastatur, Diktat, automatische Aktualisierung. Die Android-App enthält das nicht. */
 (()=>{
-const $=i=>document.getElementById(i),r=document.documentElement,STAND='4dae9ed78349',APK='Wo-stehts-0.14.apk';
+const $=i=>document.getElementById(i),r=document.documentElement,STAND='e639e59c2dce',APK='Wo-stehts-0.15.apk';
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,android=/Android/.test(navigator.userAgent);
 const alsApp=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 if(!window.CSS?.supports?.('color','light-dark(#fff,#000)')||!('showPopover' in HTMLElement.prototype)){
@@ -1457,7 +1482,7 @@ if(!alsApp&&!weg&&(ios||android)){const d=document.createElement('div');d.id='we
 /* Neueste Fassung: beim Öffnen über sw.js, beim Zurückkehren in die offene App über stand.json */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 async function frisch(){try{const {stand}=await(await fetch('stand.json',{cache:'no-store'})).json();if(!stand||stand===STAND||sessionStorage.getItem('navi-stand')===stand)return;
-  if($('dlg').open||$('q').value||$('newitem').value||document.hidden)return;sessionStorage.setItem('navi-stand',stand);location.reload()}catch{}}
+  if($('dlg').open||$('q').value||$('newitem').value||$('fbt').value||document.hidden)return;sessionStorage.setItem('navi-stand',stand);location.reload()}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)frisch()});setTimeout(frisch,1500);
 })();
 </script></body></html>

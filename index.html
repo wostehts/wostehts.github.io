@@ -40,8 +40,8 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:10px}
 :focus-visible{outline:3px solid var(--mark);outline-offset:2px;box-shadow:0 0 0 2px #1c1740}
 .w{max-width:680px;margin:auto;padding-inline:16px}
-header{background:var(--haupt);color:var(--auf);padding-block:14px 14px;overflow:clip}header .w{position:relative}#ecke{position:absolute;right:16px;top:0;display:flex;align-items:center;gap:8px;height:44px}#version{font-size:14px;font-weight:600;line-height:44px;opacity:.85}#upd{display:flex;align-items:center;gap:5px;min-height:44px;padding:0;background:none;font-size:14px;font-weight:600}#upd span{display:flex;align-items:center;gap:5px;background:var(--auf);color:var(--haupt);border-radius:99px;padding:5px 11px 5px 8px;line-height:1.2}header:has(#upd:not([hidden])) #shop{max-width:calc(100% - 134px)}
-#shop{display:flex;align-items:center;gap:8px;padding:0;text-align:left;font-weight:600;max-width:calc(100% - 48px)}#shopname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header{background:var(--haupt);color:var(--auf);padding-block:14px 14px;overflow:clip}header .w{position:relative}#ecke{position:absolute;right:16px;top:0;display:flex;align-items:center;gap:8px;height:44px}#version{font-size:14px;font-weight:600;line-height:44px;opacity:.85}#upd{display:flex;align-items:center;gap:5px;min-height:44px;padding:0;background:none;font-size:14px;font-weight:600}#upd span{display:flex;align-items:center;gap:5px;background:var(--auf);color:var(--haupt);border-radius:99px;padding:5px 11px 5px 8px;line-height:1.2}#neues{padding:0;font-size:14px;font-weight:600}#neues span{display:block;border:2px solid;border-radius:99px;padding:2px 9px;line-height:1.2}header:has(#upd:not([hidden])) #shop{max-width:calc(100% - 196px)}@media(max-width:379px){#upd{font-size:0}#upd span{padding:6px 8px}header:has(#upd:not([hidden])) #shop{max-width:calc(100% - 144px)}}
+#shop{display:flex;align-items:center;gap:8px;padding:0;text-align:left;font-weight:600;max-width:calc(100% - 100px)}#shopname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #shop svg{flex:none}
 header h1{font-size:34px;margin:8px 0 0}#arch{position:absolute;right:16px;top:48px;display:flex;align-items:center;gap:5px;padding:0;font-size:14px;font-weight:600}#arch[hidden]{display:none}#arch span{display:flex;align-items:center;gap:5px;border:2px solid;border-radius:99px;padding:4px 10px 4px 8px;line-height:1.2}#arch[aria-current] span{background:var(--auf);color:var(--haupt);border-color:var(--auf)}#arch i{top:-3px;left:auto;right:-6px}@media(max-width:350px){#arch svg{display:none}#arch span{padding-inline:7px}}
 #v-suche:not([hidden]){display:flow-root}#suchband{background:var(--haupt);margin:-18px -16px 18px;padding:0 16px 20px}#q{width:100%;height:54px;border:0;border-radius:12px;background:#fff;color:#1c1740;padding-inline:16px;font-size:18px}
@@ -114,6 +114,12 @@ dialog.route::backdrop{background:none}dialog.route{box-shadow:0 0 24px #0d09264
 .fix .bau svg{max-height:42dvh;touch-action:none}.bau svg *{pointer-events:none}/* Abstand zum Rand, dort liegt die Zurück-Geste vom Handy */.plan.bau{margin-inline:4px}.leiste{display:flex;gap:8px;margin:0 0 8px}.leiste button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--tint);font-weight:600;padding:8px 6px}.leiste button:disabled{opacity:.5}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.chips button{background:var(--tint);font-weight:600;padding:8px 14px}.chips button:disabled{opacity:.5}.chips .weg1,.btns .weg1,.mweg{color:light-dark(#b3182c,#ff9aa5)}
 #toast{position:fixed;left:50%;bottom:92px;translate:-50% 0;margin:0;border:0;background:#1c1740;color:#fff;border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 32px)}
 #toast:not(:popover-open){display:none}body>#toast{top:auto}@media(prefers-color-scheme:dark){#toast{background:#3a3560}}dialog>#toast{top:8px;bottom:auto}#toast button{flex:none;color:var(--mark);font-weight:600;padding-inline:10px}
+/* Größe eines Regals: Pfeil zeigt die Richtung auf dem Plan */
+.masse{display:flex;align-items:center;gap:10px;margin-bottom:10px}.masse svg{flex:none;color:var(--link)}.masse button{flex:1;max-width:120px;min-height:48px;background:var(--tint);font-size:28px;font-weight:600;line-height:1;padding:0}.masse button:disabled{opacity:.4}.masse+.chips{margin-top:14px}
+/* Diktat: Die Ringe folgen der Lautstärke (--p) */
+#dik{text-align:center;padding-top:12px;min-height:290px}#dmik{--p:0;position:relative;width:104px;height:104px;margin:26px auto 30px}#dmik span{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--haupt);color:var(--auf)}#dmik i{position:absolute;inset:0;border-radius:50%;background:var(--haupt);opacity:.28;transform:scale(calc(1.06 + var(--p)*.32));transition:transform .14s ease-out}#dmik i+i{opacity:.16;transform:scale(calc(1.12 + var(--p)*.7))}
+#dik[data-stand=hoert] #dmik span{animation:dmik 1.8s ease-in-out infinite}#dik:not([data-stand=hoert]) #dmik{opacity:.55}@keyframes dmik{50%{transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){#dmik *{animation:none!important;transition:none!important}}
+#dsag{font:700 24px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}#dtxt{font-size:18px;overflow-wrap:anywhere}#dchips{justify-content:center;margin:14px 0 0}#dchips span{background:var(--tint);border-radius:10px;padding:7px 12px;font-weight:600}
 </style><style>@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(barlow-latin-400-normal.woff2)}@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(barlow-latin-500-normal.woff2)}@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2)}@font-face{font-family:'Barlow Semi Condensed';font-weight:600;font-display:swap;src:url(barlow-semi-condensed-latin-600-normal.woff2)}@font-face{font-family:'Barlow Semi Condensed';font-weight:700;font-display:swap;src:url(barlow-semi-condensed-latin-700-normal.woff2)}/* Nur Webseite: Abstand zu Kamera und Home-Strich, Platz für die Bildschirmtastatur (--tast, gesetzt in zusatz.js) */
 :root{--u:env(safe-area-inset-bottom,0px);--tast:0px;--hoch:100dvh}
 #q,.mq{-webkit-appearance:none;appearance:none}
@@ -131,7 +137,7 @@ body{padding-bottom:calc(88px + var(--u))}nav{padding-bottom:var(--u)}
 #sprich{margin:2px 0 10px}
 </style></head><body>
 <header><div class="w">
-<button id="shop"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1a6 6 0 0 0-6 6c0 4.500 6 12 6 12s6-7.500 6-12a6 6 0 0 0-6-6Z" fill="currentColor"/><circle cx="10" cy="7" r="2.300" fill="var(--haupt)"/></svg><span id="shopname">Edeka, Stift Quernheim</span><span aria-hidden="true">▾</span></button><div id="ecke"><button id="upd" hidden aria-label="Hinweis auf die neue Version zeigen"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Update</span></button><span id="version">0.20</span></div>
+<button id="shop"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1a6 6 0 0 0-6 6c0 4.500 6 12 6 12s6-7.500 6-12a6 6 0 0 0-6-6Z" fill="currentColor"/><circle cx="10" cy="7" r="2.300" fill="var(--haupt)"/></svg><span id="shopname">Edeka, Stift Quernheim</span><span aria-hidden="true">▾</span></button><div id="ecke"><button id="upd" hidden aria-label="Hinweis auf die neue Version zeigen"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Update</span></button><button id="neues" aria-label="Was ist neu in der App?"><span>Neu</span></button><span id="version">0.21</span></div>
 <button id="arch" data-tab="archiv" hidden></button><h1 id="title">Was suchst du?</h1>
 </div></header>
 <div class="note"><div class="w" id="state" role="status"></div></div>
@@ -185,7 +191,7 @@ const ALT={baecker:[1001,540,48,186],obst3:[964,430,82,42],r5:[1146,400,50,79],k
 const neu=o=>{const f=fx(o.f),a=ALT[o.f];return f&&a&&o.m!==2&&isFinite(o.x)?{x:Math.round(f.x+(o.x-a[0])/a[2]*f.w),y:Math.round(f.y+(o.y-a[1])/a[3]*f.h)}:{}};
 /* F ist der Plan des gewählten Marktes, UMRISS seine Außenwand als Ecken, TOR der Eingang: Punkt auf der Wand, n nach innen, l und r halbe Breite. setzMarkt tauscht alles aus. */
 const RECHTECK=[[50,30],[1205,30],[1205,720],[50,720]],EDTOR={x:722,y:720,nx:0,ny:-1,l:82,r:84};
-let F=EDEKA,UMRISS=RECHTECK,TOR=EDTOR;
+let F=EDEKA,UMRISS=RECHTECK,TOR=EDTOR,SPERR=[];
 /* Große Märkte: Der Grundriss darf in jede Richtung wachsen, bis GROSS mal so breit und lang wie die Grundfläche. Koordinaten dürfen dabei negativ werden, damit alles an seinem Platz bleibt.
    flaeche ist das Rechteck um den Laden (mindestens die Grundfläche), blick der ganze Ausschnitt dazu. Was in die Grundfläche passt, sieht genau aus wie vorher. */
 const GROSS=3,WEIT=[1155*GROSS,690*GROSS];
@@ -547,7 +553,7 @@ function getippt(v){return v.split(/(?<!\d),|,(?!\d)|[;\n]/).map(x=>x.trim()).fi
 
 const TOP=['milch','brot','eier','kaffee','nudeln','butter-und-margarine','shampoo','aepfel-und-birnen','pizza'];
 
-let S={tab:'suche',q:'',eq:'',sheet:null},mode='laden',db=null,last=null,undo=null,tt;
+let S={tab:'suche',q:'',eq:'',sheet:null},mode='laden',db=null,undo=null,tt;
 const D={orte:new Map,produkte:new Map,liste:new Map,regale:new Map},chain={},pend={};
 /* Zwischenspeicher, gilt bis zur nächsten Änderung an den Daten (draw leert ihn) */
 let merk={p:new Map};
@@ -582,7 +588,7 @@ function platz(g){return nah(g)||(g.own?null:grob(g))}
 
 const NURHIER={brotregal:['brot','toastbrot','broetchen','knaeckebrot-und-zwieback'],muesli:['muesli','tee','cornflakes','haferflocken']};
 const istTk=f=>fx(f).typ?fx(f).typ==='tk':/^tk/.test(f);
-const passtZu=g=>f=>/^(kasse|pfand)$/.test(fx(f).typ)||NURHIER[f]&&!NURHIER[f].includes(g.id)?false:FROST.includes(g.id)?istTk(f):KUEHL.includes(g.id)?fx(f).art==='kalt'&&!istTk(f):fx(f).art!=='kalt';
+const passtZu=g=>f=>/^(kasse|pfand)$/.test(fx(f).typ)||NURHIER[f]&&!NURHIER[f].includes(g.id)||fx(f).typ==='baecker'&&!VOMBAECKER.includes(g.id)?false:FROST.includes(g.id)?istTk(f):KUEHL.includes(g.id)?fx(f).art==='kalt'&&!istTk(f):fx(f).art!=='kalt';
 const kassen=()=>F.filter(f=>f.typ?f.typ==='kasse':/^kasse/.test(f.id)).map(f=>f.id);
 /* Grobe Schätzung. frei: Es bleiben nur die Regale ohne Namen, das reicht für keinen Halt auf der Route. */
 function grob(g){const passt=passtZu(g),vm=(fs,grund,x)=>({fs,h:'',n:'',verm:1,hin:['Grob geschätzt',grund],...x});
@@ -629,7 +635,7 @@ function localSave(){try{localStorage.setItem('navi1',JSON.stringify(Object.from
 
 const HEIM={orte:D.orte,regale:D.regale},MK={};let akt='';
 const maerkteSave=()=>{try{localStorage.setItem('navi-maerkte',JSON.stringify({v:1,akt,m:MK}));return true}catch{return false}};
-const TYPEN={regal:{t:'Regal',name:'',art:'',g:[60,220]},kalt:{t:'Kühlregal',name:'Kühlregal',art:'kalt',g:[220,55]},tk:{t:'Tiefkühltruhe',name:'Tiefkühltruhe',art:'kalt',g:[140,65]},obst:{t:'Obst und Gemüse',name:'Obst und Gemüse',art:'obst',g:[130,90]},back:{t:'Backwaren',name:'Backwaren',art:'back',g:[200,45]},theke:{t:'Frischetheke',name:'Frischetheke',art:'kalt',g:[260,60]},kasse:{t:'Kasse',name:'Kasse',art:'',g:[80,42]},pfand:{t:'Pfandautomat',name:'Pfandautomat',art:'',g:[60,46]}};
+const TYPEN={regal:{t:'Regal',name:'',art:'',g:[60,220]},kalt:{t:'Kühlregal',name:'Kühlregal',art:'kalt',g:[220,55]},tk:{t:'Tiefkühltruhe',name:'Tiefkühltruhe',art:'kalt',g:[140,65]},obst:{t:'Obst und Gemüse',name:'Obst und Gemüse',art:'obst',g:[130,90]},back:{t:'Backwaren',name:'Backwaren',art:'back',g:[200,45]},baecker:{t:'Bäcker',name:'Bäcker',art:'back',g:[180,50]},theke:{t:'Frischetheke',name:'Frischetheke',art:'kalt',g:[260,60]},kasse:{t:'Kasse',name:'Kasse',art:'',g:[80,42]},pfand:{t:'Pfandautomat',name:'Pfandautomat',art:'',g:[60,46]}};
 /* Laufrichtung: Pfandautomat, dann die von Hand angetippten Regale, dann der Rest im Bogen ab Eingang, zuletzt die Kasse */
 function reihe(m){const u=umrissVon(m),t=torVon(m),mi=i=>{const v=u.map(p=>p[i]);return(Math.min(...v)+Math.max(...v))/2},X=mi(0),Y=mi(1),w=(x,y)=>Math.atan2(Y-y,x-X),e=w(t.x,t.y),bogen=r=>{const a=((w(r.x+r.w/2,r.y+r.h/2)-e)%6.2832+6.2832)%6.2832;return m.rum==='l'?-a:a};
   const rang=r=>r.typ==='pfand'?0:r.typ==='kasse'?3:m.lauf.includes(r.id)?1:2;
@@ -640,10 +646,13 @@ function reihe(m){const u=umrissVon(m),t=torVon(m),mi=i=>{const v=u.map(p=>p[i])
 /* Steht dieses Regal noch da, wo es im eingebauten Edeka steht? Daran hängen gesperrte Durchgänge und Regalseiten. */
 const wieE=id=>{if(akt)return false;const e=EDEKA.find(e=>e.id===id),f=fx(id);return!!e&&!!f&&e.x===f.x&&e.y===f.y&&e.w===f.w&&e.h===f.h};
 /* Den eingebauten Edeka änderbar machen: gleiche Regale mit gleichen Ids, damit alle Einträge hängen bleiben. Der Stand davor bleibt als Sicherung auf dem Handy. */
-const edTyp=f=>f.id.match(/^(pfand|kasse|tk)/)?.[0]||(f.id==='frische'?'theke':f.art||'regal');
+const edTyp=f=>f.id.match(/^(pfand|kasse|tk)/)?.[0]||(f.id==='frische'?'theke':f.id==='baecker'?'baecker':f.art||'regal');
+
+const BAECKER=/^baecker(ei)?$/,istBaecker=r=>r.typ==='back'&&(!!r.bk||BAECKER.test(norm(r.name||'').trim())),mitBaecker=({bk,...r})=>istBaecker({...r,bk})?{...r,typ:'baecker'}:r,ohneBaecker=r=>r.typ!=='baecker'?r:{...r,typ:'back',...(istBaecker({...r,typ:'back'})?{}:{bk:1})};
+const VOMBAECKER=['brot','broetchen','waffeln-und-kuchen'];
 const HEIMNETZ='ed32278a-0001-4000-8000-000000000001';
 const heimBau=()=>{const regale=EDEKA.map(f=>({id:f.id,typ:edTyp(f),name:f.name,x:f.x,y:f.y,w:f.w,h:f.h}));return{ein:722,rum:'r',lauf:regale.filter(r=>!/^(pfand|kasse)$/.test(r.typ)).map(r=>r.id),regale}};
-const planForm=m=>JSON.stringify([m.ein,m.rum,m.lauf,m.regale.map(r=>[r.id,r.typ,r.name,r.x,r.y,r.w,r.h]),m.wand||0,m.tor?[m.tor.x,m.tor.y]:0]);
+const planForm=m=>JSON.stringify([m.ein,m.rum,m.lauf,m.regale.map(r=>[r.id,r.typ,r.name,r.x,r.y,r.w,r.h]),m.wand||0,m.tor?[m.tor.x,m.tor.y]:0,...(m.sperren?.length?[m.sperren.map(k=>[k.id,k.a,k.b,k.r])]:[])]);
 
 function heimPlan(){if(MK[''])return;try{if(!localStorage.getItem('navi1-vor-plan'))localStorage.setItem('navi1-vor-plan',localStorage.getItem('navi1')||'')}catch{}
   const b=heimBau(),m={name:'Edeka',ort:'Stift Quernheim, 32278 Kirchlengern',status:'freigegeben',heim:1,fremd:1,netz:HEIMNETZ,...b,regale:b.regale.map(r=>({...r,name:HEIM.regale.get(r.id)?.name||r.name})),orte:[]};
@@ -659,13 +668,13 @@ const formen=m=>reihe(m).map((r,i)=>{const {x,y,w,h}=r;return{...r,kurz:m.heim&&
 /* Plan des gewählten Marktes laden. Nach jeder Änderung am Plan aufrufen. */
 function setzMarkt(id){akt=MK[id]?id:'';const m=MK[akt];G=null;fields.clear();merk={p:new Map};
   D.orte=akt?new Map(m.orte):HEIM.orte;D.regale=m?new Map:HEIM.regale;$('shopname').textContent=akt?[m.name,m.ort].filter(Boolean).join(', '):'Edeka, Stift Quernheim';faerben();
-  if(!m){F=EDEKA;UMRISS=RECHTECK;TOR=EDTOR;SK=SKEDEKA;return}
+  SPERR=m?.sperren||[];if(!m){F=EDEKA;UMRISS=RECHTECK;TOR=EDTOR;SK=SKEDEKA;return}
   F=formen(m);UMRISS=umrissVon(m);TOR=torVon(m);
   
   if(m.heim){const ok=new Set(m.regale.filter(r=>r.name===EDEKA.find(e=>e.id===r.id)?.name||r.name&&r.name===HEIM.regale.get(r.id)?.name).map(r=>r.id));SK={};for(const [g,x] of Object.entries(SKEDEKA)){const fs=x.fs.filter(f=>ok.has(f));if(fs.length)SK[g]={fs}}return}
-  SK={};for(const [t,g] of [['obst',FRISCH],['tk',FROST],['back',['brot','broetchen']],['theke',['wurst-von-der-theke','kaese-von-der-theke','fleisch-von-der-theke']],['pfand',['pfandflaschen']]]){const fs=F.filter(f=>f.typ===t).map(f=>f.id);if(fs.length)for(const x of g)SK[x]={fs,h:'',n:'',verm:1,hin:['Vermutlich','nach der Art des Regals']}}}
+  SK={};for(const [t,g] of [['obst',FRISCH],['tk',FROST],['back',['brot','broetchen']],['baecker',['brot','waffeln-und-kuchen',...(F.some(f=>f.typ==='back')?[]:['broetchen'])]],['theke',['wurst-von-der-theke','kaese-von-der-theke','fleisch-von-der-theke']],['pfand',['pfandflaschen']]]){const fs=F.filter(f=>f.typ===t).map(f=>f.id);if(fs.length)for(const x of g)SK[x]={fs,h:'',n:'',verm:1,hin:['Vermutlich','nach der Art des Regals']}}}
 function ohneRoute(){S.route=null;try{localStorage.removeItem('navi-route3')}catch{}}
-function wechsel(id){bauAlt=[];abbild();setzMarkt(id);setTimeout(vorhang);ohneRoute();last=null;S.frisch='';zoomLeer(1);if(!maerkteSave())toast('Dieses Handy speichert gerade nichts. Der Markt geht beim Schließen verloren.');draw()}
+function wechsel(id){bauAlt=[];abbild();setzMarkt(id);setTimeout(vorhang);ohneRoute();S.frisch='';zoomLeer(1);if(!maerkteSave())toast('Dieses Handy speichert gerade nichts. Der Markt geht beim Schließen verloren.');draw()}
 /* Die Kette steckt im Namen des Marktes. Unbekannte Ketten behalten das Violett. */
 const KETTEN=[['netto',/\bnetto\b/],['edeka',/\b(edeka|e center|nah und gut|np markt|marktkauf)\b/],['lidl',/\blidl\b/],['aldi',/\b(aldi|hofer)\b/],['penny',/\bpenny\b/],['rewe',/\b(rewe|nahkauf)\b/],['kaufland',/\bkaufland\b/],['norma',/\bnorma\b/],['combi',/\bcombi\b/],['globus',/\bglobus\b/],['dm',/^dm\b/]];
 const kette=n=>KETTEN.find(([,r])=>r.test(klar(n)))?.[0]||'';
@@ -681,16 +690,21 @@ function vorhang(){const bild=$('altbild');if(ruhig.matches||S.sheet)return bild
   e.innerHTML='<b>'+esc(n)+'</b><span>'+esc(o)+'</span>';document.body.append(e);const z='circle(0 at 40px 36px)',v='circle(150% at 40px 36px)';
   const a=e.animate([/* Knapp unter 1, sonst wird es neben dem Kreis schwarz */{clipPath:z,opacity:.999,easing:'cubic-bezier(.4,0,.2,1)'},{clipPath:v,opacity:.999,offset:.4},{clipPath:v,opacity:.999,offset:.72},{clipPath:v,opacity:0}],{duration:1350,fill:'both'});a.onfinish=a.oncancel=()=>e.remove();
   for(const x of e.children)x.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,delay:260,fill:'both',easing:'ease-out'})}
-const planTeil=m=>({ein:m.ein,rum:m.rum,lauf:[...m.lauf],regale:m.regale.map(r=>({...r})),wand:m.wand,tor:m.tor});
+
+const sperreNeu=k=>({...k,a:[...k.a],b:[...k.b]}),pfeilVon=k=>{const x=k.b[0]-k.a[0],y=k.b[1]-k.a[1],L=Math.hypot(x,y)||1,r=k.r||1;return[y/L*r,-x/L*r]};
+const eckenVon=({x,y,w,h})=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+const planTeil=m=>({ein:m.ein,rum:m.rum,lauf:[...m.lauf],regale:m.regale.map(r=>({...r})),wand:m.wand,tor:m.tor,sperren:m.sperren?.length?m.sperren.map(sperreNeu):undefined});
 
 let bauAlt=[];
 function bauZurueck(){const v=bauAlt.pop(),m=MK[akt],s=S.sheet;if(!v||s?.v!=='bauen')return;const war=new Map(F.map(f=>[f.id,f]));Object.assign(m,planTeil(v),{eigen:v.eigen,vorher:v.vorher});if(akt)m.orte=v.orte;else HEIM.orte=new Map(v.orte);
-  setzMarkt(akt);ohneRoute();localSave();draw();for(const k of['ecke','kante','info'])delete s[k];for(const k of['w','nr'])if(!fx(s[k]))delete s[k];if(s.viele)s.viele=s.viele.filter(fx);if(s.folge)s.folge=v.folge||[];
+  setzMarkt(akt);ohneRoute();localSave();draw();for(const k of['ecke','kante','info'])delete s[k];for(const k of['w','nr'])if(!fx(s[k]))delete s[k];if(!SPERR.some(k=>k.id===s.sp))delete s.sp;if(s.viele)s.viele=s.viele.filter(fx);if(s.folge)s.folge=v.folge||[];
   if($('toast').matches(':popover-open'))$('toast').hidePopover();$('body')._h=null;sheet();if(ruhig.matches)return;
   for(const f of F){const a=war.get(f.id);if(!a)blink(f.id);else if(a.x!==f.x||a.y!==f.y)$('bp').querySelector(`[data-shelf="${f.id}"]`).animate([{transform:`translate(${a.x-f.x}px,${a.y-f.y}px)`},{transform:'none'}],GLEIT)}}
 /* Änderung am Plan übernehmen und gleich speichern. Eingetragene Plätze wandern mit ihrem Regal mit. */
-function planNeu(fn,art){const m=MK[akt],vor=S.sheet?.v==='bauen'&&{art,form:planForm(m),folge:S.sheet.folge,eigen:m.eigen,vorher:m.vorher,orte:[...D.orte],...planTeil(m)};if(m.fremd&&!m.eigen){m.eigen=1;m.vorher=JSON.stringify(planTeil(m))}const alt=new Map(m.regale.map(r=>[r.id,{...r}]));m.orte=[...D.orte];fn(m);const da=new Map(m.regale.map(r=>[r.id,r]));m.lauf=m.lauf.filter(id=>da.has(id));
+function planNeu(fn,art){const m=MK[akt],vor=S.sheet?.v==='bauen'&&{art,form:planForm(m),folge:S.sheet.folge,eigen:m.eigen,vorher:m.vorher,orte:[...D.orte],...planTeil(m)};if(m.fremd&&!m.eigen){m.eigen=1;m.vorher=JSON.stringify(planTeil(m))}const alt=new Map(m.regale.map(r=>[r.id,{...r}])),vorS=new Map((m.sperren||[]).map(k=>[k.id,sperreNeu(k)]));m.orte=[...D.orte];fn(m);const da=new Map(m.regale.map(r=>[r.id,r]));m.lauf=m.lauf.filter(id=>da.has(id));
   m.orte=m.orte.filter(([,o])=>da.has(o.f)||!akt&&!o.f).map(([id,o])=>{const a=alt.get(o.f),b=da.get(o.f);return[id,!a||!b||!isFinite(o.x)?o:{...o,x:Math.round(b.x+(o.x-a.x)/a.w*b.w),y:Math.round(b.y+(o.y-a.y)/a.h*b.h)}]});
+  /* Sperren, die an einem Regal enden, gehen mit ihm mit */
+  if(m.sperren&&vorS.size)m.sperren=m.sperren.map(k=>{const v=vorS.get(k.id),n=sperreNeu(k);if(v)for(const e of['a','b'])if(n[e].join()===v[e].join())for(const a of alt.values()){const b=da.get(a.id),q=n[e];if(!b||q[0]<a.x-2||q[0]>a.x+a.w+2||q[1]<a.y-2||q[1]>a.y+a.h+2)continue;n[e]=[Math.round(b.x+(q[0]-a.x)/a.w*b.w),Math.round(b.y+(q[1]-a.y)/a.h*b.h)];break}return n});
   if(!akt){HEIM.orte=new Map(m.orte);m.orte=[]}
   if(vor&&planForm(m)!==vor.form){if(!art||bauAlt.at(-1)?.art!==art)bauAlt.push(vor);if($('toast').matches(':popover-open'))$('toast').hidePopover()}
   setzMarkt(akt);ohneRoute();if(!localSave())toast('Dieses Handy speichert gerade nichts. Die Änderung geht beim Schließen verloren.');draw()}
@@ -807,7 +821,7 @@ function eTreffer(){const hier=S.regal?.f;if(!S.eq.trim()&&hier){const l=[...D.o
     +klar.map(hit).join('')+(da?'':`<button class="${klar.length?'sec':'act'} neu" id="eneu">„${esc(q)}“ neu eintragen</button>`)+(vage.length?'<h3>Oder meinst du</h3>'+vage.map(hit).join(''):'')}
 /* Produkt ins angetippte Regal. Das Fenster bleibt offen für das nächste. neu: gerade erst angelegt, verschwindet bei Rückgängig wieder. */
 function insRegal(id,neu){const {f,x,y}=S.regal,alt=D.orte.get(id)||null,frisch=S.frisch,zeigen=()=>{if(S.sheet?.v==='produkt')sanft($('eres'),sheet)};S.frisch=id;
-  if(!put('orte',id,{m:2,f,x,y,h:'',n:'',t:new Date().toISOString()})){S.frisch=frisch;return}last={f,x,y};S.eq=$('eq').value='';zeigen();$('eq').focus({preventScroll:true});const z=$('eres').querySelector(`[data-edit="${id}"]`);if(z&&!ruhig.matches)glanz(z);
+  if(!put('orte',id,{m:2,f,x,y,h:'',n:'',t:new Date().toISOString()})){S.frisch=frisch;return}S.eq=$('eq').value='';zeigen();$('eq').focus({preventScroll:true});const z=$('eres').querySelector(`[data-edit="${id}"]`);if(z&&!ruhig.matches)glanz(z);
   toast(byId(id).name+' eingetragen: '+label(f),()=>{S.frisch=frisch;put('orte',id,alt);if(neu)put('produkte',id,null);zeigen()})}
 /* Produkt im Fenster gewählt: kommt ins angetippte Regal. Steht es dort schon oder ist keins angetippt, geht „Platz ändern“ auf. */
 const waehlen=id=>S.sheet?.v==='produkt'&&S.regal&&D.orte.get(id)?.f!==S.regal.f?insRegal(id):edit(id);
@@ -839,7 +853,11 @@ function draw(){merk={p:new Map};if(S.tab==='archiv'&&!istAdmin())S.tab='suche';
 function wandTeile(a,b){let d='';a.forEach((p,i)=>{const q=a[(i+1)%a.length],n=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/10),P=k=>[p[0]+(q[0]-p[0])*k/n,p[1]+(q[1]-p[1])*k/n];let an=0;
   for(let k=0;k<n;k++){const u=P(k),v=P(k+1),weg=edge(b,(u[0]+v[0])/2,(u[1]+v[1])/2).d>3;if(weg)d+=(an?'':'M'+u.map(Math.round))+'L'+v.map(Math.round);an=weg}});return d}
 
-function plan({on=[],pin,pick,route,weg,nr,grund,diff}){const B=blick(diff?.wand?[...UMRISS,...diff.wand]:UMRISS,grund),gross=B.w>1500;
+
+function sperrBild({L=SPERR,an,auto=[],art},K){const ln=(k,c,w,x='')=>`<path d="M${k.a}L${k.b}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;let t=auto.map(k=>ln(k,'var(--bg)',9)+ln(k,'var(--wegl)',4,'data-auto=""')).join('');
+  for(const k of L){const d=art?.get(k.id),c=d?`var(--${d==='weg'?'wegl':d==='anders'?'andersl':'neu'})`:'var(--wegl)',m=[(k.a[0]+k.b[0])/2,(k.a[1]+k.b[1])/2],[x,y]=pfeilVon(k),P=(v,q)=>[m[0]+x*v-y*q,m[1]+y*v+x*q].map(Math.round).join(' ');
+    t+=`<g data-sperre="${esc(k.id)}"${art&&!d?' opacity=".5"':''}>`+(k.id===an?ln(k,'var(--mark)',26):'')+ln(k,'var(--bg)',15)+ln(k,c,9)+(k.r?K(...m,`<path d="M${P(-34,0)}L${P(30,0)}M${P(12,-18)}L${P(34,0)}L${P(12,18)}" fill="none" stroke="var(--bg)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M${P(-34,0)}L${P(30,0)}M${P(12,-18)}L${P(34,0)}L${P(12,18)}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,2.2):'')+(art?'':[k.a,k.b].map(p=>K(...p,`<circle cx="${p[0]}" cy="${p[1]}" r="${k.id===an?17:9}" fill="${k.id===an?'var(--bg)':c}" stroke="${c}" stroke-width="${k.id===an?8:0}"/>`,2.2)).join(''))+'</g>'}return t}
+function plan({on=[],pin,pick,route,weg,nr,grund,diff,sperr}){const B=blick(diff?.wand?[...UMRISS,...diff.wand]:UMRISS,grund),gross=B.w>1500;
   /* In großen Märkten bleiben Wege, Nummern und Nadel auf dem Handy gleich groß, egal wie weit der Plan vergrößert ist. --m setzt zoomSetz. */
   const K=(x,y,t,max=9)=>gross?`<g style="transform:translate(${x}px,${y}px) scale(min(var(--m,1),${max})) translate(${-x}px,${-y}px)">${t}</g>`:t,DI=n=>gross?`style="stroke-width:calc(${n}px*min(var(--m,1),2.2))"`:'';
   let ziel=null;const T=TOR,unten=T.ny<-.99,{x:tx,y:ty}=T;let s='<polygon points="'+UMRISS.map(p=>p.join()).join(' ')+'" fill="var(--floor)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round"/>'+(unten?'':`<g transform="translate(${tx} ${ty}) rotate(${(Math.atan2(T.nx,-T.ny)*180/Math.PI).toFixed(2)}) translate(${-tx} ${-ty})">`)
@@ -859,7 +877,8 @@ function plan({on=[],pin,pick,route,weg,nr,grund,diff}){const B=blick(diff?.wand
     s+=`<text x="${Math.round(q[0])}" y="${Math.round(q[1])}" text-anchor="${!seit?'middle':T.nx>0?'start':'end'}" dominant-baseline="central" stroke="var(--floor)" stroke-width="8" stroke-linejoin="round" paint-order="stroke" pointer-events="none" font-size="${g}" font-weight="600" fill="var(--link)">Eingang</text>`}
   if(grund){s='<g opacity=".999">'+s+'</g>';const U=UMRISS;U.forEach((p,i)=>{const q=U[(i+1)%U.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]),x=(p[0]+q[0])/2,y=(p[1]+q[1])/2,an=grund.kante===i;if(an)s+=`<path d="M${p}L${q}" stroke="var(--mark)" stroke-width="16"/>`;if(L>90)s+=K(x,y,`<path d="M${x-(q[0]-p[0])/L*24} ${y-(q[1]-p[1])/L*24}L${x+(q[0]-p[0])/L*24} ${y+(q[1]-p[1])/L*24}" stroke="var(--nr)" stroke-width="20" stroke-linecap="round"/>`)});
     U.forEach((p,i)=>s+=K(p[0],p[1],`<circle cx="${p[0]}" cy="${p[1]}" r="21" fill="${grund.ecke===i?'var(--mark)':'var(--bg)'}" stroke="var(--nr)" stroke-width="9"/>`))}
-  if(nr)for(const f of F){if(/^(kasse|pfand)$/.test(f.typ))continue;const hand=nr.includes(f.id),n=F.filter(x=>x.typ!=='pfand').indexOf(f)+1;s+=K(f.cx,f.cy,`<circle cx="${f.cx}" cy="${f.cy}" r="27" fill="${hand?'var(--nr)':'var(--steel)'}" stroke="var(--bg)" stroke-width="4"/><text x="${f.cx}" y="${f.cy}" text-anchor="middle" dominant-baseline="central" font-size="34" font-weight="700" fill="${hand?'#fff':'var(--ink)'}">${n}</text>`,1.5)}
+  if(sperr)s+='<g pointer-events="none">'+sperrBild(sperr,K)+'</g>';
+  if(nr)for(const f of F){if(/^(kasse|pfand)$/.test(f.typ))continue;const hand=nr.includes(f.id),n=F.filter(x=>x.typ!=='pfand').indexOf(f)+1;s+=K(f.cx,f.cy,`<circle cx="${f.cx}" cy="${f.cy}" r="27"  data-nr="${esc(f.id)}" fill="${hand?diff?'var(--anders)':'var(--nr)':'var(--steel)'}" stroke="var(--bg)" stroke-width="4"/><text x="${f.cx}" y="${f.cy}" text-anchor="middle" dominant-baseline="central" font-size="34" font-weight="700" fill="${hand?'#fff':'var(--ink)'}">${n}</text>`,1.5)}
   if(route){const d=p=>'M'+p.map(q=>q.join(' ')).join('L'),ln=(p,c,w,x='')=>`<path d="${d(p)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x} ${DI(w)}/>`,P=route.paths;
     s+=P.slice(0,route.cur).map(p=>ln(p,'var(--soft)',5,'opacity=".5"')).join('')+P.slice(route.cur).map((p,i)=>i?ln(p,'var(--link)',7,'stroke-dasharray="1 15"'):'').join('')+(P[route.cur]?ln(P[route.cur],'var(--bg)',18)+ln(P[route.cur],'var(--link)',10):'');
     const a=P[0][0];s+=K(a[0],a[1],`<circle cx="${a[0]}" cy="${a[1]}" r="12" fill="var(--link)"/>`,2.2);ziel=[...P[route.cur]||[],...on.flatMap(id=>fx(id)?.P||[])];
@@ -913,56 +932,82 @@ let GX=120,GY=77,OX=30,OY=6;const cxy=c=>[OX+5+c%GX*10,OY+5+(c/GX|0)*10];
 /* Ohne eingezeichnete Kasse endet der Weg am Eingang */
 const startP=()=>[TOR.x+TOR.nx*25,TOR.y+TOR.ny*25],endP=()=>{if(wieE('kasse1')&&wieE('kasse2'))return[566,590];const k=fx(kassen()[0]);return k?[k.cx,k.cy]:startP()};
 
+function sperrAuto(){const K=kassen().map(fx),l=[];K.forEach((a,i)=>K.slice(i+1).forEach(b=>{if(gap(a,b)<=90&&(a.x<b.x+b.w&&b.x<a.x+a.w||a.y<b.y+b.h&&b.y<a.y+a.h))l.push({a:[a.cx,a.cy],b:[b.cx,b.cy],r:0})}));
+  if(!akt&&MK['']&&K.length&&!(wieE('kasse1')&&wieE('kasse2'))){const k=K.reduce((a,b)=>b.cy>a.cy?b:a),w=kasten(UMRISS),u=w.y+w.h;if(u-k.y-k.h<=130)l.push({a:[k.cx,k.cy],b:[k.cx,u],r:0})}return l}
+/* Geht der Schritt von p nach q durch eine Sperre? Durch eine Sperre mit Pfeil darf er in Pfeilrichtung. */
+const quert=(p,q,L)=>L.some(k=>schnitt(p,q,k.a,k.b)&&!(k.r&&((q[0]-p[0])*(k.b[1]-k.a[1])-(q[1]-p[1])*(k.b[0]-k.a[0]))*k.r>0));
+
 const GATES=[[[588,528],[668,528],[668,650],[588,650]],[[588,650],[640,650],[640,720],[588,720]],[[655,528],[845,466],[845,490],[655,552]]],GATE_AN=[['kasse1','kasse2'],['kasse1','kasse2'],['kasse1','c']];
 let G=null;const fields=new Map;
-function grid(){if(G)return G;const B=blick(UMRISS);OX=B.x;OY=B.y;GX=Math.ceil(B.w/10);GY=Math.ceil(B.h/10);const free=new Uint8Array(GX*GY),tore=GATES.filter((_,i)=>GATE_AN[i].every(wieE));
+function grid(){if(G)return G;const au=sperrAuto();raster([...au,...SPERR]);G.auto=au;
+  /* Schneidet die eigene Annahme an den Kassen Regale ab, gilt sie hier nicht */
+  if(au.length){const n=abgeschnitten().length;if(n){const g=G,f=new Map(fields);raster(SPERR);G.auto=[];if(abgeschnitten().length>=n){G=g;fields.clear();f.forEach((v,k)=>fields.set(k,v))}}}return G}
+function raster(L){fields.clear();const B=blick(UMRISS);OX=B.x;OY=B.y;GX=Math.ceil(B.w/10);GY=Math.ceil(B.h/10);const free=new Uint8Array(GX*GY),tore=GATES.filter((_,i)=>GATE_AN[i].every(wieE));
   for(let c=0;c<free.length;c++){const [x,y]=cxy(c),w=edge(UMRISS,x,y);if(!w.ins||w.d<9||tore.some(g=>edge(g,x,y).ins))continue;free[c]=1}
   for(const f of F)for(let j=Math.max(0,Math.floor((f.y-14-OY)/10));j<GY&&OY+5+j*10<=f.y+f.h+9;j++)for(let i=Math.max(0,Math.floor((f.x-14-OX)/10));i<GX&&OX+5+i*10<=f.x+f.w+9;i++){const x=OX+5+i*10,y=OY+5+j*10;if(!free[j*GX+i]||x<f.x-9||y<f.y-9)continue;const e=edge(f.P,x,y);if(e.ins||e.d<9)free[j*GX+i]=0}
-  const near=(x,y,ok)=>{let b=-1,d=1e9;for(let c=0;c<free.length;c++)if(free[c]&&(!ok||ok[c]>=0)){const [a,z]=cxy(c),e=Math.hypot(a-x,z-y);if(e<d){d=e;b=c}}return{c:b,d}};
-  G={free};G.start=near(...startP()).c;const ok=field(G.start);G.near=(x,y)=>near(x,y,ok);G.end=G.near(...endP()).c;return G}
+  const near=(x,y,ok,von)=>{let b=-1,d=1e9;for(let c=0;c<free.length;c++)if(free[c]&&(!ok||ok[c]>=0)){const [a,z]=cxy(c),e=Math.hypot(a-x,z-y);if(e<d&&!(von&&quert([x,y],[a,z],von))){d=e;b=c}}return{c:b,d}};
+  /* zu: je Feld, welche der acht Schritte aus NB eine Sperre verhindert. zu2: dasselbe, wenn man Pfeile übergeht. */
+  const sperr=L=>{if(!L.length)return null;const z=new Uint8Array(GX*GY);for(const k of L){const x0=Math.max(0,Math.floor((Math.min(k.a[0],k.b[0])-OX)/10)-2),x1=Math.min(GX-1,Math.floor((Math.max(k.a[0],k.b[0])-OX)/10)+2),y0=Math.max(0,Math.floor((Math.min(k.a[1],k.b[1])-OY)/10)-2),y1=Math.min(GY-1,Math.floor((Math.max(k.a[1],k.b[1])-OY)/10)+2);
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const c=y*GX+x,p=cxy(c);if(free[c])NB.forEach(([a,b],i)=>{if(!(z[c]&1<<i)&&quert(p,[p[0]+a*10,p[1]+b*10],[k]))z[c]|=1<<i})}}return z};
+  const zu2=L.filter(k=>!k.r);G={free,L,L2:zu2,zu:sperr(L),zu2:zu2.length<L.length?sperr(zu2):null,pfeil:zu2.length<L.length};
+  G.start=near(...startP()).c;const ok=field(G.start,1),fest=L.map(k=>({...k,r:0}));G.near=(x,y)=>near(x,y,ok);
+  /* Vom Regal aus nicht über eine Sperre hinweg greifen. Findet sich so nichts, zählt das nächste Feld. */
+  G.nah=(x,y)=>{if(!fest.length)return G.near(x,y);const n=near(x,y,ok,fest);return n.c<0?G.near(x,y):n};
+  G.end=G.near(...endP()).c;
+  /* Trennen Sperren die beiden Seiten der Kasse, endet der Weg auf der Seite, zu der man durch den Laden kommt */
+  const k=!(wieE('kasse1')&&wieE('kasse2'))&&L.length&&fx(kassen()[0]);if(k){const l=spots(k).sort((a,b)=>ok[a]-ok[b]);if(ok[l.at(-1)]-ok[l[0]]>300)G.end=l.at(-1)}return G}
+/* Regale, vor die man vom Eingang aus nicht kommt oder von denen man nicht mehr zur Kasse findet. Nach raster aufrufen. */
+function abgeschnitten(){const hin=field(G.start,1),her=field(G.end),L=G.L.map(k=>({...k,r:0}));return F.filter(f=>{for(let y=Math.max(0,Math.floor((f.y-30-OY)/10));y<GY&&OY+5+y*10<=f.y+f.h+30;y++)for(let x=Math.max(0,Math.floor((f.x-30-OX)/10));x<GX&&OX+5+x*10<=f.x+f.w+30;x++){const c=y*GX+x;if(hin[c]<0||her[c]<0)continue;const [px,py]=cxy(c);if(!quert([px,py],[klemm(px,f.x,f.x+f.w),klemm(py,f.y,f.y+f.h)],L))return false}return true}).map(f=>f.id)}
+/* Was die selbst gezeichneten Sperren abschneiden, das ohne sie erreichbar wäre */
+function sperrFolgen(){if(!SPERR.length)return[];grid();const l=abgeschnitten();if(!l.length)return l;const au=G.auto;raster(au);const o=new Set(abgeschnitten());G=null;return l.filter(id=>!o.has(id))}
 const NB=[[1,0,10],[-1,0,10],[0,1,10],[0,-1,10],[1,1,14],[1,-1,14],[-1,1,14],[-1,-1,14]];
-function steps(c){const x=c%GX,y=c/GX|0,r=[],fr=(a,b)=>a>=0&&b>=0&&a<GX&&b<GY&&G.free[b*GX+a];for(const [a,b,k] of NB)if(fr(x+a,y+b)&&(!a||!b||fr(x+a,y)&&fr(x,y+b)))r.push([(y+b)*GX+x+a,k]);return r}
-/* Entfernung von allen Feldern zu einem Feld */
-function field(s){let D=fields.get(s);if(D)return D;D=new Int32Array(GX*GY).fill(-1);const q=Array.from({length:15},()=>[]),R=G.free,W=GX;q[0].push(s);let left=1;
+function steps(c,z=G.zu){const x=c%GX,y=c/GX|0,r=[],fr=(a,b)=>a>=0&&b>=0&&a<GX&&b<GY&&G.free[b*GX+a];NB.forEach(([a,b,k],i)=>{if(fr(x+a,y+b)&&(!a||!b||fr(x+a,y)&&fr(x,y+b))&&!(z&&z[c]&1<<i))r.push([(y+b)*GX+x+a,k])});return r}
+/* Entfernung von allen Feldern zu einem Feld. art 1: von diesem Feld zu allen anderen, art 2: wie 0, aber Pfeile an Sperren zählen nicht. Nicht erreichbar ist -1. */
+function field(s,art=0){if(!G.pfeil)art=0;const key=s*3+art;let D=fields.get(key);if(D)return D;D=new Int32Array(GX*GY).fill(-1);const q=Array.from({length:15},()=>[]),R=G.free,W=GX,Z=art===2?G.zu2:G.zu;q[0].push(s);let left=1;
+  /* hin: Schritt aus dem Feld heraus, her: derselbe Weg andersherum, beides als Stelle in NB */
+  const auf=Z?(c,n,hin,her)=>!(art===1?Z[c]&1<<hin:Z[n]&1<<her):()=>true;
   /* Der Rand des Rasters ist nie begehbar, deshalb braucht es hier keine Grenzen */
   for(let d=0;left;d++){const b=q[d%15],g=q[(d+10)%15],e=q[(d+14)%15];while(b.length){const c=b.pop();left--;if(D[c]>=0)continue;D[c]=d;const r=R[c+1],l=R[c-1],u=R[c+W],o=R[c-W];
-    if(r&&D[c+1]<0){g.push(c+1);left++}if(l&&D[c-1]<0){g.push(c-1);left++}if(u&&D[c+W]<0){g.push(c+W);left++}if(o&&D[c-W]<0){g.push(c-W);left++}
-    if(r&&u&&R[c+W+1]&&D[c+W+1]<0){e.push(c+W+1);left++}if(r&&o&&R[c-W+1]&&D[c-W+1]<0){e.push(c-W+1);left++}if(l&&u&&R[c+W-1]&&D[c+W-1]<0){e.push(c+W-1);left++}if(l&&o&&R[c-W-1]&&D[c-W-1]<0){e.push(c-W-1);left++}}}
-  fields.set(s,D);return D}
-function walk(a,b){const D=field(b),cs=[a];let c=a;while(c!==b){c=steps(c).reduce((m,[n,k])=>D[n]+k<m[1]?[n,D[n]+k]:m,[b,1e9])[0];cs.push(c)}
-  const P=cs.map(cxy),see=(p,q)=>{const n=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/3);for(let i=0;i<=n;i++){const x=p[0]+(q[0]-p[0])*i/n,y=p[1]+(q[1]-p[1])*i/n;if(!G.free[Math.floor((y-OY)/10)*GX+Math.floor((x-OX)/10)])return false}return true};
+    if(r&&D[c+1]<0&&auf(c,c+1,0,1)){g.push(c+1);left++}if(l&&D[c-1]<0&&auf(c,c-1,1,0)){g.push(c-1);left++}if(u&&D[c+W]<0&&auf(c,c+W,2,3)){g.push(c+W);left++}if(o&&D[c-W]<0&&auf(c,c-W,3,2)){g.push(c-W);left++}
+    if(r&&u&&R[c+W+1]&&D[c+W+1]<0&&auf(c,c+W+1,4,7)){e.push(c+W+1);left++}if(r&&o&&R[c-W+1]&&D[c-W+1]<0&&auf(c,c-W+1,5,6)){e.push(c-W+1);left++}if(l&&u&&R[c+W-1]&&D[c+W-1]<0&&auf(c,c+W-1,6,5)){e.push(c+W-1);left++}if(l&&o&&R[c-W-1]&&D[c-W-1]<0&&auf(c,c-W-1,7,4)){e.push(c-W-1);left++}}}
+  fields.set(key,D);return D}
+function walk(a,b){let D=field(b),L=G.L,Z=G.zu;/* Kommt man nur gegen einen Pfeil dorthin, dann lieber so als gar nicht */if(D[a]<0){D=field(b,2);L=G.L2;Z=G.zu2}if(D[a]<0)return[cxy(a),cxy(b)];
+  const cs=[a];let c=a;while(c!==b){c=steps(c,Z).reduce((m,[n,k])=>D[n]>=0&&D[n]+k<m[1]?[n,D[n]+k]:m,[b,1e9])[0];cs.push(c)}
+  const P=cs.map(cxy),see=(p,q)=>{if(L.length&&quert(p,q,L))return false;const n=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/3);for(let i=0;i<=n;i++){const x=p[0]+(q[0]-p[0])*i/n,y=p[1]+(q[1]-p[1])*i/n;if(!G.free[Math.floor((y-OY)/10)*GX+Math.floor((x-OX)/10)])return false}return true};
   const out=[P[0]];for(let i=0;i<P.length-1;){let j=P.length-1;while(j>i+1&&!see(P[i],P[j]))j--;out.push(P[j]);i=j}return out}
 /* Mögliche Standplätze vor einem Regal, auf allen erreichbaren Seiten */
 /* Dosen und Obst stehen Rücken an Rücken, der Automat ist nur von der Eingangsseite erreichbar */
 const SEITE={pfand:1,c:3,obst1:1};
-function spots(f){const r=new Set,s=wieE(f.id)&&(f.id==='pfand'||wieE(f.id==='c'?'obst1':'c'))?SEITE[f.id]:null;f.P.forEach((p,i)=>{if(s!=null&&s!==i)return;const q=f.P[(i+1)%f.P.length];if(Math.hypot(p[0]-q[0],p[1]-q[1])<28)return;const n=G.near((p[0]+q[0])/2,(p[1]+q[1])/2);if(n.d<35)r.add(n.c)});if(!r.size)r.add(G.near(f.cx,f.cy).c);return[...r]}
+function spots(f){const r=new Set,s=wieE(f.id)&&(f.id==='pfand'||wieE(f.id==='c'?'obst1':'c'))?SEITE[f.id]:null;f.P.forEach((p,i)=>{if(s!=null&&s!==i)return;const q=f.P[(i+1)%f.P.length];if(Math.hypot(p[0]-q[0],p[1]-q[1])<28)return;const n=G.nah((p[0]+q[0])/2,(p[1]+q[1])/2);if(n.d<35)r.add(n.c)});if(!r.size)r.add(G.near(f.cx,f.cy).c);return[...r]}
 /* Beste Standplätze bei fester Reihenfolge */
-function tour(ord,st,s,e){let prev=[[s,0,[]]];for(const i of ord)prev=st[i].spots.map(c=>{const D=field(c);let b=null;for(const [p,v,h] of prev){const w=v+D[p];if(!b||w<b[1])b=[c,w,h]}return[c,b[1],[...b[2],c]]});
-  const D=field(e);return prev.map(([p,v,h])=>[v+D[p],h]).sort((a,b)=>a[0]-b[0])[0]}
+function tour(ord,st,s,e){let prev=[[s,0,[]]];for(const i of ord)prev=st[i].spots.map(c=>{const D=field(c);let b=null;for(const [p,v,h] of prev){const w=v+(D[p]<0?1e6:D[p]);if(!b||w<b[1])b=[c,w,h]}return[c,b[1],[...b[2],c]]});
+  const D=field(e);return prev.map(([p,v,h])=>[v+(D[p]<0?1e6:D[p]),h]).sort((a,b)=>a[0]-b[0])[0]}
+/* Sperren mit Pfeil: Was dahinter liegt, kommt erst dran, wenn davor alles geholt ist. Sonst bleibt die Laufrichtung. */
+function vorPfeil(o,z){if(!G.pfeil)return o;const geht=(i,j)=>z[j].spots.some(c=>z[i].spots.some(p=>field(c)[p]>=0)),r=[...o],l=[];while(r.length){const i=Math.max(0,r.findIndex(i=>r.every(j=>j===i||geht(i,j))));l.push(...r.splice(i,1))}return l}
 /* Die Laufrichtung geht immer vor, auch wenn ein anderer Weg kürzer wäre und auch beim Neuplanen mitten im Laden.
    Die kürzere Strecke zählt nur, wo es mehrere mögliche Regale für ein Produkt gibt. */
 function solve(st,s,e){let combos=[[]];
   for(const x of st){const c=x.f?[x.f]:x.fs;combos=combos.flatMap(a=>c.map(f=>[...a,f])).slice(0,500)}
-  let best=null;for(const c of combos){const z=st.map((x,i)=>({...x,f:c[i],spots:x.f?x.spots:spots(fx(c[i]))})),o=[...z.keys()].sort((a,b)=>fx(c[a]).i-fx(c[b]).i),[v,cs]=tour(o,z,s,e);if(!best||v<best.v)best={v,stops:o.map((k,i)=>({f:c[k],fs:x0(st[k]),c:cs[i],ids:st[k].ids}))}}
+  let best=null;for(const c of combos){const z=st.map((x,i)=>({...x,f:c[i],spots:x.f?x.spots:spots(fx(c[i]))})),o=vorPfeil([...z.keys()].sort((a,b)=>fx(c[a]).i-fx(c[b]).i),z),[v,cs]=tour(o,z,s,e);if(!best||v<best.v)best={v,stops:o.map((k,i)=>({f:c[k],fs:x0(st[k]),c:cs[i],ids:st[k].ids}))}}
   return best.stops}
 const x0=x=>x.fs||null;
 /* Kürzester begehbarer Weg vom Eingang zum Platz, bei mehreren möglichen Regalen zum nächsten */
 function wegZu(p){if(!halt(p))return null;grid();const f=fx(p.fs[0]),exact=p.fs.length===1&&isFinite(p.x)&&Math.hypot(p.x-f.cx,p.y-f.cy)>4;
-  const D=field(G.start),c=(exact?[G.near(p.x,p.y).c]:p.fs.flatMap(id=>spots(fx(id)))).reduce((a,b)=>D[b]<D[a]?b:a);return walk(G.start,c)}
+  const D=field(G.start,1),c=(exact?[G.nah(p.x,p.y).c]:p.fs.flatMap(id=>spots(fx(id)))).reduce((a,b)=>D[b]<D[a]?b:a);return walk(G.start,c)}
 const openItems=()=>[...D.liste].map(([id,i])=>({id,...i,...ware(i)})).filter(i=>!i.done);
 function makeRoute(neu){grid();const old=S.route,it=openItems(),st=[],many=[];let s=G.start,mid=false;
   /* Mitten im Einkauf geht es ab der letzten Station weiter, nach drei Stunden oder am Ende wieder ab Eingang */
-  if(!neu&&old?.v===3&&Date.now()-old.t<108e5&&old.stops.some(x=>x.ids.some(id=>D.liste.get(id)?.done===false))){if(old.mid&&(old.vor||[]).some(id=>D.liste.get(id)?.done)){s=old.s;mid=true}const done=old.stops.filter(x=>x.ids.some(id=>D.liste.get(id)?.done));if(done.length){s=done.at(-1).c;mid=true}}
+  if(!neu&&old?.v===4&&Date.now()-old.t<108e5&&old.stops.some(x=>x.ids.some(id=>D.liste.get(id)?.done===false))){if(old.mid&&(old.vor||[]).some(id=>D.liste.get(id)?.done)){s=old.s;mid=true}const done=old.stops.filter(x=>x.ids.some(id=>D.liste.get(id)?.done));if(done.length){s=done.at(-1).c;mid=true}}
   for(const i of it){if(!halt(i.p))continue;if(i.p.fs.length>1){many.push(i);continue}
-    const f=fx(i.p.fs[0]),exact=isFinite(i.p.x)&&Math.hypot(i.p.x-f.cx,i.p.y-f.cy)>4,c=exact?G.near(i.p.x,i.p.y).c:null;
-    const m=st.find(x=>x.f===f.id&&(c==null||x.c==null||field(c)[x.c]<130));
+    const f=fx(i.p.fs[0]),exact=isFinite(i.p.x)&&Math.hypot(i.p.x-f.cx,i.p.y-f.cy)>4,c=exact?G.nah(i.p.x,i.p.y).c:null;
+    const m=st.find(x=>x.f===f.id&&(c==null||x.c==null||field(c)[x.c]>=0&&field(c)[x.c]<130));
     if(m){m.ids.push(i.id);if(c!=null&&m.c==null){m.c=c;m.spots=[c]}}else st.push({f:f.id,c,spots:c==null?spots(f):[c],ids:[i.id]})}
   for(const i of many){const m=st.find(x=>i.p.fs.includes(x.f)||x.fs?.join()===i.p.fs.join());if(m)m.ids.push(i.id);else st.push({fs:i.p.fs,spots:i.p.fs.flatMap(id=>spots(fx(id))),ids:[i.id]})}
   const stops=solve(st,s,G.end),cs=stops.map(x=>x.c);
-  const pts=[s,...cs,G.end];S.route={v:3,mk:akt,t:Date.now(),s,mid,vor:[...D.liste.keys()].filter(id=>D.liste.get(id).done),stops,paths:pts.slice(1).map((c,i)=>walk(pts[i],c)),none:it.filter(i=>!halt(i.p)).map(i=>i.id)};
+  const pts=[s,...cs,G.end];S.route={v:4,mk:akt,t:Date.now(),s,mid,vor:[...D.liste.keys()].filter(id=>D.liste.get(id).done),stops,paths:pts.slice(1).map((c,i)=>walk(pts[i],c)),none:it.filter(i=>!halt(i.p)).map(i=>i.id)};
   try{localStorage.setItem('navi-route3',JSON.stringify(S.route))}catch{}}
 /* Weiterlaufen, wenn die Liste noch zur Route passt, sonst neu planen */
-function openRoute(){const r=S.route,fits=r?.v===3&&(r.mk||'')===akt&&openItems().every(i=>halt(i.p)?r.stops.some(x=>x.ids.includes(i.id)&&(i.p.fs.length>1||i.p.fs[0]===x.f)):r.none.includes(i.id))&&r.stops.some(x=>x.ids.some(id=>D.liste.has(id)&&!D.liste.get(id).done));
+function openRoute(){const r=S.route,fits=r?.v===4&&(r.mk||'')===akt&&openItems().every(i=>halt(i.p)?r.stops.some(x=>x.ids.includes(i.id)&&(i.p.fs.length>1||i.p.fs[0]===x.f)):r.none.includes(i.id))&&r.stops.some(x=>x.ids.some(id=>D.liste.has(id)&&!D.liste.get(id).done));
   if(!fits)makeRoute();show({v:'route'})}
 /* Nach dem Abhaken rückt das nächste Produkt direkt unter den Plan */
 function follow(){$('dlg').scrollTop=0;$('dlg').querySelector('.now input')?.focus({preventScroll:true})}
@@ -1013,7 +1058,15 @@ function lock(){if(document.body.classList.contains('fest'))return;seite=scrollY
 function unlock(){if(!document.body.classList.contains('fest'))return;document.body.classList.remove('fest');document.body.style.top='';scrollTo(0,seite)}
 const GLEIT={duration:320,easing:'cubic-bezier(.3,.1,.2,1)'},RECHTS={transform:'translateX(100%)'};let raus=null;
 const GANZ=s=>s?.v==='route'||s?.v==='bauen';
-function sheet(){const s=S.sheet,d=$('dlg');
+
+const NEUES=[['0.21','30. Dezember 2026',['Im Plan lassen sich Sperren einzeichnen, wo man nicht durchkommt. Die Route geht dann außen herum.','Die Route läuft nicht mehr zwischen den Kassen hindurch.','„Einkauf diktieren“ bleibt in der Android-App jetzt in der App und schreibt beim Sprechen mit.','Regale machst du mit Pfeilen und Plus und Minus größer oder kleiner.','Beim Plan gibt es jetzt auch „Bäcker“.','Trägst du aus der Einkaufsliste einen Platz ein, ist nicht mehr der vorige ausgewählt.']],
+  ['0.20','30. Dezember 2026',['Beim Plan gibt es „Rückgängig“.','Mehrere Regale lassen sich zusammen verschieben, ein Regal lässt sich längs teilen.','Tipp unter „Eintragen“ auf ein Regal und trag gleich mehrere Produkte ein.']],
+  ['0.19','30. Dezember 2026',['Unter „Eintragen“ siehst du die Karte vom Markt.','Bevor ein Platz entfernt wird, fragt die App nach.']],
+  ['0.18','29. Dezember 2026',['Eintragen ist einfacher: erst das Produkt, dann der Platz.']],
+  ['0.17','29. Dezember 2026',['Gibt es einen Markt nicht mehr, kannst du anfragen, ihn zu löschen.']],
+  ['0.16','29. Dezember 2026',['Der Grundriss kann viel größer werden, für große Märkte.']]];
+const neuesSheet=()=>head('Was ist neu?')+NEUES.map(([v,t,l])=>`<div class="fb"><h3 style="margin:4px 0 0">Version ${v}</h3><small class="muted">${t}</small><ul style="margin-top:6px">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+function sheet(){const s=S.sheet,d=$('dlg');diktatPruefen();
   if(!s){if(!d.open||raus)return;if(!d.classList.contains('ganz')||ruhig.matches)return d.close();
     raus=d.animate([{transform:'none'},RECHTS],{...GLEIT,duration:260,fill:'forwards'});raus.onfinish=()=>{d.close();raus?.cancel();raus=null};return}
   if(raus){raus.onfinish=null;raus.cancel();raus=null}
@@ -1024,6 +1077,8 @@ function sheet(){const s=S.sheet,d=$('dlg');
   else if(s.v==='produkt')h=produktSheet();
   else if(s.v==='pruefen'){const m=offeneP().find(x=>x.id===s.id);if(!m){S.sheet={v:'maerkte'};return sheet()}h=pruefSheet(m)}
   else if(s.v==='frag')h=fragSheet(s);
+  else if(s.v==='neues')h=neuesSheet();
+  else if(s.v==='diktat')h=diktatSheet();
   else if(s.v==='anfrage')h=anfrageSheet(s);
   else if(s.v==='absender')h=head('Wie heißt du?')+`<form id="absf"><label class="f">Dein Name<input id="absn" maxlength="40" placeholder="Zum Beispiel Anna Müller" value="${esc(s.name??absender())}" autocomplete="name" enterkeyhint="send"></label><p class="muted">Den Namen sieht nur, wer die App betreut. Andere Nutzer sehen ihn nicht. Dieses Handy merkt ihn sich.</p><div class="btns"><button class="act">${s.dann==='einreichen'?'Jetzt einreichen':s.dann==='feedback'?'Feedback absenden':s.dann==='anfrage'?'Anfrage senden':s.dann?'Für alle vorschlagen':'Speichern'}</button></div></form>`;
   else if(s.v==='neumarkt')h=head(s.id?'Markt umbenennen':'Markt hinzufügen')+`<form id="marktf"><label class="f">Name<input id="mname" maxlength="40" placeholder="Zum Beispiel Rewe" value="${esc(s.name||'')}" autocomplete="off" enterkeyhint="next"></label><label class="f">Straße und Hausnummer, wenn du sie weißt<input id="mstr" maxlength="40" placeholder="Zum Beispiel Hauptstraße 5" value="${esc(s.str||'')}" autocomplete="off" enterkeyhint="next"></label><div class="zwei"><label class="f">PLZ<input id="mplz" inputmode="numeric" maxlength="5" placeholder="32257" value="${esc(s.plz||'')}" autocomplete="off" enterkeyhint="next"></label><label class="f">Ort<input id="mort" maxlength="32" placeholder="Bünde" value="${esc(s.ort||'')}" autocomplete="off" enterkeyhint="done"></label></div><p class="muted" id="plzinfo" role="status"></p><div class="btns"><button class="act">${s.id?'Speichern':'Weiter zum Plan'}</button></div></form>`;
@@ -1056,19 +1111,20 @@ async function daten(pfad,o={}){const k=await anmelden();return ruf('/rest/v1/'+
 /* Was von einem Markt in die Datenbank geht. Eigene Produkte kommen mit Namen mit, sonst kennt sie das andere Handy nicht. */
 /* Pläne über der Grundfläche gehen verkleinert in die Datenbank, gr sagt, wie man sie wieder groß rechnet. So zeigen auch Versionen bis 0.15, die gr nicht kennen, den Laden richtig, nur klein. */
 function verkleinert(p,w){if(klein(w))return p;const b=kasten(w),k=Math.max(1,b.w/1155,b.h/690),z=v=>Math.round(v*100)/100,X=v=>z(50+(v-b.x)/k),Y=v=>z(30+(v-b.y)/k);
-  return{...p,regale:p.regale.map(r=>({...r,x:X(r.x),y:Y(r.y),w:z(r.w/k),h:z(r.h/k)})),orte:p.orte.map(([id,o])=>[id,Number.isFinite(o.x)&&Number.isFinite(o.y)?{...o,x:X(o.x),y:Y(o.y)}:o]),wand:w.map(q=>[X(q[0]),Y(q[1])]),...(p.tor?{tor:{x:X(p.tor.x),y:Y(p.tor.y)}}:{}),gr:{k,x:b.x,y:b.y}}}
+  return{...p,regale:p.regale.map(r=>({...r,x:X(r.x),y:Y(r.y),w:z(r.w/k),h:z(r.h/k)})),orte:p.orte.map(([id,o])=>[id,Number.isFinite(o.x)&&Number.isFinite(o.y)?{...o,x:X(o.x),y:Y(o.y)}:o]),wand:w.map(q=>[X(q[0]),Y(q[1])]),...(p.tor?{tor:{x:X(p.tor.x),y:Y(p.tor.y)}}:{}),...(p.sperren?{sperren:p.sperren.map(k=>({...k,a:[X(k.a[0]),Y(k.a[1])],b:[X(k.b[0]),Y(k.b[1])]}))}:{}),gr:{k,x:b.x,y:b.y}}}
 function vergroessert(p){const g=p.gr;if(!g||![g.k,g.x,g.y].every(Number.isFinite)||g.k<1||g.k>GROSS+.01||Math.abs(g.x)>9999||Math.abs(g.y)>9999)return p;const X=v=>Number.isFinite(v)?Math.round(g.x+(v-50)*g.k):v,Y=v=>Number.isFinite(v)?Math.round(g.y+(v-30)*g.k):v,L=x=>Array.isArray(x)?x:[],n=v=>Number.isFinite(v)?Math.round(v*g.k):v;
-  return{...p,regale:L(p.regale).map(r=>r&&{...r,x:X(r.x),y:Y(r.y),w:n(r.w),h:n(r.h)}),orte:L(p.orte).map(e=>Array.isArray(e)&&e[1]?[e[0],{...e[1],x:X(e[1].x),y:Y(e[1].y)}]:e),wand:L(p.wand).map(q=>Array.isArray(q)&&q.length===2?[X(q[0]),Y(q[1])]:q),...(p.tor?{tor:{x:X(p.tor.x),y:Y(p.tor.y)}}:{})}}
-const paket=m=>{const o=planOrte(m).filter(([,e])=>e.f);return verkleinert({v:1,ein:m.ein,rum:m.rum,lauf:m.lauf,regale:m.regale.map(({roh,...r})=>r),orte:o,produkte:o.filter(([id])=>D.produkte.has(id)).map(([id])=>[id,String(D.produkte.get(id).name)]),...(m.wand?{wand:m.wand}:{}),...(m.tor?{tor:m.tor}:{})},umrissVon(m))};
+  return{...p,regale:L(p.regale).map(r=>r&&{...r,x:X(r.x),y:Y(r.y),w:n(r.w),h:n(r.h)}),orte:L(p.orte).map(e=>Array.isArray(e)&&e[1]?[e[0],{...e[1],x:X(e[1].x),y:Y(e[1].y)}]:e),wand:L(p.wand).map(q=>Array.isArray(q)&&q.length===2?[X(q[0]),Y(q[1])]:q),...(p.tor?{tor:{x:X(p.tor.x),y:Y(p.tor.y)}}:{}),...(p.sperren?{sperren:L(p.sperren).map(k=>k&&{...k,a:L(k.a).map((v,i)=>i?Y(v):X(v)),b:L(k.b).map((v,i)=>i?Y(v):X(v))})}:{})}}
+const paket=m=>{const o=planOrte(m).filter(([,e])=>e.f);return verkleinert({v:1,ein:m.ein,rum:m.rum,lauf:m.lauf,regale:m.regale.map(({roh,...r})=>ohneBaecker(r)),orte:o,produkte:o.filter(([id])=>D.produkte.has(id)).map(([id])=>[id,String(D.produkte.get(id).name)]),...(m.wand?{wand:m.wand}:{}),...(m.tor?{tor:m.tor}:{}),...(m.sperren?.length?{sperren:m.sperren}:{})},umrissVon(m))};
 /* Fremde Daten nie ungeprüft übernehmen: nur bekannte Felder, saubere Ids, Zahlen im Plan */
 function sauber(z){const p=vergroessert(z.plan||{}),W=wandOk(p.wand)?p.wand.map(q=>[Math.round(q[0]),Math.round(q[1])]):null,T=(x,n)=>typeof x==='string'?x.slice(0,n):'',I=x=>typeof x==='string'&&/^[a-z0-9-]{1,80}$/.test(x),L=x=>Array.isArray(x)?x:[];
-  const regale=L(p.regale).slice(0,300).filter(r=>r&&I(r.id)&&Object.hasOwn(TYPEN,r.typ)&&[r.x,r.y,r.w,r.h].every(Number.isFinite)).map(r=>{const q={id:r.id,typ:r.typ,name:T(r.name,40),x:r.x,y:r.y,w:r.w,h:r.h};return EDEKA.some(e=>e.id===q.id&&e.x===q.x&&e.y===q.y&&e.w===q.w&&e.h===q.h)?q:rein(q,W||RECHTECK)}),da=new Set(regale.map(r=>r.id));
-  return{name:T(z.name,40),ort:T(z.ort,80),ein:Number.isFinite(p.ein)?klemm(p.ein,140,1115):722,...(W?{wand:W}:{}),...(Number.isFinite(p.tor?.x)&&Number.isFinite(p.tor?.y)?{tor:{x:p.tor.x,y:p.tor.y}}:{}),rum:p.rum==='l'?'l':'r',lauf:L(p.lauf).filter(x=>da.has(x)),regale,
+  const regale=L(p.regale).slice(0,300).filter(r=>r&&I(r.id)&&Object.hasOwn(TYPEN,r.typ)&&[r.x,r.y,r.w,r.h].every(Number.isFinite)).map(r=>{const q={id:r.id,typ:r.typ,name:T(r.name,40),x:r.x,y:r.y,w:r.w,h:r.h};if(istBaecker({...q,bk:r.bk===1}))q.typ='baecker';return EDEKA.some(e=>e.id===q.id&&e.x===q.x&&e.y===q.y&&e.w===q.w&&e.h===q.h)?q:rein(q,W||RECHTECK)}),da=new Set(regale.map(r=>r.id)),pt=q=>Array.isArray(q)&&q.length===2&&q.every(v=>Number.isFinite(v)&&Math.abs(v)<9999);
+  const sperren=L(p.sperren).slice(0,60).filter(k=>k&&I(k.id)&&pt(k.a)&&pt(k.b)&&Math.hypot(k.a[0]-k.b[0],k.a[1]-k.b[1])>=10).map(k=>({id:k.id,a:k.a.map(Math.round),b:k.b.map(Math.round),r:k.r===1||k.r===-1?k.r:0}));
+  return{name:T(z.name,40),ort:T(z.ort,80),ein:Number.isFinite(p.ein)?klemm(p.ein,140,1115):722,...(W?{wand:W}:{}),...(Number.isFinite(p.tor?.x)&&Number.isFinite(p.tor?.y)?{tor:{x:p.tor.x,y:p.tor.y}}:{}),...(sperren.length?{sperren}:{}),rum:p.rum==='l'?'l':'r',lauf:L(p.lauf).filter(x=>da.has(x)),regale,
     orte:L(p.orte).slice(0,3000).filter(e=>Array.isArray(e)&&I(e[0])&&e[1]&&da.has(e[1].f)).map(([id,o])=>[id,{m:2,f:o.f,...(Number.isFinite(o.x)&&Number.isFinite(o.y)?{x:o.x,y:o.y}:{}),h:H.includes(o.h)?o.h:'',n:T(o.n,120),t:T(o.t,30)}]),
     produkte:L(p.produkte).slice(0,3000).filter(e=>Array.isArray(e)&&I(e[0])&&T(e[1],60).trim()).map(([id,n])=>[id,n.slice(0,60)])}}
 const zeigNetz=()=>{if(S.sheet?.v==='maerkte'||S.sheet?.v==='pruefen')sanft(S.sheet.v==='maerkte'?$('mres'):null,sheet);if(S.tab==='markt')drawMarket();if(S.tab==='feedback')sanft($('fbl'),drawFeedback);if(S.tab==='archiv'){if(istAdmin())sanft($('v-archiv'),drawArchiv);else draw()}reiter()};
 
-const standVon=z=>{let h=5381;for(const c of JSON.stringify([z.name,z.ort,z.plan,...(z.plan?.gr?[1]:[])]))h=(h*33^c.codePointAt(0))>>>0;return h};
+const standVon=z=>{let h=5381;for(const c of JSON.stringify([z.name,z.ort,z.plan,...(z.plan?.gr?[1]:[]),/* wie bei gr: Versionen bis 0.20 haben Sperren und Bäcker beim Laden weggelassen */...(z.plan?.sperren?.length||z.plan?.regale?.some?.(r=>r?.bk)?[2]:[])]))h=(h*33^c.codePointAt(0))>>>0;return h};
 const vomNetz=(x,dort)=>Object.fromEntries([...x.orte,...dort].map(([id,o])=>[id,ortKey(o)]));
 /* Neuer Stand aus der Datenbank. Selbst eingetragene Plätze bleiben, geladene werden ersetzt. nurOrte: der eigene, geänderte Plan bleibt stehen. */
 function uebernimm(m,z,nurOrte){const x=sauber(z),ich=m===MK[akt],vor=planForm(m),war=new Map(m.regale.map(r=>[r.id,r])),dorthin=new Map(x.regale.map(r=>[r.id,r])),da=nurOrte?war:dorthin,o=planOrte(m);
@@ -1076,7 +1132,7 @@ function uebernimm(m,z,nurOrte){const x=sauber(z),ich=m===MK[akt],vor=planForm(m
   const dort=mitProdukten(x),dk=new Map(dort.map(([id,e])=>[id,ortKey(e)]));
   const alt=o.filter(([id,e])=>e.f?da.has(e.f)&&(!m.fremd||m.no?.[id]!==ortKey(e)&&dk.get(id)!==ortKey(e)):m.heim).map(([id,e])=>[id,mit(e,war.get(e.f),da.get(e.f))]),hat=new Set(alt.map(e=>e[0]));
   const orte=[...alt,...dort.filter(([id,e])=>!hat.has(id)&&da.has(e.f)).map(([id,e])=>[id,mit(e,dorthin.get(e.f),da.get(e.f))])];
-  const p={ein:x.ein,wand:x.wand,tor:x.tor,rum:x.rum,lauf:x.lauf,regale:x.regale};if(nurOrte)m.vorher=JSON.stringify(p);else Object.assign(m,{name:x.name,ort:x.ort,...p});if(m.fremd)m.no=vomNetz(x,dort);
+  const p={ein:x.ein,wand:x.wand,tor:x.tor,sperren:x.sperren,rum:x.rum,lauf:x.lauf,regale:x.regale};if(nurOrte)m.vorher=JSON.stringify(p);else Object.assign(m,{name:x.name,ort:x.ort,...p});if(m.fremd)m.no=vomNetz(x,dort);
   if(m.heim){HEIM.orte=new Map(orte);m.orte=[]}else m.orte=orte;if(ich){bauAlt=[];setzMarkt(akt);if(planForm(m)!==vor)ohneRoute();draw()}localSave()}
 async function netzLaden(){if(mode!=='lokal')return;NETZ.stand='laedt';
   try{const [alle,a]=await Promise.all([daten('maerkte?select=id,besitzer,name,ort,plan,status,hinweis,eingereicht_am,entschieden_am,einmal_frei&order=eingereicht_am'),daten('rpc/ist_admin',{method:'POST',body:'{}'})]);NETZ.v=await daten('vorschlaege?select=id,markt,besitzer,plan,name,ort,status,hinweis,eingereicht_am&order=eingereicht_am').catch(()=>null)||[];
@@ -1154,7 +1210,7 @@ function zurueckAlt(){const id=akt,m=MK[id],z=NETZ.l.find(x=>x.id===m?.netz);if(
   for(const k of['vid','vs','vh','vsend','neuAb'])delete m[k];D.orte.clear();m.orte=[];uebernimm(m,z);m.gesendet=JSON.stringify(paket(m));m.dort=[z.name,z.ort];m.stand=standVon(z);localSave();draw();kastenNeu();
   toast('Der bisherige Stand ist wieder da.',()=>{MK[id]={...JSON.parse(vor),orte};if(akt===id)setzMarkt(id);maerkteSave();draw()})}
 /* Eigene Änderungen an einem fremden Markt zurücknehmen */
-function verwerfen(){const id=akt,m=MK[id];if(!m||!m.eigen&&!m.vid)return;const vor=JSON.stringify(m),orte=[...D.orte],plan=m.eigen;if(plan)planNeu(x=>{Object.assign(x,JSON.parse(m.vorher));if(!JSON.parse(m.vorher).wand)delete x.wand;if(!JSON.parse(m.vorher).tor)delete x.tor});
+function verwerfen(){const id=akt,m=MK[id];if(!m||!m.eigen&&!m.vid)return;const vor=JSON.stringify(m),orte=[...D.orte],plan=m.eigen;if(plan)planNeu(x=>{Object.assign(x,JSON.parse(m.vorher));if(!JSON.parse(m.vorher).wand)delete x.wand;if(!JSON.parse(m.vorher).tor)delete x.tor;if(!JSON.parse(m.vorher).sperren)delete x.sperren});
   let weg=m.vid;for(const k of['eigen','vorher','vid','vs','vh','vsend','neuAb'])delete m[k];m.stand=0;show(null);maerkteSave();draw();
   /* Einen eingereichten Vorschlag erst zurückziehen, wenn Rückgängig nicht mehr angeboten wird */
   setTimeout(()=>{if(weg===null)return;if(weg)daten('vorschlaege?id=eq.'+weg,{method:'DELETE'}).catch(()=>{});netzLaden()},7000);
@@ -1283,16 +1339,26 @@ function plzTippen(v){const s=S.sheet,e=/^\d{5}$/.test(v)&&plzDaten().z.get(v),f
 
 const GRUENDE=['Den Markt gibt es dort nicht.','Der Plan stimmt nicht.','Es fehlen Regale.','Unpassende Namen oder Texte.'];
 /* Rechnet kurz mit dem Plan eines anderen Marktes */
-function mitPlan(m,fn){const alt=[F,UMRISS,TOR,D.regale];F=formen(m);UMRISS=umrissVon(m);TOR=torVon(m);D.regale=new Map;try{return fn()}finally{[F,UMRISS,TOR,D.regale]=alt}}
+function mitPlan(m,fn){const alt=[F,UMRISS,TOR,D.regale,SPERR];SPERR=m.sperren||[];F=formen(m);UMRISS=umrissVon(m);TOR=torVon(m);D.regale=new Map;try{return fn()}finally{[F,UMRISS,TOR,D.regale,SPERR]=alt}}
 /* Regale ohne Namen heißen nach ihren Nachbarn, damit man sie findet */
 const regalNamen=m=>mitPlan(m,()=>new Map(F.map(f=>[f.id,label(f.id)])));
 const warenName=(m,id)=>m.produkte.find(p=>p[0]===id)?.[1]||BASE.find(g=>g.id===id)?.name||id,ortText=(N,o)=>[N.get(o.f),o.h,o.n].filter(Boolean).join(', ');
+/* Längste Folge, die schon aufsteigt */
+function laengste(l){const b=l.map(()=>[1,-1]);let e=-1;l.forEach((v,i)=>{for(let j=0;j<i;j++)if(l[j]<v&&b[j][0]+1>b[i][0])b[i]=[b[j][0]+1,j];if(e<0||b[i][0]>b[e][0])e=i});const r=[];for(;e>=0;e=b[e][1])r.unshift(l[e]);return r}
+/* Wo eine Sperre ist, in Worten: woran ihre Enden stoßen */
+function sperrName(k){const n=p=>{let b=null;for(const f of F){const e=edge(f.P,...p),d=e.ins?0:e.d;if(d<30&&(!b||d<b.d))b={d,t:label(f.id)}}return b?.t||(edge(UMRISS,...p).d<30?'Wand':'')},[a,b]=[n(k.a),n(k.b)];return a&&b?'Sperre von '+a+' bis '+b:a||b?'Sperre an: '+(a||b):'Sperre im Gang'}
 
 function unterschied(a,b){const A=new Map(a.regale.map(r=>[r.id,r])),B=new Map(b.regale.map(r=>[r.id,r])),NA=regalNamen(a),NB=regalNamen(b),weit=(x,y,d)=>Math.abs(x-y)>d,markt=[],regale=[],plaetze=[],alt=new Map,neu=new Map,diffA={farbe:alt},diffB={farbe:neu};
   if(a.name!==b.name)markt.push(['anders','Name',a.name,b.name]);if(a.ort!==b.ort)markt.push(['anders','Adresse',a.ort,b.ort]);
   const s=torVon(a),t=torVon(b),U=[umrissVon(a),umrissVon(b)];if(U[0].length!==U[1].length||U[0].some((p,i)=>weit(p[0],U[1][i][0],2)||weit(p[1],U[1][i][1],2))){diffA.wand=U[1];diffB.wand=U[0];markt.push(['anders','Grundriss','','Die Wände sind anders'])}
   if(Math.hypot(s.x-t.x,s.y-t.y)>4){diffA.tor=diffB.tor=1;markt.push(['anders','Eingang','','Er ist versetzt'])}
-  if(reihe(a).map(r=>r.id).filter(i=>B.has(i)).join()!==reihe(b).map(r=>r.id).filter(i=>A.has(i)).join())markt.push(['anders','Laufrichtung','','Die Reihenfolge der Regale auf der Route ist anders']);
+  
+  const nr=m=>reihe(m).filter(r=>!/^(kasse|pfand)$/.test(r.typ)).map(r=>r.id),la=nr(a),lb=nr(b),ga=la.filter(i=>lb.includes(i)),gb=lb.filter(i=>la.includes(i)),lauf=[];
+  if(ga.join()!==gb.join()){const bleibt=new Set(laengste(gb.map(i=>ga.indexOf(i))).map(i=>ga[i])),um=gb.filter(i=>!bleibt.has(i));for(const i of um)lauf.push(['anders',NB.get(i),'Nummer '+(la.indexOf(i)+1),'Nummer '+(lb.indexOf(i)+1)]);diffA.nr=diffB.nr=um}
+  /* Sperren */
+  const sperren=[],SA=new Map((a.sperren||[]).map(k=>[k.id,k])),SB=new Map((b.sperren||[]).map(k=>[k.id,k])),sa=new Map,sb=new Map,wie=k=>k.r?'Nur in eine Richtung offen':'Ganz zu';diffA.sperr=sa;diffB.sperr=sb;
+  for(const k of SB.values()){const x=SA.get(k.id),t=mitPlan(b,()=>sperrName(k));if(!x){sperren.push(['neu',t,'',wie(k)]);sb.set(k.id,'neu');continue}const vs=['a','b'].some(e=>weit(x[e][0],k[e][0],2)||weit(x[e][1],k[e][1],2)),r=x.r!==k.r;if(vs||r){sperren.push(['anders',t,r?wie(x):'',[r?x.r&&k.r?'Pfeil andersherum':wie(k):'',vs?'verschoben':''].filter(Boolean).join(', ')]);sa.set(k.id,'anders');sb.set(k.id,'anders')}}
+  for(const k of SA.values())if(!SB.has(k.id)){sperren.push(['weg',mitPlan(a,()=>sperrName(k)),wie(k),'']);sa.set(k.id,'weg')}
   for(const r of b.regale){const x=A.get(r.id);if(!x){regale.push(['neu',NB.get(r.id),'',TYPEN[r.typ].t]);neu.set(r.id,'neu');continue}
     const v=[],w=[],heisst=n=>n?'heißt „'+n+'“':'ohne Namen';if(x.name!==r.name){v.push(heisst(x.name));w.push(heisst(r.name))}if(x.typ!==r.typ){v.push(TYPEN[x.typ].t);w.push(TYPEN[r.typ].t)}
     const gr=weit(x.w,r.w,2)||weit(x.h,r.h,2),vs=weit(x.x+x.w/2,r.x+r.w/2,2)||weit(x.y+x.h/2,r.y+r.h/2,2);if(gr)w.push('andere Größe');if(vs)w.push('verschoben');
@@ -1306,7 +1372,7 @@ function unterschied(a,b){const A=new Map(a.regale.map(r=>[r.id,r])),B=new Map(b
     const p=A.get(x.f),q=B.get(o.f),stelle=x.f===o.f&&isFinite(x.x)&&isFinite(o.x)&&(weit((x.x-p.x)/p.w*q.w,o.x-q.x,4)||weit((x.y-p.y)/p.h*q.h,o.y-q.y,4));
     if(x.f!==o.f||x.h!==o.h||x.n!==o.n||stelle)plaetze.push(['anders',name(b,id),wo(NA,x),wo(NB,o)+(x.f===o.f&&x.h===o.h&&x.n===o.n?', andere Stelle am selben Regal':''),o,x]);else if(x.t!==o.t)ja++}
   for(const [id,x] of rest)plaetze.push(['weg',name(a,id),wo(NA,x),'',null,x]);
-  return{diffA,diffB,plan:!!(alt.size||neu.size||diffB.wand||diffB.tor),plaetze,ja,teile:[['Markt',markt],['Regale',regale],['Produktplätze',plaetze]].filter(x=>x[1].length)}}
+  return{diffA,diffB,plan:!!(alt.size||neu.size||diffB.wand||diffB.tor||lauf.length||sperren.length),lauf,plaetze,ja,teile:[['Markt',markt],['Regale',regale],['Laufrichtung',lauf],['Sperren',sperren],['Produktplätze',plaetze]].filter(x=>x[1].length)}}
 const ARTEN={neu:'Neu',anders:'Geändert',weg:'Entfernt'};
 /* key: antippen klappt darunter den Plan mit der Stelle auf */
 const aenderung=([art,n,v,w],key)=>{const h=`${art?`<span class="${art}">${ARTEN[art]}</span>`:''}<div><b>${esc(n)}</b>${v?`<p><i>Vorher:</i> ${esc(v)}</p>`:''}${w?`<p>${art==='anders'&&v?'<i>Nachher:</i> ':key?'<i>Platz:</i> ':''}${esc(w)}</p>`:''}</div>`;return key?`<button class="aend" data-stelle="${key}" aria-expanded="false">${h}${PFEIL}</button>`:`<div class="aend">${h}</div>`};
@@ -1319,19 +1385,25 @@ function stelleAuf(b){const e=b.nextElementSibling,da=e?.matches('.ortplan'),zu=
   if(zu){if(ruhig.matches)return e.remove();e.className='';e.style.overflow='hidden';e.animate(k(e.offsetHeight).reverse(),KLAPP).onfinish=()=>e.remove();return}
   b.insertAdjacentHTML('afterend','<div class="ortplan">'+stellePlan(b.dataset.stelle)+'</div>');zoomAn();const n=b.nextElementSibling,zeigen=()=>n.isConnected&&n.scrollIntoView({block:'nearest',behavior:ruhig.matches?'auto':'smooth'});ruhig.matches?zeigen():n.animate(k(n.offsetHeight),KLAPP).onfinish=zeigen}
 function pruefSheet(z){const s=S.sheet;if(s.ab)return head('Warum lehnst du ab?')+`<p>${esc(z.name)}, ${esc(z.ort)}</p><label class="f" style="margin-bottom:12px">Grund<textarea id="grund" maxlength="300" placeholder="Zum Beispiel: Die Kasse fehlt im Plan">${esc(s.grund||'')}</textarea></label><div class="chips">${GRUENDE.map(g=>`<button data-gr="${esc(g)}">${esc(g)}</button>`).join('')}</div><p class="muted">Der Nutzer sieht den Grund und kann den Markt ändern und neu einreichen.</p><div class="btns stick"><button class="act" id="ablehnen">Ablehnen und Grund senden</button></div>`;
-  const {m,v,u,N,alle}=pruefDaten(z),bild=(m,k,diff={})=>`<div class="plan" data-z="${k}">${mitPlan(m,()=>plan({pick:1,diff}))}</div>`,arten=u?new Set([...u.diffA.farbe.values(),...u.diffB.farbe.values()]):new Set;if(u?.diffB.wand||u?.diffB.tor)arten.add('anders');
-  const legende=`<p class="leg">${Object.keys(ARTEN).filter(a=>arten.has(a)).map(a=>`<span><i style="background:var(--${a})"></i>${ARTEN[a]}</span>`).join('')}</p>`;
+  const {m,v,u,N,alle}=pruefDaten(z),bild=(m,k,diff={})=>`<div class="plan" data-z="${k}">${mitPlan(m,()=>plan({pick:1,diff,nr:diff.nr,sperr:{art:diff.sperr}}))}</div>`,arten=u?new Set([...u.diffA.farbe.values(),...u.diffB.farbe.values(),...u.diffA.sperr.values(),...u.diffB.sperr.values(),...(u.lauf.length?['anders']:[])]):new Set;if(u?.diffB.wand||u?.diffB.tor)arten.add('anders');
+  const legende=`<p class="leg">${Object.keys(ARTEN).filter(a=>arten.has(a)).map(a=>`<span><i style="background:var(--${a})"></i>${ARTEN[a]}</span>`).join('')}${m.sperren?.some(k=>!u?.diffB.sperr.has(k.id))?`<span><i style="height:6px;background:var(--wegl)${v?';opacity:.5':''}"></i>${v?'Sperre, unverändert':'Sperre'}</span>`:''}</p>${u?.lauf.length?'<p class="muted">Die Zahlen zeigen die Laufrichtung. Umgestellte Regale haben eine farbige Zahl, die anderen rücken nur auf.</p>':''}`;
   return head(m.name)+`<p class="muted">${esc(m.ort)}</p><p>${v?'Änderung vorgeschlagen':'Eingereicht'} von <b>${esc(vonWem(z)||'unbekannt, ohne Namen')}</b> am ${esc(day(z.eingereicht_am))}, ${m.regale.length} Regale, ${m.orte.length} eingetragene Plätze.</p>`
-    +(!v?bild(m,'pn'):`<h2 class="was">Das ändert sich</h2>${u.plan?`<h3>Plan nachher</h3>${bild(m,'pn',u.diffB)}${legende}<h3>Plan vorher</h3>${bild(v,'pv',u.diffA)}`:u.teile.length||u.ja?'<p>Grundriss und Regale bleiben gleich.</p>':''}${u.teile.map(([t,l])=>`<h3>${t} (${l.length})</h3>${l===u.plaetze?'<p class="muted">Tipp auf ein Produkt, um die Stelle auf dem Plan zu sehen.</p>':''}`+l.map((x,i)=>aenderung(x,l===u.plaetze?'u'+i:'')).join('')).join('')||(u.ja?'':'<p>Nichts, der Vorschlag gleicht dem bisherigen Stand.</p>')}${u.ja?`<p class="muted" style="margin-top:12px">${u.ja===1?'Ein Platz wurde':u.ja+' Plätze wurden'} nur neu bestätigt.</p>`:''}`)
+    +(!v?bild(m,'pn')+(m.sperren?legende:''):`<h2 class="was">Das ändert sich</h2>${u.plan?`<h3>Plan nachher</h3>${bild(m,'pn',u.diffB)}${legende}<h3>Plan vorher</h3>${bild(v,'pv',u.diffA)}`:u.teile.length||u.ja?'<p>Grundriss und Regale bleiben gleich.</p>':''}${u.teile.map(([t,l])=>`<h3>${t} (${l.length})</h3>${l===u.plaetze?'<p class="muted">Tipp auf ein Produkt, um die Stelle auf dem Plan zu sehen.</p>':''}`+l.map((x,i)=>aenderung(x,l===u.plaetze?'u'+i:'')).join('')).join('')||(u.ja?'':'<p>Nichts, der Vorschlag gleicht dem bisherigen Stand.</p>')}${u.ja?`<p class="muted" style="margin-top:12px">${u.ja===1?'Ein Platz wurde':u.ja+' Plätze wurden'} nur neu bestätigt.</p>`:''}`)
     +`<div class="btns"><button class="act" id="freigeben">Freigeben</button><button class="sec" id="zuablehnen">Ablehnen</button></div><h3>${v?'Alle Regale nachher':'Namen der Regale'}</h3><p>${esc([...N.values()].join(', ')||'Keine')}</p>`
     +(alle.length?`<h3>${v?'Alle Plätze nachher':'Eingetragene Plätze'}</h3>${v?'':'<p class="muted">Tipp auf ein Produkt, um die Stelle auf dem Plan zu sehen.</p>'}`+alle.map((x,i)=>aenderung(x,'a'+i)).join(''):'')}
 
 /* ---- Baukasten: Regale antippen und verschieben, jede Änderung ist sofort gespeichert ---- */
-const bauen=()=>show({v:'bauen'}),bauUnter=s=>s.lauf||s.grund||s.viele,laufbar=()=>F.filter(f=>!/^(kasse|pfand)$/.test(f.typ));
+const sperrPlan=()=>({an:S.sheet.sp,auto:sperrAuto(),...(ziehe?.sperr&&ziehe.L?{L:ziehe.L,an:ziehe.k.id}:{})});
+const bauen=()=>show({v:'bauen'}),bauUnter=s=>s.lauf||s.grund||s.viele||s.sperren,laufbar=()=>F.filter(f=>!/^(kasse|pfand)$/.test(f.typ));
 function bauSheet(){const s=S.sheet,m=MK[akt],w=m.regale.find(r=>r.id===s.w);
-  const oben=(t,p)=>'<div class="fix">'+head(t,1)+`<div class="plan bau" id="bp">${plan(p)}</div><div class="leiste"><button id="bauundo" ${bauAlt.length?'':'disabled'}>${ZURUECK}Rückgängig</button>${bauUnter(s)||m.regale.length<2?'':'<button id="viele">Mehrere auswählen</button>'}</div></div>`;
+  const oben=(t,p)=>'<div class="fix">'+head(t,1)+`<div class="plan bau" id="bp">${plan({...p,sperr:sperrPlan()})}</div><div class="leiste"><button id="bauundo" ${bauAlt.length?'':'disabled'}>${ZURUECK}Rückgängig</button>${bauUnter(s)||m.regale.length<2?'':'<button id="viele">Mehrere auswählen</button>'}</div></div>`;
   if(s.grund)return oben('Grundriss',{pick:1,grund:s})+`<p style="margin-top:14px">Für einen großen Markt zieh die Wände nach außen oder tipp auf „Größer“. Ecken und Eingang lassen sich auch ziehen. Tipp auf eine Ecke, um sie auszuschneiden, zum Beispiel für einen Laden in L-Form.</p>${s.info?`<p><b>${esc(s.info)}</b></p>`:''}<div class="chips">${s.ecke!=null?`<button data-grund="nische">Ecke ausschneiden</button>${umrissVon(m).length>3?'<button data-grund="ohne">Ecke entfernen</button>':''}`:s.kante!=null?'<button data-grund="mehr">Ecke in die Wand setzen</button>':'<button data-grund="groesser">Größer</button><button data-grund="kleiner">Kleiner</button>'+Object.entries(VORLAGEN).map(([k,v])=>`<button data-grund="${k}">${v.t}</button>`).join('')}</div><div class="btns stick"><button class="act" id="grundok">${m.regale.length?'Fertig':'Weiter zu den Regalen'}</button></div>`;
   if(s.viele)return oben(s.viele.length?s.viele.length+' ausgewählt':'Mehrere auswählen',{pick:1,on:s.viele})+`<p style="margin-top:14px">Tipp alles an, was du zusammen verschieben willst. Zieh dann eins davon, die anderen gehen mit.</p><div class="chips"><button id="allean" ${s.viele.length<m.regale.length?'':'disabled'}>Alle auswählen</button><button id="alleaus" ${s.viele.length?'':'disabled'}>Auswahl aufheben</button></div><div class="btns stick"><button class="act" id="vielefertig">Fertig</button></div>`;
+  if(s.sperren){const k=SPERR.find(k=>k.id===s.sp),ab=sperrFolgen();return oben(k?'Sperre':'Sperren',{pick:1})
+    +(k?`<div style="margin-top:14px">${pick('sr','Diese Sperre ist',[['0','Ganz zu'],['1','Nur in eine Richtung offen']],k.r?'1':'0')}</div><p class="muted">${k.r?'Der Pfeil zeigt, wohin man gehen darf. Tipp noch einmal auf die Linie, um ihn umzudrehen.':'Zieh an den Punkten, um die Linie zu ändern.'}</p>`
+      :`<p style="margin-top:14px">Zieh mit dem Finger eine Linie dorthin, wo man nicht durchkommt, zum Beispiel von der Kasse zur Wand. Die Route geht dann außen herum. Tipp auf eine Linie, um sie zu ändern.</p><p class="muted">Die Linien siehst du nur hier. Zwischen Kassen, die nebeneinander stehen, ist von selbst gesperrt (dünne Linie).</p>`)
+    +(ab.length?`<div class="rot kasten" id="abgeschn"><p style="margin:0"><b>Hier kommt man jetzt nicht mehr hin oder nicht mehr zur Kasse:</b> ${esc([...new Set(ab.map(label))].join(', '))}</p></div>`:'')
+    +`<div class="chips">${k?(k.r?'<button id="sperrum">Pfeil umdrehen</button>':'')+'<button class="weg1" id="sperrweg">Sperre löschen</button>':''}</div><div class="btns stick"><button class="act" id="${k?'sperrok':'sperrfertig'}">${k?'Fertig mit dieser Sperre':'Fertig'}</button></div>`}
   
   if(s.lauf){const l=laufbar(),n=l.findIndex(f=>f.id===s.nr)+1;return oben('Laufrichtung',{pick:1,nr:s.folge||m.lauf,on:n?[s.nr]:[]})
     +(s.folge?'<p style="margin-top:14px">Tipp die Regale so nacheinander an, wie du an ihnen vorbeikommst. Das erste bekommt die 1. Noch einmal antippen nimmt ein Regal wieder heraus.</p>'
@@ -1341,8 +1413,9 @@ function bauSheet(){const s=S.sheet,m=MK[akt],w=m.regale.find(r=>r.id===s.w);
     +`<div class="chips"><button id="folge">${s.folge?'Einzelne Nummern ändern':'Der Reihe nach antippen'}</button>${m.lauf.length?'<button id="laufweg">Reihenfolge zurücksetzen</button>':''}</div><div class="btns stick"><button class="act" id="baufertig">Fertig</button></div>`}
   const neu=`<h3 style="margin-top:14px">${m.regale.length?'Noch etwas dazusetzen':'Was steht im Markt?'}</h3><p class="muted">${m.regale.length?'Zieh Regale mit dem Finger an ihren Platz. Tipp auf ein Regal, um es zu benennen. Den Eingang versetzt du unter „Grundriss ändern“.':'Tipp auf ein Teil, dann erscheint es im Plan. Den Eingang versetzt du unter „Grundriss ändern“.'}</p><div class="chips">${Object.entries(TYPEN).map(([k,t])=>`<button data-bau="${k}">+ ${t.t}</button>`).join('')}</div>`;
   if(w)return oben(w.name||'Regal ohne Namen',{pick:1,on:[w.id]})+`<label class="f" style="margin:14px 0">Was steht hier?<input id="bname" maxlength="40" placeholder="Zum Beispiel Nudeln, Reis" value="${esc(w.name)}" autocomplete="off" enterkeyhint="done"></label>${w.roh?`<p class="korr">Berichtigt${dochKnopf('b:'+w.id,w.roh)}</p>`:''}
-    <div class="chips"><button data-form="b+">Breiter</button><button data-form="b-">Schmaler</button><button data-form="h+">Länger</button><button data-form="h-">Kürzer</button><button data-form="dreh">Drehen</button><button data-form="kopie">Noch eins davon</button>${/^(kasse|pfand)$/.test(w.typ)?'':'<button data-form="teilen">Längs teilen</button>'}<button class="weg1" data-form="weg">Löschen</button></div><div class="btns stick"><button class="act" id="bauok">Fertig mit diesem Regal</button></div>`;
-  return oben(m.name,{pick:1})+neu+`<div class="btns stick"><button class="act" id="bauweiter" ${m.regale.length?'':'disabled'}>Weiter zur Laufrichtung</button></div><div class="chips"><button id="grundriss">Grundriss ändern</button>${m.fremd?m.eigen?'<button class="weg1" id="verwerfen">Meine Änderungen verwerfen</button>':'':`<button id="umbenennen">Markt umbenennen</button>${m.netz&&(m.frei||m.status==='freigegeben')?'':'<button class="weg1" id="marktweg">Markt löschen</button>'}`}</div>`}
+    ${[['b','quer','M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4'],['h','hoch','M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4']].map(([f,t,d])=>`<div class="masse"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg><button data-form="${f}-" aria-label="Auf dem Plan ${t} kleiner" ${w[f==='b'?'w':'h']<=30?'disabled':''}>−</button><button data-form="${f}+" aria-label="Auf dem Plan ${t} größer">+</button></div>`).join('')}
+    <div class="chips"><button data-form="dreh">Drehen</button><button data-form="kopie">Noch eins davon</button>${/^(kasse|pfand)$/.test(w.typ)?'':'<button data-form="teilen">Längs teilen</button>'}<button class="weg1" data-form="weg">Löschen</button></div><div class="btns stick"><button class="act" id="bauok">Fertig mit diesem Regal</button></div>`;
+  return oben(m.name,{pick:1})+neu+`<div class="btns stick"><button class="act" id="bauweiter" ${m.regale.length?'':'disabled'}>Weiter zur Laufrichtung</button></div><div class="chips"><button id="grundriss">Grundriss ändern</button>${m.regale.length?`<button id="sperren">${SPERR.length?'Sperren ändern ('+SPERR.length+')':'Sperre einzeichnen'}</button>`:''}${m.fremd?m.eigen?'<button class="weg1" id="verwerfen">Meine Änderungen verwerfen</button>':'':`<button id="umbenennen">Markt umbenennen</button>${m.netz&&(m.frei||m.status==='freigegeben')?'':'<button class="weg1" id="marktweg">Markt löschen</button>'}`}</div>`}
 const klemm=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rein=(r,w=UMRISS)=>{const f=flaeche(w);r.w=klemm(r.w,30,f.w);r.h=klemm(r.h,30,f.h);r.x=klemm(Math.round(r.x/5)*5,f.x,f.x+f.w-r.w);r.y=klemm(Math.round(r.y/5)*5,f.y,f.y+f.h-r.h);return r};
 /* ---- Grundriss ---- */
@@ -1367,7 +1440,7 @@ function hinein(m,r){const w=umrissVon(m);if(drin(w,r.x,r.y,r.w,r.h))return fals
   return true}
 /* Neuen Umriss oder Eingang übernehmen */
 function grundSetz(w,t,lage){const m=MK[akt],s=S.sheet,wand=m.wand;let n=0;
-  planNeu(m=>{m.wand=w;const a=torAn(w,t||torVon({...m,wand}));m.tor={x:a.x,y:a.y};m.ein=klemm(a.x,140,1115);if(lage)for(const r of m.regale){const l=lage.find(x=>x.id===r.id);Object.assign(r,{x:l.x,y:l.y,w:l.w,h:l.h})}for(const r of m.regale)if(hinein(m,r))n++});s.info=n?(n===1?'Ein Regal ist':n+' Regale sind')+' in den neuen Grundriss gerückt.':'';sheet()}
+  planNeu(m=>{m.wand=w;const a=torAn(w,t||torVon({...m,wand}));m.tor={x:a.x,y:a.y};m.ein=klemm(a.x,140,1115);if(lage){const v=kasten(wand||RECHTECK),n=kasten(w);m.sperren=m.sperren?.map(k=>{const q=sperreNeu(k);for(const e of['a','b'])if(!m.regale.some(r=>edge(eckenVon(r),...q[e]).d<3))q[e]=[Math.round(n.x+(q[e][0]-v.x)/v.w*n.w),Math.round(n.y+(q[e][1]-v.y)/v.h*n.h)];return q})}if(lage)for(const r of m.regale){const l=lage.find(x=>x.id===r.id);Object.assign(r,{x:l.x,y:l.y,w:l.w,h:l.h})}for(const r of m.regale)if(hinein(m,r))n++});s.info=n?(n===1?'Ein Regal ist':n+' Regale sind')+' in den neuen Grundriss gerückt.':'';sheet()}
 function grundTun(was){const s=S.sheet,w=umrissVon(MK[akt]).map(p=>[...p]),n=w.length;let neu;
   if(VORLAGEN[was]){/* Vorlagen behalten die Größe des Ladens */const b=kasten(w),k=klein(w)?1:klemm(Math.max(b.w/1155,b.h/690),1,GROSS),x=k>1?b.x:50,y=k>1?b.y:30;neu=VORLAGEN[was].w.map(p=>[Math.round(x+(p[0]-50)*k),Math.round(y+(p[1]-30)*k)])}
   else if(was==='groesser'||was==='kleiner')return grundGroesse(was==='groesser'?1.25:.8);
@@ -1413,24 +1486,33 @@ function form(was){const s=S.sheet,id=s.w,n=[...D.orte.values()].filter(o=>o.f==
     return toast((r0.name||'Regal')+' gelöscht'+(n?`, mit ${n===1?'einem eingetragenen Platz':n+' eingetragenen Plätzen'}`:''),bauZurueck)}
   if(was==='kopie'){if(voll())return;const neu='r-'+nid();planNeu(m=>{const [x,y]=frei(m,r0.w,r0.h,/kasse|pfand/.test(r0.typ),r0.x,r0.y);const r={...r0,id:neu,x,y,name:TYPEN[r0.typ].name};m.regale.push(r);hinein(m,r)});s.w=neu;sheet();hinschauen(neu);return blink(neu)}
   
-  if(was==='teilen'){const [q,b]=r0.w<=r0.h?['x','w']:['y','h'];if(r0[b]<35)return toast('Dafür ist das Regal zu schmal. Mach es erst breiter.');if(voll())return;const neu='r-'+nid();
+  if(was==='teilen'){const [q,b]=r0.w<=r0.h?['x','w']:['y','h'];if(r0[b]<35)return toast('Dafür ist das Regal zu schmal. Mach es erst mit + größer.');if(voll())return;const neu='r-'+nid();
     planNeu(m=>{const r=m.regale.find(r=>r.id===id),B=Math.max(60,r[b]),alt={...r};if(B>r[b]){r[q]-=(B-r[b])/2;r[b]=B;rein(r)}r[b]=B/2;const n={...r,id:neu,[q]:r[q]+B/2};m.regale.push(n);
       m.orte=m.orte.map(([k,o])=>o.f!==id||!isFinite(o[q])?[k,o]:o[q]>alt[q]+alt[b]/2?[k,{...o,f:neu}]:/* planNeu rechnet gleich auf die halbe Breite um, das hier hebt es auf */[k,{...o,[q]:alt[q]+(o[q]-r[q])/r[b]*alt[b]}]);
       const i=m.lauf.indexOf(id);if(i>=0)m.lauf.splice(i+1,0,neu);hinein(m,r);hinein(m,n)});
     sheet();blink(neu);return toast('Geteilt. Tipp auf eine Seite, um ihr einen eigenen Namen zu geben.',bauZurueck)}
   planNeu(m=>{const r=m.regale.find(r=>r.id===id),mx=r.x+r.w/2,my=r.y+r.h/2;if(was==='dreh')[r.w,r.h]=[r.h,r.w];else r[was[0]==='b'?'w':'h']+=was[1]==='+'?20:-20;r.w=Math.max(30,r.w);r.h=Math.max(30,r.h);r.x=mx-r.w/2;r.y=my-r.h/2;rein(r);hinein(m,r)});sheet()}
-function malBau(){const v=$('bp')?.querySelector('svg');if(v)v.innerHTML=plan(S.sheet.grund?{pick:1,grund:S.sheet}:{pick:1,on:S.sheet.viele||(S.sheet.w?[S.sheet.w]:[])}).replace(/^<svg[^>]*>|<\/svg>[^]*$/g,'')}
+function malBau(){const v=$('bp')?.querySelector('svg');if(v)v.innerHTML=plan(S.sheet.grund?{pick:1,grund:S.sheet,sperr:sperrPlan()}:{pick:1,sperr:sperrPlan(),on:S.sheet.viele||(S.sheet.w?[S.sheet.w]:[])}).replace(/^<svg[^>]*>|<\/svg>[^]*$/g,'')}
 /* Ziehen: erst ab etwas Bewegung, sonst ist es ein Antippen. Ein zweiter Finger bricht ab und vergrößert den Plan. */
 let ziehe=null;/* z.l: Regale, die mitgehen, z.alt: wo sie vorher standen */
-const ablegen=z=>{if(z.grund){if(z.neu||z.torNeu)grundSetz(z.neu||umrissVon(MK[akt]),z.torNeu||z.tor0);return}const neu=z.l.map(r=>({x:r.x,y:r.y}));z.l.forEach((r,i)=>Object.assign(r,z.alt[i]));planNeu(m=>{z.l.forEach((r,i)=>Object.assign(r,neu[i]));for(const r of z.l)hinein(m,r)})};
+/* Sperren: Ziehen auf freier Fläche zeichnet eine neue, an einem Punkt der gewählten ändert sie, an der Linie verschiebt sie. Enden haften an Regal oder Wand, damit keine Lücke bleibt. */
+function haftet(p,o,f=1){const g=flaeche(UMRISS);p=[klemm(Math.round(p[0]/5)*5,g.x,g.x+g.w),klemm(Math.round(p[1]/5)*5,g.y,g.y+g.h)];if(o)for(const i of[0,1])if(Math.abs(p[i]-o[i])<14)p[i]=o[i];
+  let b=null;for(const P of[UMRISS,...F.map(f=>f.P)]){const e=edge(P,...p);if(e.d<28*f&&(!b||e.d<b.d))b=e}return b?[Math.round(b.x),Math.round(b.y)]:p}
+function sperrTreffer(q,f){const g=SPERR.find(k=>k.id===S.sheet.sp),e=g&&['a','b'].map(e=>({k:g,ende:e,d:Math.hypot(g[e][0]-q.x,g[e][1]-q.y)})).sort((a,b)=>a.d-b.d)[0];if(e&&e.d<48*f)return e;let b=null;for(const k of SPERR){const d=edge([k.a,k.b],q.x,q.y).d;if(d<32*f&&(!b||d<b.d))b={k,d}}return b}
+function sperrZug(z,q){const f=mass(z.v);if(!z.L){z.L=SPERR.map(sperreNeu);if(z.hit)z.k=z.L.find(k=>k.id===z.hit.k.id);else{const a=haftet([z.q.x,z.q.y],null,f);z.k={id:'s-'+nid(),a,b:[...a],r:0};z.L.push(z.k)}z.k0=sperreNeu(z.k)}
+  const dx=q.x-z.q.x,dy=q.y-z.q.y,k=z.k,e=z.hit?z.hit.ende:'b';if(e)k[e]=haftet(z.hit?[z.k0[e][0]+dx,z.k0[e][1]+dy]:[q.x,q.y],k[e==='a'?'b':'a'],f);
+  else{const g=flaeche(UMRISS),w=kasten([z.k0.a,z.k0.b]),mx=klemm(Math.round(dx/5)*5,g.x-w.x,g.x+g.w-w.x-w.w),my=klemm(Math.round(dy/5)*5,g.y-w.y,g.y+g.h-w.y-w.h);for(const e of['a','b'])k[e]=[z.k0[e][0]+mx,z.k0[e][1]+my]}}
+const sperrSetz=fn=>planNeu(m=>m.sperren=(m.sperren||[]).map(sperreNeu).flatMap(k=>k.id===S.sheet.sp?fn(k)||[]:[k]));
+const ablegen=z=>{if(z.sperr){const {L,k,abbruch}=z;if(!L||abbruch&&!z.hit||Math.hypot(k.a[0]-k.b[0],k.a[1]-k.b[1])<25)return;if(!z.hit&&L.length>60)return toast('Mehr als 60 Sperren gehen in einen Plan nicht hinein.');planNeu(m=>m.sperren=L);S.sheet.sp=k.id;return}if(z.grund){if(z.neu||z.torNeu)grundSetz(z.neu||umrissVon(MK[akt]),z.torNeu||z.tor0);return}const neu=z.l.map(r=>({x:r.x,y:r.y}));z.l.forEach((r,i)=>Object.assign(r,z.alt[i]));planNeu(m=>{z.l.forEach((r,i)=>Object.assign(r,neu[i]));for(const r of z.l)hinein(m,r)})};
 const amPlan=(v,ev)=>new DOMPoint(ev.clientX,ev.clientY).matrixTransform(v.getScreenCTM().inverse());
-document.addEventListener('pointerdown',ev=>{const v=ev.target.closest?.('#bp svg');if(!v)return;if(ziehe||!ev.isPrimary){if(ziehe){const z=ziehe;ziehe=null;if(z.an)ablegen(z)}return}
+document.addEventListener('pointerdown',ev=>{const v=ev.target.closest?.('#bp svg');if(!v)return;if(ziehe||!ev.isPrimary){if(ziehe){const z=ziehe;ziehe=null;z.abbruch=1;if(z.an)ablegen(z);if(z.sperr)sheet(),malBau()}return}
   const q=amPlan(v,ev),m=MK[akt],s=S.sheet;if(s.grund){ziehe={v,q,cx:ev.clientX,cy:ev.clientY,pid:ev.pointerId,grund:1,wand:umrissVon(m),tor0:{x:TOR.x,y:TOR.y},...grundTreffer(q,mass(v)),b:ganz(v)};return}
+  if(s.sperren){ziehe={v,q,cx:ev.clientX,cy:ev.clientY,pid:ev.pointerId,sperr:1,hit:sperrTreffer(q,mass(v))};return}
   let b=null;for(const f of F){const e=edge(f.P,q.x,q.y),d=e.ins?0:e.d;if(d<40*mass(v)&&(!b||d<b.d||d===b.d&&f.id===s.w))b={d,r:m.regale.find(r=>r.id===f.id)}}
   if(document.activeElement?.id==='bname')document.activeElement.blur();
   ziehe={v,q,cx:ev.clientX,cy:ev.clientY,pid:ev.pointerId,r:b?.r}});
-document.addEventListener('pointermove',ev=>{const z=ziehe;if(!z||ev.pointerId!==z.pid||S.sheet?.lauf||!z.r&&!z.tor&&z.ecke==null&&z.kante==null)return;if(!z.an){if(Math.hypot(ev.clientX-z.cx,ev.clientY-z.cy)<7)return;z.an=1;if(z.r){const s=S.sheet,id=z.r.id;if(!s.viele)s.w=id;else if(!s.viele.includes(id))s.viele=[...s.viele,id];z.l=s.viele?MK[akt].regale.filter(r=>s.viele.includes(r.id)):[z.r];z.alt=z.l.map(r=>({x:r.x,y:r.y}))}}
-  const q=amPlan(z.v,ev),dx=q.x-z.q.x,dy=q.y-z.q.y;if(z.tor){TOR=torAn(UMRISS,{x:z.tor0.x+dx,y:z.tor0.y+dy});z.torNeu={x:TOR.x,y:TOR.y}}else if(z.grund)grundZug(z,dx,dy)
+document.addEventListener('pointermove',ev=>{const z=ziehe;if(!z||ev.pointerId!==z.pid||S.sheet?.lauf||!z.r&&!z.sperr&&!z.tor&&z.ecke==null&&z.kante==null)return;if(!z.an){if(Math.hypot(ev.clientX-z.cx,ev.clientY-z.cy)<7)return;z.an=1;if(z.r){const s=S.sheet,id=z.r.id;if(!s.viele)s.w=id;else if(!s.viele.includes(id))s.viele=[...s.viele,id];z.l=s.viele?MK[akt].regale.filter(r=>s.viele.includes(r.id)):[z.r];z.alt=z.l.map(r=>({x:r.x,y:r.y}))}}
+  const q=amPlan(z.v,ev),dx=q.x-z.q.x,dy=q.y-z.q.y;if(z.sperr)sperrZug(z,q);else if(z.tor){TOR=torAn(UMRISS,{x:z.tor0.x+dx,y:z.tor0.y+dy});z.torNeu={x:TOR.x,y:TOR.y}}else if(z.grund)grundZug(z,dx,dy)
   else{/* Alle gleich weit, im Raster des angefassten Regals und nie über den Rand */
     const a=z.alt[z.l.indexOf(z.r)],k=kasten(z.l.flatMap((r,i)=>[[z.alt[i].x,z.alt[i].y],[z.alt[i].x+r.w,z.alt[i].y+r.h]])),f=flaeche(UMRISS),weit=(v,d,k0,kw,f0,fw)=>klemm(Math.round((v+d)/5)*5-v,f0-k0,f0+fw-k0-kw),mx=weit(a.x,dx,k.x,k.w,f.x,f.w),my=weit(a.y,dy,k.y,k.h,f.y,f.h);
     z.l.forEach((r,i)=>{r.x=Math.round((z.alt[i].x+mx)*100)/100;r.y=Math.round((z.alt[i].y+my)*100)/100;const g=fx(r.id);if(g)Object.assign(g,{x:r.x,y:r.y,cx:r.x+g.w/2,cy:r.y+g.h/2})})}
@@ -1439,9 +1521,10 @@ const laufSetz=l=>planNeu(m=>m.lauf=l);
 /* Regal bekommt die Nummer n, was dort war und danach kommt, rückt auf. Keine doppelten Nummern, keine Lücken. */
 function nummer(id,n){const l=laufbar().map(f=>f.id);if(!(n>=1&&n<=l.length))return toast('Trag eine Zahl von 1 bis '+l.length+' ein.');l.splice(l.indexOf(id),1);l.splice(n-1,0,id);laufSetz(l);sheet();blink(id)}
 function loslassen(ev){const z=ziehe;if(!z||ev.pointerId!==z.pid)return;ziehe=null;const s=S.sheet;if(s?.v!=='bauen')return;
-  if(z.an){if(z.ecke!=null){s.ecke=z.ecke;delete s.kante}ablegen(z);return sheet()}
+  if(z.an){if(z.ecke!=null){s.ecke=z.ecke;delete s.kante}ablegen(z);if(z.sperr)$('body')._h=null;return sheet()}
   if(ev.type!=='pointerup'||Math.hypot(ev.clientX-z.cx,ev.clientY-z.cy)>12||z.v.hasAttribute('data-nah')&&Date.now()-zoomZeit<250)return;
   if(s.grund){const e=z.ecke,k=z.kante,gl=e!=null&&e===s.ecke||k!=null&&k===s.kante;delete s.ecke;delete s.kante;if(!gl){if(e!=null)s.ecke=e;else if(k!=null)s.kante=k}return sheet()}
+  if(z.sperr){const h=z.hit;if(!h)delete s.sp;else if(s.sp!==h.k.id)s.sp=h.k.id;else if(h.k.r&&!h.ende)sperrSetz(k=>({...k,r:-k.r}));return sheet()}
   if(s.lauf){const r=z.r;if(!r||/^(kasse|pfand)$/.test(r.typ))return;if(!s.folge){if(s.nr===r.id)delete s.nr;else s.nr=r.id;return sheet()}
     const f=s.folge.includes(r.id)?s.folge.filter(x=>x!==r.id):[...s.folge,r.id];laufSetz([...f,...laufbar().map(x=>x.id).filter(x=>!f.includes(x))]);s.folge=f;return sheet()}
   if(s.viele){if(z.r)s.viele=s.viele.includes(z.r.id)?s.viele.filter(x=>x!==z.r.id):[...s.viele,z.r.id];return sheet()}
@@ -1461,7 +1544,7 @@ addEventListener('popstate',e=>{const ziel=e.state?.nav||0;if(laeuft){clearTimeo
   tief=ziel;while(tiefe()>ziel){const s=S.sheet;if(klappe())zuKlapp();else if(unter(s)){S.sheet=s.v==='bauen'?{v:'bauen'}:s.v==='pruefen'?(s.ab?{v:'pruefen',id:s.id}:{v:'maerkte'}):s.v==='neumarkt'?{v:s.id?'bauen':'maerkte'}:s.v==='frag'?{v:s.von,id:s.id}:/^(route|produkt)$/.test(s.from)?{v:s.from}:{v:'zeigen',id:s.id};sheet()}else if(s){S.sheet=null;sheet()}else zuTab('suche')}});
 try{history.scrollRestoration='manual';history.replaceState({nav:0},'')}catch{}
 function edit(id){if(MK[akt]&&!F.length&&!MK[akt].fremd){bauen();return toast('Setz zuerst die Regale, dann kannst du den Platz eintragen.')}
-  const o=D.orte.has(id)?place(byId(id)):null;show({v:'eintragen',id,from:S.sheet?.v||(S.tab==='liste'?'liste':''),e:o?{f:o.f||'',x:o.x,y:o.y,h:o.h||'',n:o.n||''}:{f:last?.f||'',x:last?.x,y:last?.y,h:'',n:''}})}
+  const o=D.orte.has(id)?place(byId(id)):null;show({v:'eintragen',id,from:S.sheet?.v||(S.tab==='liste'?'liste':''),e:o?{f:o.f||'',x:o.x,y:o.y,h:o.h||'',n:o.n||''}:{f:'',h:'',n:''}})}
 /* ---- Berichtigtes Wort zurückholen. Die App merkt sich das Wort und lässt es ab dann in Ruhe. ---- */
 const regalRoh=id=>MK[akt]?.regale.find(r=>r.id===id)?.roh||D.regale.get(id)?.roh||'';
 function lernen(roh){const w=fehlW(roh).map(klar);w.forEach(x=>eigenW.add(x));sichern();return()=>{w.forEach(x=>eigenW.delete(x));sichern()}}
@@ -1509,7 +1592,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
   else if(x.bau)dazu(x.bau);
   else if(x.form)form(x.form);
   else if(x.grund)grundTun(x.grund);
-  else if(x.f){const f=x.f,v=x.v;if(f==='rum')planNeu(m=>m.rum=v);else s.e[f]=v;sheet();[...$('dlg').querySelectorAll('[data-f]')].find(e=>e.dataset.f===f&&e.dataset.v===v)?.focus()}
+  else if(x.f){const f=x.f,v=x.v;if(f==='rum')planNeu(m=>m.rum=v);else if(f==='sr')sperrSetz(k=>({...k,r:+v&&(k.r||1)}));else s.e[f]=v;sheet();[...$('dlg').querySelectorAll('[data-f]')].find(e=>e.dataset.f===f&&e.dataset.v===v)?.focus()}
   else if(x.anz){S.anz=S.anz===x.anz?null:x.anz;draw()}
   else if(x.stufe){const i=D.liste.get(S.anz),st=stufe(i),v=(i.zahl||1)+x.stufe*st;mengeSetz(S.anz,Math.max(st,v),i.einheit);$('items').querySelector(`[data-stufe="${x.stufe}"]`)?.focus({preventScroll:true})}
   else if(x.del){const id=x.del,o=D.liste.get(id);b.closest('.wisch')?raus1(b.closest('.wisch'),id):put('liste',id,null)&&toast('Entfernt',()=>put('liste',id,o))}
@@ -1524,6 +1607,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
     case'marktneu':{const p=T5(s?.q||'');show({v:'neumarkt'});if(p){$('mplz').value=p;plzTippen(p)}break}
     case'vladen':Handy.oeffnen(neueV.link);break;
     case'upd':hinweisHer();break;
+    case'dikfertig':diktatFertig();break;
+    case'neues':show({v:'neues'});break;
     case'vspaeter':spaeter();break;
     case'absender':show({v:'absender'});break;
     case'nah':standortSuchen();break;
@@ -1536,6 +1621,11 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
     case'vorschlagen':vorschlagen();break;
     case'grundriss':show({v:'bauen',grund:1});break;
     case'grundok':bauen();break;
+    case'sperren':show({v:'bauen',sperren:1});break;
+    case'sperrfertig':bauen();break;
+    case'sperrok':delete s.sp;sheet();break;
+    case'sperrum':sperrSetz(k=>({...k,r:-k.r}));sheet();break;
+    case'sperrweg':sperrSetz(()=>null);delete s.sp;sheet();toast('Sperre gelöscht',bauZurueck);break;
     case'bauok':delete s.w;sheet();break;
     case'bauundo':bauZurueck();break;
     /* Ohne show, damit der Ausschnitt in großen Märkten bleibt */
@@ -1555,9 +1645,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
     case'create':case'eneu':{const id='p-'+nid(),a=richtig({name:(b.id==='eneu'?S.eq:S.q).trim().slice(0,60)});if(put('produkte',id,a))b.id==='eneu'&&S.regal?insRegal(id,1):edit(id);break}
     case'save':{const {f,x:px,y:py,h,n}=s.e,id=s.id,old=D.orte.get(id)||null,v={m:2,f,x:px,y:py,h:h||'',n:n.trim(),t:new Date().toISOString()};
       /* Aus der Liste heraus: zurück zur Liste, der Artikel gleitet zu seinem Regal */
-      if(s.from==='liste'){let ok;flip($('items'),null,()=>ok=put('orte',id,v));if(ok){last={f,x:px,y:py};show(null);leuchten(id);toast('Gespeichert: '+label(f),()=>flip($('items'),null,()=>put('orte',id,old)))}break}
+      if(s.from==='liste'){let ok;flip($('items'),null,()=>ok=put('orte',id,v));if(ok){show(null);leuchten(id);toast('Gespeichert: '+label(f),()=>flip($('items'),null,()=>put('orte',id,old)))}break}
       if(s.from==='produkt')S.frisch=id;
-      if(put('orte',id,v)){last={f,x:px,y:py};
+      if(put('orte',id,v)){
         /* Vom Reiter Eintragen: zurück zur Karte, dort ist der Platz markiert */
         if(s.from==='produkt'){show(S.regal?{v:'produkt'}:null);toast(byId(id).name+' eingetragen: '+txt({fs:[f],h:h||''}),()=>put('orte',id,old));break}
         if(s.from==='route'){openRoute();toast('Gespeichert, Route neu geplant');break}show({v:'zeigen',id});toast('Gespeichert: '+label(f),()=>put('orte',id,old))}break}
@@ -1631,9 +1721,29 @@ function aufnehmen(l,text){const neu=[],da=[],mehr=[];
   $('newitem').value='';S.neu='';if(!ruhig.matches)for(const id of [...neu,...mehr.map(m=>m[0])]){const e=$('items').querySelector(`[data-tick="${id}"]`)?.closest('.item');if(e)glanz(e)}
   const n=id=>{const i=D.liste.get(id);return(mengeTxt(i)+' '+i.name).trim()};
   toast([neu.length?'Aufgeschrieben: '+neu.map(n).join(', ')+'.':'',mehr.length?'Menge ergänzt: '+mehr.map(m=>n(m[0])).join(', ')+'.':'',da.length?'Schon auf der Liste: '+da.join(', ')+'.':''].filter(Boolean).join(' '),neu.length||mehr.length?()=>{neu.forEach(id=>put('liste',id,null));mehr.forEach(([id,i])=>put('liste',id,i))}:null)}
-/* Die Spracherkennung des Handys gibt es nur in der Android-App. Sie ruft navi.gehoert auf. */
-if(window.Handy?.diktieren){$('diktat').hidden=false;$('diktat').addEventListener('click',()=>Handy.diktieren());
-  window.navi={...window.navi,gehoert:t=>aufnehmen(zerlegt(t),String(t)),geht:()=>toast('Auf diesem Handy fehlt eine Spracherkennung. Nimm das Mikrofon auf der Tastatur.')}}
+
+let DIK=null;
+const dikText=()=>[...DIK.saetze,DIK.teil].filter(Boolean).join(', ');
+const diktatSheet=()=>head('Einkauf diktieren')+`<div id="dik"><div id="dmik" aria-hidden="true"><i></i><i></i><span><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></div><p id="dsag" role="status"></p><p id="dtxt"></p><div id="dchips" class="chips"></div></div><div class="btns stick"><button class="act" id="dikfertig">Fertig</button><button class="sec" id="close2">Abbrechen</button></div>`;
+function diktatMal(){if(S.sheet?.v!=='diktat'||!DIK||!$('dik'))return;const t=dikText(),l=t?zerlegt(t):[],aus=DIK.stand==='aus';$('dik').dataset.stand=DIK.stand;$('dsag').textContent={start:'Einen Moment …',hoert:t?'Ich höre weiter zu …':'Sprich jetzt',ende:'Wird aufgeschrieben …',aus:DIK.warum||'Ich habe nichts gehört.'}[DIK.stand];
+  $('dtxt').textContent=t?'„'+t+'“':aus?'':'Zum Beispiel: Milch, Möhren und zwei Packungen Butter';$('dtxt').className=t?'':'muted';
+  const h=l.map(a=>`<span>${esc((mengeTxt(a)+' '+a.name).trim())}</span>`);[...$('dchips').children].slice(h.length).forEach(e=>e.remove());h.forEach((x,i)=>{const e=$('dchips').children[i];if(e){if(e.outerHTML!==x)e.outerHTML=x}else{$('dchips').insertAdjacentHTML('beforeend',x);if(!ruhig.matches)$('dchips').lastChild.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'})}});
+  $('dikfertig').textContent=aus?'Noch einmal':'Fertig';$('dikfertig').disabled=DIK.stand==='ende'}
+function diktatLos(){DIK={saetze:[],teil:'',stand:'start'};if(S.sheet?.v!=='diktat')show({v:'diktat'});diktatMal();Handy.hoeren()}
+/* Fenster zu, egal auf welchem Weg: Mikrofon aus */
+function diktatPruefen(){if(DIK&&S.sheet?.v!=='diktat'){clearTimeout(DIK.uhr);DIK=null;Handy.hoerWeg()}}
+function diktatEnde(){const t=dikText();if(!t){DIK.stand='aus';return diktatMal()}show(null);aufnehmen(zerlegt(t),t)}
+function diktatFertig(){if(DIK.stand==='aus')return diktatLos();DIK.stand='ende';diktatMal();Handy.hoerEnde();clearTimeout(DIK.uhr);/* Meldet sich das Handy nicht mehr, zählt, was bis dahin da war */DIK.uhr=setTimeout(diktatEnde,2500)}
+function diktatHoert(was,x){if(!DIK)return;const s=DIK,ende=s.stand==='ende';
+  if(was==='pegel'){if(!ende)$('dmik')?.style.setProperty('--p',Math.max(0,Math.min(1,+x||0)).toFixed(2));return}
+  if(was==='bereit'){if(!ende)s.stand='hoert'}else if(was==='teil')s.teil=String(x||'').trim()
+  else if(was==='satz'){const t=String(x||'').trim()||s.teil;s.teil='';if(t)s.saetze.push(t);if(ende||!t){clearTimeout(s.uhr);return diktatEnde()}$('dmik')?.style.setProperty('--p',0);Handy.hoeren()}
+  else if(was==='fehler'){clearTimeout(s.uhr);if(dikText())return diktatEnde();
+    /* Ohne eigenes Mikrofon-Recht oder ohne Dienst geht noch das Fenster vom Handy */
+    if(x==='nein'||x==='fehlt'){show(null);return Handy.diktieren()}s.stand='aus';s.warum=x==='netz'?'Die Spracherkennung braucht gerade Internet. Prüf die Verbindung.':''}
+  diktatMal()}
+if(window.Handy?.diktieren){$('diktat').hidden=false;$('diktat').addEventListener('click',()=>Handy.hoeren?mode==='laden'?toast('Die Daten laden noch. Bitte gleich noch einmal.'):diktatLos():Handy.diktieren());
+  window.navi={...window.navi,hoert:diktatHoert,gehoert:t=>aufnehmen(zerlegt(t),String(t)),geht:()=>toast('Auf diesem Handy fehlt eine Spracherkennung. Nimm das Mikrofon auf der Tastatur.')}}
 /* Der neue Eintrag gleitet vom Eingabefeld an seinen Platz und leuchtet kurz nach. Der Haken im Knopf ist auch dann zu sehen, wenn der Platz weiter unten liegt. */
 let haken;
 const glanz=e=>(e.querySelector?.('.inn')||e).animate([{background:'var(--glanz)',borderRadius:'8px'},{background:'var(--glanz)',borderRadius:'8px',offset:.6},{background:'transparent',borderRadius:'8px'}],{duration:2000});
@@ -1651,7 +1761,7 @@ $('dlg').addEventListener('keydown',e=>{if(e.key!=='Enter')return;
   if(e.target.id==='eq'){e.preventDefault();e.target.blur();if(!S.eq.trim())return;const g=genau(suchwort(S.eq).name);if(g)waehlen(g.id);else if(!$('eres').querySelector('[data-edit]'))$('eneu')?.click()}
   if(e.target.id==='hint'){e.preventDefault();$('save').disabled?e.target.blur():$('save').click()}});
 $('dlg').addEventListener('cancel',e=>{if(GANZ(S.sheet)){e.preventDefault();show(null)}});
-$('dlg').addEventListener('close',()=>{S.sheet=null;bauAlt=[];if(!$('dlg').open)unlock();ebenen()});
+$('dlg').addEventListener('close',()=>{S.sheet=null;diktatPruefen();bauAlt=[];if(!$('dlg').open)unlock();ebenen()});
 $('dlg').addEventListener('touchmove',e=>{const d=$('dlg');if(e.touches.length===1&&!e.target.closest('.wide,.wscroll')&&(e.target===d||d.scrollHeight<=d.clientHeight)&&e.cancelable)e.preventDefault()},{passive:false});
 try{S.route=JSON.parse(localStorage.getItem('navi-route3'))}catch{}
 
@@ -1672,7 +1782,7 @@ function local(){mode='lokal';try{for(const [k,v] of Object.entries(JSON.parse(l
   /* Einmalig: schon eingetragene Schreibfehler berichtigen, der Knopf dahinter holt sie zurück */
   try{if(!localStorage.getItem('navi-schreib')){localStorage.setItem('navi-schreib','1');for(const m of[D.liste,D.produkte])for(const [id,i] of [...m]){const b=bericht(i.name||'');if(b)m.set(id,{...i,...b})}merk={p:new Map};localSave()}}catch{}
   
-  try{const x=JSON.parse(localStorage.getItem('navi-maerkte')||'{}');for(const [id,m] of Object.entries(x.m||{}))if(Array.isArray(m?.regale))MK[id]={status:'entwurf',ein:722,rum:'r',lauf:[],orte:[],...m,regale:m.regale.filter(r=>TYPEN[r.typ]),...(m.wand&&!wandOk(m.wand)?{wand:undefined}:{})};
+  try{const x=JSON.parse(localStorage.getItem('navi-maerkte')||'{}');for(const [id,m] of Object.entries(x.m||{}))if(Array.isArray(m?.regale))MK[id]={status:'entwurf',ein:722,rum:'r',lauf:[],orte:[],...m,regale:m.regale.filter(r=>TYPEN[r.typ]).map(mitBaecker),...(m.wand&&!wandOk(m.wand)?{wand:undefined}:{})};
     /* Bis 0.11 blieb ein geänderter Edeka nur auf dem Handy. Jetzt ist er eine Änderung, die vorgeschlagen werden kann. */
     const h=MK[''];if(h&&!h.netz){Object.assign(h,{fremd:1,netz:HEIMNETZ,status:'freigegeben'});const b=heimBau();if(planForm(h)!==planForm(b)){h.eigen=1;h.vorher=JSON.stringify(b)}}
     setzMarkt(x.akt||'')}catch{setzMarkt('')}
@@ -1699,7 +1809,7 @@ hot?.ready?hot.ready(start):start(hot?.data);
 </script><script>
 /* Nur Webseite: Installieren, Tastatur, Diktat, automatische Aktualisierung. Die Android-App enthält das nicht. */
 (()=>{
-const $=i=>document.getElementById(i),r=document.documentElement,STAND='7cc5def7df9c',APK='Wo-stehts-0.20.apk';
+const $=i=>document.getElementById(i),r=document.documentElement,STAND='a28c1aa78c02',APK='Wo-stehts-0.21.apk';
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,android=/Android/.test(navigator.userAgent);
 const alsApp=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 if(!window.CSS?.supports?.('color','light-dark(#fff,#000)')||!('showPopover' in HTMLElement.prototype)){

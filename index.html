@@ -137,7 +137,7 @@ body{padding-bottom:calc(88px + var(--u))}nav{padding-bottom:var(--u)}
 #sprich{margin:2px 0 10px}
 </style></head><body>
 <header><div class="w">
-<button id="shop"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1a6 6 0 0 0-6 6c0 4.500 6 12 6 12s6-7.500 6-12a6 6 0 0 0-6-6Z" fill="currentColor"/><circle cx="10" cy="7" r="2.300" fill="var(--haupt)"/></svg><span id="shopname">Edeka, Stift Quernheim</span><span aria-hidden="true">▾</span></button><div id="ecke"><button id="upd" hidden aria-label="Hinweis auf die neue Version zeigen"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Update</span></button><button id="neues" aria-label="Was ist neu in der App?"><span>Neu</span></button><span id="version">0.21</span></div>
+<button id="shop"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1a6 6 0 0 0-6 6c0 4.500 6 12 6 12s6-7.500 6-12a6 6 0 0 0-6-6Z" fill="currentColor"/><circle cx="10" cy="7" r="2.300" fill="var(--haupt)"/></svg><span id="shopname">Edeka, Stift Quernheim</span><span aria-hidden="true">▾</span></button><div id="ecke"><button id="upd" hidden aria-label="Hinweis auf die neue Version zeigen"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Update</span></button><button id="neues" aria-label="Was ist neu in der App?"><span>Neu</span></button><span id="version">0.22</span></div>
 <button id="arch" data-tab="archiv" hidden></button><h1 id="title">Was suchst du?</h1>
 </div></header>
 <div class="note"><div class="w" id="state" role="status"></div></div>
@@ -1059,7 +1059,8 @@ function unlock(){if(!document.body.classList.contains('fest'))return;document.b
 const GLEIT={duration:320,easing:'cubic-bezier(.3,.1,.2,1)'},RECHTS={transform:'translateX(100%)'};let raus=null;
 const GANZ=s=>s?.v==='route'||s?.v==='bauen';
 
-const NEUES=[['0.21','30. Dezember 2026',['Im Plan lassen sich Sperren einzeichnen, wo man nicht durchkommt. Die Route geht dann außen herum.','Die Route läuft nicht mehr zwischen den Kassen hindurch.','„Einkauf diktieren“ bleibt in der Android-App jetzt in der App und schreibt beim Sprechen mit.','Regale machst du mit Pfeilen und Plus und Minus größer oder kleiner.','Beim Plan gibt es jetzt auch „Bäcker“.','Trägst du aus der Einkaufsliste einen Platz ein, ist nicht mehr der vorige ausgewählt.']],
+const NEUES=[['0.22','1. Januar 2027',['Sperren fügst du jetzt mit einem Knopf hinzu und schiebst sie dann an die richtige Stelle.','Tippst du oben auf „Update“, wächst der Hinweis aus dem Knopf heraus.']],
+  ['0.21','30. Dezember 2026',['Im Plan lassen sich Sperren einzeichnen, wo man nicht durchkommt. Die Route geht dann außen herum.','Die Route läuft nicht mehr zwischen den Kassen hindurch.','„Einkauf diktieren“ bleibt in der Android-App jetzt in der App und schreibt beim Sprechen mit.','Regale machst du mit Pfeilen und Plus und Minus größer oder kleiner.','Beim Plan gibt es jetzt auch „Bäcker“.','Trägst du aus der Einkaufsliste einen Platz ein, ist nicht mehr der vorige ausgewählt.']],
   ['0.20','30. Dezember 2026',['Beim Plan gibt es „Rückgängig“.','Mehrere Regale lassen sich zusammen verschieben, ein Regal lässt sich längs teilen.','Tipp unter „Eintragen“ auf ein Regal und trag gleich mehrere Produkte ein.']],
   ['0.19','30. Dezember 2026',['Unter „Eintragen“ siehst du die Karte vom Markt.','Bevor ein Platz entfernt wird, fragt die App nach.']],
   ['0.18','29. Dezember 2026',['Eintragen ist einfacher: erst das Produkt, dann der Platz.']],
@@ -1181,7 +1182,15 @@ function spaeter(){const k=document.querySelector('.teil.neu1'),a=k?.getBounding
     u.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.18)',offset:.6},{opacity:1,transform:'none'}],{duration:420,delay:360,fill:'backwards',easing:'ease-out'})}
   const h=$('treffer').offsetHeight;drawSearch();if(k&&!ruhig.matches)$('treffer').animate([{transform:`translateY(${h-$('treffer').offsetHeight}px)`},{transform:'none'}],GLEIT)}
 
-function hinweisHer(){neueV.weg=0;delete neueV.seit;updKnopf();if(S.tab!=='suche')zuTab('suche');$('q').value=S.q='';drawSearch();ebenen()}
+
+function hinweisHer(){const u=$('upd'),z0=u.getBoundingClientRect(),z={left:z0.left,top:z0.top+scrollY,width:z0.width,height:z0.height},hier=S.tab==='suche',g0=!ruhig.matches&&u.cloneNode(true),vor=$('treffer').offsetHeight;neueV.weg=0;neueV.seit=-1e4;updKnopf();if(!hier)zuTab('suche');$('q').value=S.q='';drawSearch();ebenen();scrollTo(0,0);
+  const k=$('treffer').querySelector('.teil.neu1');if(!k||ruhig.matches)return;
+  /* Der Reiter kann gerade noch hereingleiten, gebraucht wird, wo der Hinweis am Ende steht */
+  const o=$('treffer'),an=(e,f,o)=>e.animate(f,o),r=k.getBoundingClientRect(),a={left:r.left-new DOMMatrix(getComputedStyle($('v-suche')).transform).m41,top:r.top,width:r.width,height:r.height};
+  const g=k.cloneNode(true);g.inert=true;g.style.cssText=`position:fixed;z-index:8;margin:0;left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;transform-origin:0 0;pointer-events:none`;document.body.append(g);k.style.visibility='hidden';
+  const w=an(g,[{transform:`translate(${z.left-a.left}px,${z.top-a.top}px) scale(${z.width/a.width},${z.height/a.height})`,opacity:0},{opacity:1,offset:.4},{transform:'none',opacity:1}],{duration:480,easing:'cubic-bezier(.4,0,.2,1)'});w.onfinish=w.oncancel=()=>{g.remove();k.style.visibility=''};
+  g0.style.cssText=`position:fixed;margin:0;left:${z.left}px;top:${z.top}px;width:${z.width}px;height:${z.height}px;pointer-events:none`;g0.inert=true;$('ecke').append(g0);const e=an(g0,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.6)'}],{duration:220,fill:'forwards',easing:'ease-in'});e.onfinish=e.oncancel=()=>g0.remove();
+  if(hier)an(o,[{transform:`translateY(${-Math.max(0,o.offsetHeight-vor)}px)`},{transform:'none'}],GLEIT)}
 const versionHinweis=()=>!neueV||neueV.weg?'':teilKasten('neu1','Neue Version verfügbar','Version '+esc(neueV.version)+' ist da. '+(/^https:\/\//.test(neueV.link)?'Lade sie herunter und installiere sie über die alte. Deine Einträge bleiben erhalten.':'Installiere sie über die alte, dann bleiben deine Einträge erhalten.'),(/^https:\/\//.test(neueV.link)?'<button class="act" id="vladen">Herunterladen</button>':'')+'<button class="sec" id="vspaeter">Später</button>');
 async function beliebtLaden(){try{const l=await ruf('/rest/v1/suchzahlen?select=produkt,anzahl&anzahl=gt.0&order=anzahl.desc,produkt&limit=20'),n=l.map(x=>x.produkt).filter(x=>BASE.some(b=>b.id===x));if(n.join()===beliebt.join())return;beliebt=n;localStorage.setItem('navi-beliebt',JSON.stringify(n));if(S.tab==='suche'&&!S.q.trim()&&!S.sheet)drawSearch()}catch{}}
 /* Ohne Netz bleibt die Suche gemerkt und wird beim nächsten Mal mitgezählt */
@@ -1396,12 +1405,12 @@ function pruefSheet(z){const s=S.sheet;if(s.ab)return head('Warum lehnst du ab?'
 const sperrPlan=()=>({an:S.sheet.sp,auto:sperrAuto(),...(ziehe?.sperr&&ziehe.L?{L:ziehe.L,an:ziehe.k.id}:{})});
 const bauen=()=>show({v:'bauen'}),bauUnter=s=>s.lauf||s.grund||s.viele||s.sperren,laufbar=()=>F.filter(f=>!/^(kasse|pfand)$/.test(f.typ));
 function bauSheet(){const s=S.sheet,m=MK[akt],w=m.regale.find(r=>r.id===s.w);
-  const oben=(t,p)=>'<div class="fix">'+head(t,1)+`<div class="plan bau" id="bp">${plan({...p,sperr:sperrPlan()})}</div><div class="leiste"><button id="bauundo" ${bauAlt.length?'':'disabled'}>${ZURUECK}Rückgängig</button>${bauUnter(s)||m.regale.length<2?'':'<button id="viele">Mehrere auswählen</button>'}</div></div>`;
+  const oben=(t,p)=>'<div class="fix">'+head(t,1)+`<div class="plan bau" id="bp">${plan({...p,sperr:sperrPlan()})}</div><div class="leiste"><button id="bauundo" ${bauAlt.length?'':'disabled'}>${ZURUECK}Rückgängig</button>${s.sperren?'<button id="sperrplus">Sperre hinzufügen</button>':bauUnter(s)||m.regale.length<2?'':'<button id="viele">Mehrere auswählen</button>'}</div></div>`;
   if(s.grund)return oben('Grundriss',{pick:1,grund:s})+`<p style="margin-top:14px">Für einen großen Markt zieh die Wände nach außen oder tipp auf „Größer“. Ecken und Eingang lassen sich auch ziehen. Tipp auf eine Ecke, um sie auszuschneiden, zum Beispiel für einen Laden in L-Form.</p>${s.info?`<p><b>${esc(s.info)}</b></p>`:''}<div class="chips">${s.ecke!=null?`<button data-grund="nische">Ecke ausschneiden</button>${umrissVon(m).length>3?'<button data-grund="ohne">Ecke entfernen</button>':''}`:s.kante!=null?'<button data-grund="mehr">Ecke in die Wand setzen</button>':'<button data-grund="groesser">Größer</button><button data-grund="kleiner">Kleiner</button>'+Object.entries(VORLAGEN).map(([k,v])=>`<button data-grund="${k}">${v.t}</button>`).join('')}</div><div class="btns stick"><button class="act" id="grundok">${m.regale.length?'Fertig':'Weiter zu den Regalen'}</button></div>`;
   if(s.viele)return oben(s.viele.length?s.viele.length+' ausgewählt':'Mehrere auswählen',{pick:1,on:s.viele})+`<p style="margin-top:14px">Tipp alles an, was du zusammen verschieben willst. Zieh dann eins davon, die anderen gehen mit.</p><div class="chips"><button id="allean" ${s.viele.length<m.regale.length?'':'disabled'}>Alle auswählen</button><button id="alleaus" ${s.viele.length?'':'disabled'}>Auswahl aufheben</button></div><div class="btns stick"><button class="act" id="vielefertig">Fertig</button></div>`;
   if(s.sperren){const k=SPERR.find(k=>k.id===s.sp),ab=sperrFolgen();return oben(k?'Sperre':'Sperren',{pick:1})
-    +(k?`<div style="margin-top:14px">${pick('sr','Diese Sperre ist',[['0','Ganz zu'],['1','Nur in eine Richtung offen']],k.r?'1':'0')}</div><p class="muted">${k.r?'Der Pfeil zeigt, wohin man gehen darf. Tipp noch einmal auf die Linie, um ihn umzudrehen.':'Zieh an den Punkten, um die Linie zu ändern.'}</p>`
-      :`<p style="margin-top:14px">Zieh mit dem Finger eine Linie dorthin, wo man nicht durchkommt, zum Beispiel von der Kasse zur Wand. Die Route geht dann außen herum. Tipp auf eine Linie, um sie zu ändern.</p><p class="muted">Die Linien siehst du nur hier. Zwischen Kassen, die nebeneinander stehen, ist von selbst gesperrt (dünne Linie).</p>`)
+    +(k?`<div style="margin-top:14px">${pick('sr','Diese Sperre ist',[['0','Ganz zu'],['1','Nur in eine Richtung offen']],k.r?'1':'0')}</div><p class="muted">${k.r?'Der Pfeil zeigt, wohin man gehen darf. Tipp noch einmal auf die Linie, um ihn umzudrehen.':'Zieh an der Linie, um sie zu verschieben, und an den Punkten, um sie länger, kürzer oder schräg zu machen.'}</p>`
+      :`<p style="margin-top:14px">Tipp auf „Sperre hinzufügen“ und schieb die Linie dorthin, wo man nicht durchkommt, zum Beispiel zwischen Kasse und Wand. Die Route geht dann außen herum. Tipp auf eine Linie, um sie zu ändern.</p><p class="muted">Die Linien siehst du nur hier. Zwischen Kassen, die nebeneinander stehen, ist von selbst gesperrt (dünne Linie).</p>`)
     +(ab.length?`<div class="rot kasten" id="abgeschn"><p style="margin:0"><b>Hier kommt man jetzt nicht mehr hin oder nicht mehr zur Kasse:</b> ${esc([...new Set(ab.map(label))].join(', '))}</p></div>`:'')
     +`<div class="chips">${k?(k.r?'<button id="sperrum">Pfeil umdrehen</button>':'')+'<button class="weg1" id="sperrweg">Sperre löschen</button>':''}</div><div class="btns stick"><button class="act" id="${k?'sperrok':'sperrfertig'}">${k?'Fertig mit dieser Sperre':'Fertig'}</button></div>`}
   
@@ -1415,7 +1424,7 @@ function bauSheet(){const s=S.sheet,m=MK[akt],w=m.regale.find(r=>r.id===s.w);
   if(w)return oben(w.name||'Regal ohne Namen',{pick:1,on:[w.id]})+`<label class="f" style="margin:14px 0">Was steht hier?<input id="bname" maxlength="40" placeholder="Zum Beispiel Nudeln, Reis" value="${esc(w.name)}" autocomplete="off" enterkeyhint="done"></label>${w.roh?`<p class="korr">Berichtigt${dochKnopf('b:'+w.id,w.roh)}</p>`:''}
     ${[['b','quer','M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4'],['h','hoch','M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4']].map(([f,t,d])=>`<div class="masse"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg><button data-form="${f}-" aria-label="Auf dem Plan ${t} kleiner" ${w[f==='b'?'w':'h']<=30?'disabled':''}>−</button><button data-form="${f}+" aria-label="Auf dem Plan ${t} größer">+</button></div>`).join('')}
     <div class="chips"><button data-form="dreh">Drehen</button><button data-form="kopie">Noch eins davon</button>${/^(kasse|pfand)$/.test(w.typ)?'':'<button data-form="teilen">Längs teilen</button>'}<button class="weg1" data-form="weg">Löschen</button></div><div class="btns stick"><button class="act" id="bauok">Fertig mit diesem Regal</button></div>`;
-  return oben(m.name,{pick:1})+neu+`<div class="btns stick"><button class="act" id="bauweiter" ${m.regale.length?'':'disabled'}>Weiter zur Laufrichtung</button></div><div class="chips"><button id="grundriss">Grundriss ändern</button>${m.regale.length?`<button id="sperren">${SPERR.length?'Sperren ändern ('+SPERR.length+')':'Sperre einzeichnen'}</button>`:''}${m.fremd?m.eigen?'<button class="weg1" id="verwerfen">Meine Änderungen verwerfen</button>':'':`<button id="umbenennen">Markt umbenennen</button>${m.netz&&(m.frei||m.status==='freigegeben')?'':'<button class="weg1" id="marktweg">Markt löschen</button>'}`}</div>`}
+  return oben(m.name,{pick:1})+neu+`<div class="btns stick"><button class="act" id="bauweiter" ${m.regale.length?'':'disabled'}>Weiter zur Laufrichtung</button></div><div class="chips"><button id="grundriss">Grundriss ändern</button>${m.regale.length?`<button id="sperren">${SPERR.length?'Sperren ändern ('+SPERR.length+')':'Sperre hinzufügen'}</button>`:''}${m.fremd?m.eigen?'<button class="weg1" id="verwerfen">Meine Änderungen verwerfen</button>':'':`<button id="umbenennen">Markt umbenennen</button>${m.netz&&(m.frei||m.status==='freigegeben')?'':'<button class="weg1" id="marktweg">Markt löschen</button>'}`}</div>`}
 const klemm=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rein=(r,w=UMRISS)=>{const f=flaeche(w);r.w=klemm(r.w,30,f.w);r.h=klemm(r.h,30,f.h);r.x=klemm(Math.round(r.x/5)*5,f.x,f.x+f.w-r.w);r.y=klemm(Math.round(r.y/5)*5,f.y,f.y+f.h-r.h);return r};
 /* ---- Grundriss ---- */
@@ -1495,15 +1504,21 @@ function form(was){const s=S.sheet,id=s.w,n=[...D.orte.values()].filter(o=>o.f==
 function malBau(){const v=$('bp')?.querySelector('svg');if(v)v.innerHTML=plan(S.sheet.grund?{pick:1,grund:S.sheet,sperr:sperrPlan()}:{pick:1,sperr:sperrPlan(),on:S.sheet.viele||(S.sheet.w?[S.sheet.w]:[])}).replace(/^<svg[^>]*>|<\/svg>[^]*$/g,'')}
 /* Ziehen: erst ab etwas Bewegung, sonst ist es ein Antippen. Ein zweiter Finger bricht ab und vergrößert den Plan. */
 let ziehe=null;/* z.l: Regale, die mitgehen, z.alt: wo sie vorher standen */
-/* Sperren: Ziehen auf freier Fläche zeichnet eine neue, an einem Punkt der gewählten ändert sie, an der Linie verschiebt sie. Enden haften an Regal oder Wand, damit keine Lücke bleibt. */
+
+function sperrDazu(){if(SPERR.length>=60)return toast('Mehr als 60 Sperren gehen in einen Plan nicht hinein.');const v=$('bp')?.querySelector('svg'),g=flaeche(UMRISS),c=v?sicht(v):g,mx=c.x+c.w/2,my=c.y+c.h/2;let b=null;
+  /* So nah wie möglich an der Mitte des sichtbaren Plans, aber nicht auf einem Regal oder einer anderen Sperre */
+  for(let x=g.x+20;x<=g.x+g.w-20;x+=20)for(let y=g.y+80;y<=g.y+g.h-80;y+=20){const e=edge(UMRISS,x,y);if(!e.ins)continue;const d=Math.hypot(x-mx,y-my)+(F.some(f=>edge(f.P,x,y).ins)?300:0)+(SPERR.some(k=>edge([k.a,k.b],x,y).d<80)?600:0);if(!b||d<b.d)b={d,x,y}}
+  const x=Math.round(b?b.x:mx),y=Math.round(b?b.y:my),id='s-'+nid();planNeu(m=>m.sperren=[...(m.sperren||[]).map(sperreNeu),{id,a:[x,y-80],b:[x,y+80],r:0}]);if(S.sheet?.sperren)S.sheet.sp=id;else show({v:'bauen',sperren:1,sp:id});$('body')._h=null;sheet()}
 function haftet(p,o,f=1){const g=flaeche(UMRISS);p=[klemm(Math.round(p[0]/5)*5,g.x,g.x+g.w),klemm(Math.round(p[1]/5)*5,g.y,g.y+g.h)];if(o)for(const i of[0,1])if(Math.abs(p[i]-o[i])<14)p[i]=o[i];
   let b=null;for(const P of[UMRISS,...F.map(f=>f.P)]){const e=edge(P,...p);if(e.d<28*f&&(!b||e.d<b.d))b=e}return b?[Math.round(b.x),Math.round(b.y)]:p}
-function sperrTreffer(q,f){const g=SPERR.find(k=>k.id===S.sheet.sp),e=g&&['a','b'].map(e=>({k:g,ende:e,d:Math.hypot(g[e][0]-q.x,g[e][1]-q.y)})).sort((a,b)=>a.d-b.d)[0];if(e&&e.d<48*f)return e;let b=null;for(const k of SPERR){const d=edge([k.a,k.b],q.x,q.y).d;if(d<32*f&&(!b||d<b.d))b={k,d}}return b}
-function sperrZug(z,q){const f=mass(z.v);if(!z.L){z.L=SPERR.map(sperreNeu);if(z.hit)z.k=z.L.find(k=>k.id===z.hit.k.id);else{const a=haftet([z.q.x,z.q.y],null,f);z.k={id:'s-'+nid(),a,b:[...a],r:0};z.L.push(z.k)}z.k0=sperreNeu(z.k)}
-  const dx=q.x-z.q.x,dy=q.y-z.q.y,k=z.k,e=z.hit?z.hit.ende:'b';if(e)k[e]=haftet(z.hit?[z.k0[e][0]+dx,z.k0[e][1]+dy]:[q.x,q.y],k[e==='a'?'b':'a'],f);
-  else{const g=flaeche(UMRISS),w=kasten([z.k0.a,z.k0.b]),mx=klemm(Math.round(dx/5)*5,g.x-w.x,g.x+g.w-w.x-w.w),my=klemm(Math.round(dy/5)*5,g.y-w.y,g.y+g.h-w.y-w.h);for(const e of['a','b'])k[e]=[z.k0[e][0]+mx,z.k0[e][1]+my]}}
+function sperrTreffer(q,f){const g=SPERR.find(k=>k.id===S.sheet.sp);
+  if(g){const vx=g.b[0]-g.a[0],vy=g.b[1]-g.a[1],l=Math.hypot(vx,vy)||1,t=((q.x-g.a[0])*vx+(q.y-g.a[1])*vy)/l/l,r=l<120?.1:.25,d=edge([g.a,g.b],q.x,q.y).d;if(d<64*f&&(t<r||t>1-r))return{k:g,ende:t<.5?'a':'b'};if(d<32*f)return{k:g}}
+  let b=null;for(const k of SPERR){const d=edge([k.a,k.b],q.x,q.y).d;if(d<60*f&&(!b||d<b.d))b={k,d}}return b}
+function sperrZug(z,q){const f=mass(z.v);if(!z.L){z.L=SPERR.map(sperreNeu);z.k=z.L.find(k=>k.id===z.hit.k.id);z.k0=sperreNeu(z.k)}
+  const dx=q.x-z.q.x,dy=q.y-z.q.y,k=z.k,k0=z.k0,e=z.hit.ende;if(e)return void(k[e]=haftet([k0[e][0]+dx,k0[e][1]+dy],k[e==='a'?'b':'a'],f));
+  const g=flaeche(UMRISS),w=kasten([k0.a,k0.b]),mx=klemm(Math.round(dx/5)*5,g.x-w.x,g.x+g.w-w.x-w.w),my=klemm(Math.round(dy/5)*5,g.y-w.y,g.y+g.h-w.y-w.h),a=[k0.a[0]+mx,k0.a[1]+my],b=[k0.b[0]+mx,k0.b[1]+my],L=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),A=haftet(a,b,f),B=haftet(b,A,f),ok=L(A,B)>L(a,b)*.7;k.a=ok?A:a;k.b=ok?B:b}
 const sperrSetz=fn=>planNeu(m=>m.sperren=(m.sperren||[]).map(sperreNeu).flatMap(k=>k.id===S.sheet.sp?fn(k)||[]:[k]));
-const ablegen=z=>{if(z.sperr){const {L,k,abbruch}=z;if(!L||abbruch&&!z.hit||Math.hypot(k.a[0]-k.b[0],k.a[1]-k.b[1])<25)return;if(!z.hit&&L.length>60)return toast('Mehr als 60 Sperren gehen in einen Plan nicht hinein.');planNeu(m=>m.sperren=L);S.sheet.sp=k.id;return}if(z.grund){if(z.neu||z.torNeu)grundSetz(z.neu||umrissVon(MK[akt]),z.torNeu||z.tor0);return}const neu=z.l.map(r=>({x:r.x,y:r.y}));z.l.forEach((r,i)=>Object.assign(r,z.alt[i]));planNeu(m=>{z.l.forEach((r,i)=>Object.assign(r,neu[i]));for(const r of z.l)hinein(m,r)})};
+const ablegen=z=>{if(z.sperr){const {L,k}=z;if(!L||Math.hypot(k.a[0]-k.b[0],k.a[1]-k.b[1])<25)return;planNeu(m=>m.sperren=L);S.sheet.sp=k.id;return}if(z.grund){if(z.neu||z.torNeu)grundSetz(z.neu||umrissVon(MK[akt]),z.torNeu||z.tor0);return}const neu=z.l.map(r=>({x:r.x,y:r.y}));z.l.forEach((r,i)=>Object.assign(r,z.alt[i]));planNeu(m=>{z.l.forEach((r,i)=>Object.assign(r,neu[i]));for(const r of z.l)hinein(m,r)})};
 const amPlan=(v,ev)=>new DOMPoint(ev.clientX,ev.clientY).matrixTransform(v.getScreenCTM().inverse());
 document.addEventListener('pointerdown',ev=>{const v=ev.target.closest?.('#bp svg');if(!v)return;if(ziehe||!ev.isPrimary){if(ziehe){const z=ziehe;ziehe=null;z.abbruch=1;if(z.an)ablegen(z);if(z.sperr)sheet(),malBau()}return}
   const q=amPlan(v,ev),m=MK[akt],s=S.sheet;if(s.grund){ziehe={v,q,cx:ev.clientX,cy:ev.clientY,pid:ev.pointerId,grund:1,wand:umrissVon(m),tor0:{x:TOR.x,y:TOR.y},...grundTreffer(q,mass(v)),b:ganz(v)};return}
@@ -1511,7 +1526,7 @@ document.addEventListener('pointerdown',ev=>{const v=ev.target.closest?.('#bp sv
   let b=null;for(const f of F){const e=edge(f.P,q.x,q.y),d=e.ins?0:e.d;if(d<40*mass(v)&&(!b||d<b.d||d===b.d&&f.id===s.w))b={d,r:m.regale.find(r=>r.id===f.id)}}
   if(document.activeElement?.id==='bname')document.activeElement.blur();
   ziehe={v,q,cx:ev.clientX,cy:ev.clientY,pid:ev.pointerId,r:b?.r}});
-document.addEventListener('pointermove',ev=>{const z=ziehe;if(!z||ev.pointerId!==z.pid||S.sheet?.lauf||!z.r&&!z.sperr&&!z.tor&&z.ecke==null&&z.kante==null)return;if(!z.an){if(Math.hypot(ev.clientX-z.cx,ev.clientY-z.cy)<7)return;z.an=1;if(z.r){const s=S.sheet,id=z.r.id;if(!s.viele)s.w=id;else if(!s.viele.includes(id))s.viele=[...s.viele,id];z.l=s.viele?MK[akt].regale.filter(r=>s.viele.includes(r.id)):[z.r];z.alt=z.l.map(r=>({x:r.x,y:r.y}))}}
+document.addEventListener('pointermove',ev=>{const z=ziehe;if(!z||ev.pointerId!==z.pid||S.sheet?.lauf||!z.r&&!(z.sperr&&z.hit)&&!z.tor&&z.ecke==null&&z.kante==null)return;if(!z.an){if(Math.hypot(ev.clientX-z.cx,ev.clientY-z.cy)<7)return;z.an=1;if(z.r){const s=S.sheet,id=z.r.id;if(!s.viele)s.w=id;else if(!s.viele.includes(id))s.viele=[...s.viele,id];z.l=s.viele?MK[akt].regale.filter(r=>s.viele.includes(r.id)):[z.r];z.alt=z.l.map(r=>({x:r.x,y:r.y}))}}
   const q=amPlan(z.v,ev),dx=q.x-z.q.x,dy=q.y-z.q.y;if(z.sperr)sperrZug(z,q);else if(z.tor){TOR=torAn(UMRISS,{x:z.tor0.x+dx,y:z.tor0.y+dy});z.torNeu={x:TOR.x,y:TOR.y}}else if(z.grund)grundZug(z,dx,dy)
   else{/* Alle gleich weit, im Raster des angefassten Regals und nie über den Rand */
     const a=z.alt[z.l.indexOf(z.r)],k=kasten(z.l.flatMap((r,i)=>[[z.alt[i].x,z.alt[i].y],[z.alt[i].x+r.w,z.alt[i].y+r.h]])),f=flaeche(UMRISS),weit=(v,d,k0,kw,f0,fw)=>klemm(Math.round((v+d)/5)*5-v,f0-k0,f0+fw-k0-kw),mx=weit(a.x,dx,k.x,k.w,f.x,f.w),my=weit(a.y,dy,k.y,k.h,f.y,f.h);
@@ -1621,7 +1636,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev
     case'vorschlagen':vorschlagen();break;
     case'grundriss':show({v:'bauen',grund:1});break;
     case'grundok':bauen();break;
-    case'sperren':show({v:'bauen',sperren:1});break;
+    case'sperren':if(SPERR.length)show({v:'bauen',sperren:1});else sperrDazu();break;
+    case'sperrplus':sperrDazu();break;
     case'sperrfertig':bauen();break;
     case'sperrok':delete s.sp;sheet();break;
     case'sperrum':sperrSetz(k=>({...k,r:-k.r}));sheet();break;
@@ -1809,7 +1825,7 @@ hot?.ready?hot.ready(start):start(hot?.data);
 </script><script>
 /* Nur Webseite: Installieren, Tastatur, Diktat, automatische Aktualisierung. Die Android-App enthält das nicht. */
 (()=>{
-const $=i=>document.getElementById(i),r=document.documentElement,STAND='a28c1aa78c02',APK='Wo-stehts-0.21.apk';
+const $=i=>document.getElementById(i),r=document.documentElement,STAND='34f811f3ccf3',APK='Wo-stehts-0.22.apk';
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,android=/Android/.test(navigator.userAgent);
 const alsApp=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 if(!window.CSS?.supports?.('color','light-dark(#fff,#000)')||!('showPopover' in HTMLElement.prototype)){
